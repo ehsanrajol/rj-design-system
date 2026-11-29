@@ -37,6 +37,26 @@ Regeln: Markenblau `#192BC2` für Flächen (`--accent`), blaue Schrift und Rahme
 über `--accent-ink`. Keine Radien (`--radius: 0`), keine Verläufe, Schatten nur
 bei Dialogen.
 
+## AppShell (ab 1.1.0)
+
+Name: RJ. AppShell (`@ehsanrajol/rj-design-system`). Vertrag: `docs/rj-app-navigation.md`.
+
+```js
+import { createAppShell } from "@ehsanrajol/rj-design-system/app-shell.js";
+import "@ehsanrajol/rj-design-system/app-shell.css";
+
+createAppShell(
+  { items: [{ key: "home", label: "Start", href: "/" }], active: "home", onSignOut },
+  { container: document.getElementById("shell") },
+);
+```
+
+React (react ist optionale peerDependency): `createAppShellComponent(React)` aus `@ehsanrajol/rj-design-system/react`
+liefert die Komponente `<AppShell config={...} />`.
+
+Konfigurationsfelder: `items`, `active`, `navigate`, `onSignOut`, `onAccount`, `settingsHref`, `focusMode`.
+Die vier App-Ziele (OS., ST., SY., LR.) sind fest.
+
 ## Wartung
 
 1. Werte nur in `tokens.json` ändern, dann `npm run build` und `npm test`.
