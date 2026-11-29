@@ -1,0 +1,115 @@
+/* RJ. AppShell: nur Tokens aus tokens.css (Hell/Dunkel über data-theme), Schrift Jost. */
+.rj-shell {
+  --rj-shell-sidebar-width: 240px;
+  --rj-shell-target: 44px;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-text);
+  color: var(--text);
+}
+.rj-shell ul { list-style: none; margin: 0; padding: 0; }
+
+.rj-shell__brand {
+  font-weight: var(--font-weight-headline);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  min-height: var(--rj-shell-target);
+}
+
+.rj-shell__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--rj-shell-target);
+  min-width: var(--rj-shell-target);
+  padding: 0 16px;
+  font: inherit;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+}
+.rj-shell__icon { flex: none; width: 20px; height: 20px; }
+.rj-shell__link:hover { background: var(--surface-2); color: var(--text); }
+.rj-shell__link:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+.rj-shell__link:active { background: var(--surface-3); }
+.rj-shell__link[disabled],
+.rj-shell__link[aria-disabled="true"] { color: var(--text-tertiary); cursor: not-allowed; pointer-events: none; }
+
+/* Aktiv: nicht nur Farbe, sondern Balken, Fettung und Unterstreichung. */
+.rj-shell__link[aria-current="page"],
+.rj-shell__link[data-active="true"] {
+  color: var(--text);
+  font-weight: var(--font-weight-headline);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rj-shell__sidebar,
+.rj-shell__topbar,
+.rj-shell__tabs {
+  background: var(--surface);
+  border-color: var(--border);
+  border-style: solid;
+  border-width: 0;
+}
+
+/* Mobil: obere Leiste und untere Tab-Leiste. */
+.rj-shell__sidebar { display: none; }
+.rj-shell__topbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  border-bottom-width: 1px;
+  padding-top: env(safe-area-inset-top);
+}
+.rj-shell__topbar .rj-shell__link { width: auto; }
+.rj-shell__tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top-width: 1px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.rj-shell__tabs > ul { display: flex; }
+.rj-shell__tabs li { flex: 1 1 0; position: relative; }
+.rj-shell__tabs .rj-shell__link { justify-content: center; padding: 0 4px; }
+.rj-shell__more {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  min-width: 200px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+}
+.rj-shell__more[hidden] { display: none; }
+.rj-shell-content { padding-bottom: calc(var(--rj-shell-target) + env(safe-area-inset-bottom)); }
+
+/* Ab 1024 px: feste Seitenleiste mit 240 px. */
+@media (min-width: 1024px) {
+  .rj-shell__sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--rj-shell-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    border-right-width: 1px;
+    overflow-y: auto;
+  }
+  .rj-shell__apps { margin-top: auto; border-top: 1px solid var(--border); }
+  .rj-shell__footer { border-top: 1px solid var(--border); }
+  .rj-shell__topbar,
+  .rj-shell__tabs { display: none; }
+  .rj-shell-content { margin-left: var(--rj-shell-sidebar-width); padding-bottom: 0; }
+}
+
+/* Learning-Fokusmodus: nur die obere Leiste mit Marke. */
+.rj-shell[data-focus="true"] .rj-shell__topbar { display: flex; }

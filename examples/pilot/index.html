@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. AppShell Pilot</title>
+  <!-- Consumer-Pilot: Pfade wie nach npm install (Import Map auf das Repo). -->
+  <script type="importmap">
+    { "imports": { "@ehsanrajol/rj-design-system/app-shell.js": "../../src/app-shell.js" } }
+  </script>
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../src/app-shell.css"><!-- @ehsanrajol/rj-design-system/app-shell.css -->
+  <style>body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }</style>
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="rj-shell-content"><h1>Pilot</h1></main>
+  <script type="module">
+    import { createAppShell } from "@ehsanrajol/rj-design-system/app-shell.js";
+    createAppShell({
+      items: [
+        { key: "home", label: "Start", href: "#home" },
+        { key: "list", label: "Liste", href: "#list" },
+      ],
+      active: "home",
+      onSignOut: () => alert("Abgemeldet (Pilot)"),
+    }, { container: document.getElementById("shell") });
+  </script>
+</body>
+</html>
