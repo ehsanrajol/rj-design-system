@@ -1,0 +1,118 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { createAppShell, APP_TARGETS } from "../src/app-shell.js";
+import { createAppShellComponent } from "../src/react.js";
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+
+// Minimales Fake-DOM, nur was die Shell nutzt (synthetische Daten, kein jsdom nötig).
+class FakeNode {
+  constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.listeners = {}; this.textContent = ""; }
+  setAttribute(k, v) { this.attrs[k] = String(v); }
+  getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  removeAttribute(k) { delete this.attrs[k]; }
+  append(...c) { this.children.push(...c); }
+  remove() { this.removed = true; }
+  addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
+  click() { const e = { prevented: false, preventDefault() { this.prevented = true; } }; (this.listeners.click || []).forEach((f) => f(e)); return e; }
+  all() { return this.children.flatMap((c) => [c, ...c.all()]); }
+}
+const doc = { createElement: (t) => new FakeNode(t), createElementNS: (_n, t) => new FakeNode(t) };
+const items = (n) => Array.from({ length: n }, (_, i) => ({ key: `k${i}`, label: `Punkt ${i}`, href: `/p${i}` }));
+const make = (over = {}) => createAppShell({ items: items(3), active: "k1", onSignOut() {}, ...over }, { document: doc });
+const part = (root, p) => root.all().filter((n) => n.attrs["data-part"] === p);
+const sidebar = (root) => root.all().find((n) => n.attrs.class === "rj-shell__sidebar");
+const hrefs = (root) => root.all().filter((n) => n.tag === "a").map((n) => n.attrs.href);
+
+test("Reihenfolge", () => {
+  const side = sidebar(make().element);
+  const parts = side.all().map((n) => n.attrs["data-part"]).filter((p) => p && p !== "items" && p !== "apps");
+  const collapsed = parts.filter((p, i) => p !== parts[i - 1]);
+  assert.deepEqual(collapsed, ["brand", "item", "app", "account", "settings", "signout"]);
+});
+
+test("aria-current", () => {
+  const side = sidebar(make().element);
+  const cur = side.all().filter((n) => n.attrs["aria-current"]);
+  assert.equal(cur.length, 1);
+  assert.equal(cur[0].attrs["aria-current"], "page");
+  assert.equal(cur[0].attrs["data-key"], "k1");
+  assert.equal(cur[0].attrs["data-active"], "true");
+  const none = sidebar(make({ active: "gibt-es-nicht" }).element);
+  assert.equal(none.all().filter((n) => n.attrs["aria-current"]).length, 0);
+});
+
+test("maximal fünf Tabs", () => {
+  for (const n of [3, 5, 9]) {
+    const root = make({ items: items(n), active: "k0" }).element;
+    const tabs = root.all().find((x) => x.attrs.class === "rj-shell__tabs");
+    const entries = tabs.all().filter((x) => x.tag === "li" && x.children[0] && ["tab", "more"].includes(x.children[0].attrs["data-part"]));
+    assert.ok(entries.length <= 5, `${n}: ${entries.length}`);
+    const reachable = tabs.all().filter((x) => x.tag === "a").map((x) => x.attrs["data-key"]);
+    for (const it of items(n)) assert.ok(reachable.includes(it.key), `${n}: ${it.key}`);
+    assert.equal(part(tabs, "more").length, n > 5 ? 1 : 0);
+  }
+});
+
+test("vier App-Ziele", () => {
+  const expected = ["https://os.ehsanrajol.com", "https://studio.ehsanrajol.com", "https://style.ehsanrajol.com", "https://learning.ehsanrajol.com"];
+  const apps = (root) => part(root, "app").map((a) => [a.children.at(-1).textContent, a.attrs.href]);
+  assert.deepEqual(apps(make().element), [["OS.", expected[0]], ["ST.", expected[1]], ["SY.", expected[2]], ["LR.", expected[3]]]);
+  assert.deepEqual(apps(make({ apps: [{ key: "x", label: "X", href: "https://evil.example" }] }).element).map((a) => a[1]), expected);
+  assert.deepEqual(APP_TARGETS.map((a) => a.href), expected);
+});
+
+test("Konfiguration", () => {
+  assert.throws(() => createAppShell({ onSignOut() {} }, { document: doc }), /RJ AppShell: config\.items/);
+  assert.throws(() => createAppShell({ items: items(1) }, { document: doc }), /RJ AppShell: config\.onSignOut/);
+  let navigated, out = 0;
+  const root = make({ navigate: (i) => (navigated = i.key), onSignOut: () => out++ }).element;
+  const ev = part(sidebar(root), "item")[2].click();
+  assert.equal(navigated, "k2");
+  assert.ok(ev.prevented);
+  part(sidebar(root), "signout")[0].click();
+  assert.equal(out, 1);
+  const focus = make({ focusMode: true }).element;
+  assert.equal(part(focus, "item").length, 0);
+  assert.equal(part(focus, "tab").length, 0);
+  assert.equal(focus.all().some((n) => n.tag === "nav"), false);
+});
+
+test("CSS-Vertrag", () => {
+  const css = read("src/app-shell.css");
+  for (const s of ["240px", "1024px", "44px", "env(safe-area-inset-bottom)", ":focus-visible", ":active", "[disabled]"])
+    assert.ok(css.includes(s), s);
+  assert.equal(/#[0-9a-fA-F]{3,8}\b/.test(css), false);
+});
+
+test("React-Parität", () => {
+  const effects = [];
+  const React = {
+    useRef: (v) => ({ current: v }),
+    useEffect: (f) => effects.push(f),
+    createElement: (type, props) => ({ type, props }),
+  };
+  const config = { items: items(9), active: "k0", onSignOut() {} };
+  const view = createAppShellComponent(React)({ config, document: doc });
+  const container = new FakeNode("div");
+  view.props.ref.current = container;
+  effects[0]();
+  assert.deepEqual(hrefs(container), hrefs(createAppShell(config, { document: doc }).element));
+});
+
+test("Paket", () => {
+  const pkg = JSON.parse(read("package.json"));
+  assert.equal(pkg.version, "1.1.0");
+  for (const k of ["./app-shell.js", "./app-shell.css", "./react"]) {
+    assert.ok(pkg.exports[k], k);
+    assert.ok(existsSync(new URL(`../${pkg.exports[k]}`, import.meta.url)), k);
+  }
+  assert.equal(pkg.peerDependenciesMeta.react.optional, true);
+  const readme = read("README.md");
+  for (const s of ["RJ. AppShell", "@ehsanrajol/rj-design-system/app-shell.js", "items", "active", "navigate", "onSignOut", "onAccount", "focusMode"])
+    assert.ok(readme.includes(s), s);
+  const pilot = read("examples/pilot/index.html");
+  assert.ok(pilot.includes("@ehsanrajol/rj-design-system/app-shell.js"));
+  assert.ok(pilot.includes("app-shell.css"));
+});
