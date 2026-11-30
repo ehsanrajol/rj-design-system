@@ -26,7 +26,7 @@ const sidebar = (root) => root.all().find((n) => n.attrs.class === "rj-shell__si
 const hrefs = (root) => root.all().filter((n) => n.tag === "a").map((n) => n.attrs.href);
 
 test("Reihenfolge", () => {
-  const side = sidebar(make().element);
+  const side = sidebar(make({ onAccount() {} }).element);
   const parts = side.all().map((n) => n.attrs["data-part"]).filter((p) => p && p !== "items" && p !== "apps");
   const collapsed = parts.filter((p, i) => p !== parts[i - 1]);
   assert.deepEqual(collapsed, ["brand", "item", "app", "account", "settings", "signout"]);
@@ -51,14 +51,16 @@ test("maximal fünf Tabs", () => {
     assert.ok(entries.length <= 5, `${n}: ${entries.length}`);
     const reachable = tabs.all().filter((x) => x.tag === "a").map((x) => x.attrs["data-key"]);
     for (const it of items(n)) assert.ok(reachable.includes(it.key), `${n}: ${it.key}`);
-    assert.equal(part(tabs, "more").length, n > 5 ? 1 : 0);
+    // 1.2.0 (Standard): „Mehr“ steht immer da, weil Wechsler, Konto, Einstellungen und Abmelden dort liegen.
+    assert.equal(part(tabs, "more").length, 1);
   }
 });
 
 test("vier App-Ziele", () => {
   const expected = ["https://os.ehsanrajol.com", "https://studio.ehsanrajol.com", "https://style.ehsanrajol.com", "https://learning.ehsanrajol.com"];
-  const apps = (root) => part(root, "app").map((a) => [a.children.at(-1).textContent, a.attrs.href]);
-  assert.deepEqual(apps(make().element), [["OS.", expected[0]], ["ST.", expected[1]], ["SY.", expected[2]], ["LR.", expected[3]]]);
+  // 1.2.0 (Standard): Logo-Kachel plus Name; der Wechsler steht in der Seitenleiste und unter „Mehr“.
+  const apps = (root) => part(sidebar(root), "app").map((a) => [a.children.at(-1).textContent, a.attrs.href]);
+  assert.deepEqual(apps(make().element), [["EOS", expected[0]], ["Studio", expected[1]], ["Style", expected[2]], ["Learning", expected[3]]]);
   assert.deepEqual(apps(make({ apps: [{ key: "x", label: "X", href: "https://evil.example" }] }).element).map((a) => a[1]), expected);
   assert.deepEqual(APP_TARGETS.map((a) => a.href), expected);
 });
@@ -103,7 +105,7 @@ test("React-Parität", () => {
 
 test("Paket", () => {
   const pkg = JSON.parse(read("package.json"));
-  assert.equal(pkg.version, "1.1.1");
+  assert.equal(pkg.version, "1.2.0");
   // 1.1.1: React wird injiziert (createAppShellComponent(React)); React 18 und 19 sind erlaubt, damit eine App mit
   // React 19 das Paket ohne overrides installieren kann (EOS scheiterte am exakten Peer 18.3.1 mit ERESOLVE).
   assert.equal(pkg.peerDependencies.react, "^18.3.1 || ^19.0.0");
@@ -115,7 +117,7 @@ test("Paket", () => {
   }
   assert.equal(pkg.peerDependenciesMeta.react.optional, true);
   const readme = read("README.md");
-  for (const s of ["RJ. AppShell", "@ehsanrajol/rj-design-system/app-shell.js", "items", "active", "navigate", "onSignOut", "onAccount", "focusMode"])
+  for (const s of ["RJ. AppShell", "@ehsanrajol/rj-design-system/app-shell.js", "items", "active", "navigate", "onSignOut", "onAccount", "focusMode", "groups", "signOutForm", "accountHref", "homeHref", "update("])
     assert.ok(readme.includes(s), s);
   const pilot = read("examples/pilot/index.html");
   assert.ok(pilot.includes("@ehsanrajol/rj-design-system/app-shell.js"));

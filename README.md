@@ -37,7 +37,7 @@ Regeln: Markenblau `#192BC2` für Flächen (`--accent`), blaue Schrift und Rahme
 über `--accent-ink`. Keine Radien (`--radius: 0`), keine Verläufe, Schatten nur
 bei Dialogen.
 
-## AppShell (ab 1.1.0)
+## AppShell (ab 1.1.0, nach RJ-Navigationsstandard ab 1.2.0)
 
 Name: RJ. AppShell (`@ehsanrajol/rj-design-system`). Vertrag: `docs/rj-app-navigation.md`.
 
@@ -45,19 +45,45 @@ Name: RJ. AppShell (`@ehsanrajol/rj-design-system`). Vertrag: `docs/rj-app-navig
 import { createAppShell } from "@ehsanrajol/rj-design-system/app-shell.js";
 import "@ehsanrajol/rj-design-system/app-shell.css";
 
-createAppShell(
-  { items: [{ key: "home", label: "Start", href: "/" }], active: "home", onSignOut },
+const shell = createAppShell(
+  {
+    app: "st", // os, st, sy, lr: App-Name in der Marke, aktuelle App im Wechsler
+    homeHref: "/",
+    items: [{ key: "home", label: "Start", href: "/", tab: true }],
+    active: "home",
+    navigate: (item, event) => {},
+    accountHref: "https://os.ehsanrajol.com/login",
+    settingsHref: false, // ohne Einstellungsseite kein Eintrag
+    signOutForm: { action: "https://os.ehsanrajol.com/auth/logout", fields: { next: location.origin } },
+  },
   { container: document.getElementById("shell") },
 );
+shell.update({ active: "home" }); // ändert Felder, ohne neu einzuhängen
 ```
+
+Konfigurationsfelder ab 1.2.0 (jede Config aus 1.1 bleibt gültig):
+
+| Feld | Bedeutung |
+|---|---|
+| `items` | Hauptpunkte `{ key, label, href, icon?, disabled?, tab? }`. `tab: true` wählt die Tabs unter 1024 px, sonst die ersten vier. |
+| `groups` | Statt `items`: benannte Gruppen `{ key, label, hint?, items }` (z. B. Studio: Geschäftlich und Privat). |
+| `active` | Schlüssel des aktuellen Punkts; unbekannt: nichts aktiv. |
+| `app`, `homeHref` | Marke „RJ. \| Studio“ als Link zur Startseite; die App ist im Wechsler mit `aria-current` markiert. |
+| `navigate` | `(item, event)`; ohne die Funktion folgen die Links ihrem `href`. |
+| `onAccount`, `accountHref` | „Konto“ als Schaltfläche oder Link; ohne beides entfällt der Eintrag. |
+| `settingsHref` | Standard `/settings`; `false` lässt „Einstellungen“ weg. |
+| `onSignOut`, `signOutForm` | Abmelden als Funktion oder als Formular `POST` (`{ action, fields }`). Eines von beiden ist Pflicht. |
+| `focusMode` | Nur die Marke, keine Navigation (Learning im Lernfokus). |
+
+Rückgabe: `{ element, model, update(config), destroy() }`. Unter 1024 px liegen übrige Punkte, Wechsler, Konto,
+Einstellungen und Abmelden unter „Mehr“ (schließt mit Escape und Klick daneben).
 
 React (react ist optionale peerDependency, ab 1.1.1 React 18 oder 19): `createAppShellComponent(React)` aus `@ehsanrajol/rj-design-system/react`
 liefert die Komponente `<AppShell config={...} />`.
 
 Ab 1.1.1 gibt es zusätzlich `mount(target, config)` aus `app-shell.js` (zeigt Mount-Fehler im Ziel an, siehe `docs/app-shell.md`).
 
-Konfigurationsfelder: `items`, `active`, `navigate`, `onSignOut`, `onAccount`, `settingsHref`, `focusMode`.
-Die vier App-Ziele (OS., ST., SY., LR.) sind fest.
+Die vier App-Ziele (EOS, Studio, Style, Learning) sind fest.
 
 ## Wartung
 

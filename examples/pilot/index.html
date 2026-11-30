@@ -18,14 +18,30 @@
   <main class="rj-shell-content"><h1>Pilot</h1></main>
   <script type="module">
     import { createAppShell } from "@ehsanrajol/rj-design-system/app-shell.js";
-    createAppShell({
-      items: [
-        { key: "home", label: "Start", href: "#home" },
-        { key: "list", label: "Liste", href: "#list" },
+    // Beispiel wie das Studio: zwei Gruppen, App-Name in der Marke, Abmelden als Formular.
+    const view = document.querySelector("main h1");
+    const shell = createAppShell({
+      app: "st",
+      homeHref: "#li-posts",
+      groups: [
+        { key: "linkedin", label: "Geschäftlich", hint: "LinkedIn", items: [
+          { key: "li-posts", label: "Posts", href: "#li-posts", tab: true },
+          { key: "li-ideas", label: "Neue Idee", href: "#li-ideas", tab: true },
+          { key: "li-research", label: "Research", href: "#li-research", tab: true },
+          { key: "li-inspiration", label: "Inspiration", href: "#li-inspiration" },
+        ] },
+        { key: "instagram", label: "Privat", hint: "Instagram", items: [
+          { key: "ig-posts", label: "Posts", href: "#ig-posts" },
+          { key: "ig-ideas", label: "Neue Idee", href: "#ig-ideas" },
+        ] },
       ],
-      active: "home",
-      onSignOut: () => alert("Abgemeldet (Pilot)"),
+      active: "li-posts",
+      navigate: (item) => { shell.update({ active: item.key }); view.textContent = item.label; },
+      accountHref: "https://os.ehsanrajol.com/login",
+      settingsHref: false,
+      signOutForm: { action: "https://os.ehsanrajol.com/auth/logout", fields: { next: location.href } },
     }, { container: document.getElementById("shell") });
+    if (new URLSearchParams(location.search).get("theme")) document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme");
   </script>
 </body>
 </html>

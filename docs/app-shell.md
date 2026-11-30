@@ -14,7 +14,7 @@ import "@ehsanrajol/rj-design-system/app-shell.css";
 `mount(target, config, options?) -> { element, model, destroy }`
 
 - `target`: DOM-Element, in das die Shell eingehängt wird. Pflicht.
-- `config`: `items`, `active`, `navigate`, `onSignOut` (Pflicht), `onAccount`, `settingsHref`, `focusMode`.
+- `config`: wie `createAppShell` (Tabelle der Felder in der README; ab 1.2.0 auch `app`, `groups`, `accountHref`, `signOutForm`).
 - `options.document`: optional, für Tests ohne Browser.
 
 ## Verhalten
