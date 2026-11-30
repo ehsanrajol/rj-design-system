@@ -133,7 +133,7 @@ export function createField(config, options = {}) {
   if (parts.help) element.append(parts.help);
   element.append(control, parts.error);
   if (config.onInput) d.on(control, kind === "select" ? "change" : "input", (event) => config.onInput(event));
-  return { element, control, setError: parts.setError, destroy: d.destroy };
+  return { element, control, label, setError: parts.setError, destroy: d.destroy };
 }
 
 export function createChoice(config, options = {}) {
@@ -150,11 +150,12 @@ export function createChoice(config, options = {}) {
   });
   const element = d.el("div", { class: `rj-choice rj-choice--${kind}` });
   const parts = describe(d, config, control, element);
-  element.append(control, d.text("label", { class: "rj-choice__label", for: config.id }, config.label));
+  const label = d.text("label", { class: "rj-choice__label", for: config.id }, config.label);
+  element.append(control, label);
   if (parts.help) element.append(parts.help);
   element.append(parts.error);
   if (config.onChange) d.on(control, "change", (event) => config.onChange(event));
-  return { element, control, setError: parts.setError, destroy: d.destroy };
+  return { element, control, label, setError: parts.setError, destroy: d.destroy };
 }
 
 export function createSwitch(config, options = {}) {

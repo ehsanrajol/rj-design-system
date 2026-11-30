@@ -1,6 +1,6 @@
 {
   "name": "@ehsanrajol/rj-design-system",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "RJ. Design System: Markentokens (CSS und JSON) und die Schrift Jost für EOS, ehsanrajol.com, Content Studio und Style.",
   "license": "MIT",
   "repository": {
@@ -26,6 +26,9 @@
     "./app-shell.css": "./src/app-shell.css",
     "./components.js": "./src/components.js",
     "./components.css": "./src/components.css",
+    "./composites.js": "./src/composites.js",
+    "./composites.css": "./src/composites.css",
+    "./validation.js": "./src/validation.js",
     "./icons.js": "./src/icons.js",
     "./react": "./src/react.js",
     "./package.json": "./package.json"

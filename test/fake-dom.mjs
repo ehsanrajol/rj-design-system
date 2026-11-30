@@ -6,13 +6,24 @@ export class FakeNode {
   hasAttribute(k) { return k in this.attrs; }
   removeAttribute(k) { delete this.attrs[k]; }
   append(...c) { this.children.push(...c); }
+  replaceChildren(...c) { this.children = [...c]; }
   remove() { this.removed = true; }
+  focus() { FakeNode.active = this; }
   addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
   removeEventListener(t, f) { this.listeners[t] = (this.listeners[t] || []).filter((g) => g !== f); }
-  emit(type, event = {}) { (this.listeners[type] || []).forEach((f) => f({ preventDefault() {}, ...event })); }
+  emit(type, event = {}) { (this.listeners[type] || []).forEach((f) => f({ preventDefault() { event.prevented = true; }, target: this, ...event })); }
   listenerCount() { return Object.values(this.listeners).reduce((n, l) => n + l.length, 0); }
   all() { return this.children.flatMap((c) => [c, ...c.all()]); }
   find(pred) { return this.all().find(pred); }
 }
-export const doc = { createElement: (t) => new FakeNode(t), createElementNS: (_n, t) => new FakeNode(t) };
+FakeNode.active = null;
+
+// Dokument mit Listenern (für Escape, Tab und Klick daneben) und activeElement, das focus() nachführt.
+export class FakeDocument extends FakeNode {
+  constructor() { super("#document"); }
+  createElement(t) { return new FakeNode(t); }
+  createElementNS(_n, t) { return new FakeNode(t); }
+  get activeElement() { return FakeNode.active; }
+}
+export const doc = new FakeDocument();
 export const opts = { document: doc };
