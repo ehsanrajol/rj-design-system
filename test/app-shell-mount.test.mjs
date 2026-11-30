@@ -26,8 +26,10 @@ test("mount rendert Navigation, Brand und App-Wechsler", () => {
   assert.equal(target.children[0], shell.element);
   const all = shell.element.all();
   assert.ok(all.some((n) => n.tag === "nav"));
-  assert.ok(all.some((n) => n.attrs["data-part"] === "brand" && n.textContent === "RJ. | App"));
-  assert.equal(all.filter((n) => n.attrs["data-part"] === "app").length, 4);
+  // 1.2.0: Die Marke ist ein Lockup mit Link; ohne config.app bleibt der neutrale Name.
+  assert.ok(all.some((n) => n.attrs["data-part"] === "brand" && n.attrs["aria-label"] === "RJ. App"));
+  assert.equal(shell.model.brand, "RJ. | App");
+  assert.equal(all.filter((n) => n.attrs.class === "rj-shell__sidebar")[0].all().filter((n) => n.attrs["data-part"] === "app").length, 4);
 });
 
 test("aria-current am aktuellen Eintrag und benannter nav-Landmark", () => {
