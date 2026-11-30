@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Seitenlayout: alle Muster</title>
+  <!-- Pfade wie nach npm install (Import Map auf das Repo). Ohne Parameter: Überblick mit je einem Rahmen für hell und dunkel bei 390, 768 und 1440 px.
+       Mit ?embed=1&theme=light|dark zeigt die Seite alle Muster in der Breite des Fensters. -->
+  <script type="importmap">
+    { "imports": {
+      "@ehsanrajol/rj-design-system/components.js": "../../src/components.js",
+      "@ehsanrajol/rj-design-system/composites.js": "../../src/composites.js",
+      "@ehsanrajol/rj-design-system/layout.js": "../../src/layout.js",
+      "@ehsanrajol/rj-design-system/icons.js": "../../src/icons.js"
+    } }
+  </script>
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../src/components.css"><!-- @ehsanrajol/rj-design-system/components.css -->
+  <link rel="stylesheet" href="../../src/composites.css"><!-- @ehsanrajol/rj-design-system/composites.css -->
+  <link rel="stylesheet" href="../../src/layout.css"><!-- @ehsanrajol/rj-design-system/layout.css -->
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height-normal); }
+    .demo-overview { padding: var(--space-4); }
+    .demo-overview h1, .demo-overview h2 { font-weight: var(--font-weight-headline); }
+    .demo-overview iframe { max-width: 100%; height: 720px; border: 1px solid var(--border-strong); background: var(--bg); }
+    .demo-overview .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+    .demo-pattern { margin-bottom: var(--space-6); }
+    .demo-pattern > h2 { margin: 0 var(--space-4); font-size: var(--font-size-sm); color: var(--text-tertiary); font-weight: var(--font-weight-text); }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+  <script type="module">
+    import * as ui from "@ehsanrajol/rj-design-system/components.js";
+    import * as cx from "@ehsanrajol/rj-design-system/composites.js";
+    import * as lx from "@ehsanrajol/rj-design-system/layout.js";
+
+    const params = new URLSearchParams(location.search);
+    const app = document.getElementById("app");
+
+    if (!params.has("embed")) {
+      // Überblick: hell und dunkel bei 390, 768 und 1440 px (Rahmen laden dieselbe Seite mit ?embed=1).
+      app.className = "demo-overview";
+      const h1 = document.createElement("h1");
+      h1.textContent = "RJ. Seitenlayout (ab 1.5.0)";
+      app.append(h1);
+      for (const width of [390, 768, 1440]) {
+        const h2 = document.createElement("h2");
+        h2.textContent = `${width} px`;
+        const row = document.createElement("div");
+        row.className = "row";
+        for (const theme of ["light", "dark"]) {
+          const frame = document.createElement("iframe");
+          frame.src = `index.html?embed=1&theme=${theme}`;
+          frame.width = String(width);
+          frame.title = `${theme === "light" ? "Hell" : "Dunkel"}, ${width} px`;
+          row.append(frame);
+        }
+        app.append(h2, row);
+      }
+    } else {
+      const theme = params.get("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+
+      // Ein Abschnitt je Muster.
+      const pattern = (name, element) => {
+        const s = document.createElement("section");
+        s.className = "demo-pattern";
+        const h = document.createElement("h2");
+        h.textContent = name;
+        s.append(h, element);
+        app.append(s);
+      };
+      const demoForm = () => cx.createForm({
+        id: "demo-form", submitLabel: "Speichern",
+        fields: [{ name: "name", field: ui.createField({ id: "demo-name", label: "Name" }), required: true, rules: [cx.rules.length({ min: 2, max: 40 })] }],
+        onSubmit() {},
+      }).element;
+      const footer = () => lx.createFooter({ version: "1.5.0", imprintHref: "#impressum", privacyHref: "#datenschutz" }).element;
+      const actions = () => [
+        lx.createThemeToggle({ theme: params.get("theme") === "light" ? "light" : "dark", onChange: (next) => { document.documentElement.dataset.theme = next; } }).element,
+        lx.createAccountMenu({ name: "Beispiel Person", onSettings() {}, onSignOut() {} }).element,
+      ];
+
+      pattern("createPageHeader (Seitenkopf mit Titel und Aktionen)", lx.createPageHeader({ title: "Übersicht", description: "Titel mit Aktionen.", actions: [ui.createButton({ label: "Neu" }).element] }).element);
+      pattern("createSection (Abschnitt)", lx.createSection({ id: "demo-section", title: "Abschnitt", content: "Text im Abschnitt." }).element);
+      pattern("createPage (Seitenraster, Breite md)", lx.createPage({ title: "Seitenraster", width: "md", content: "Inhalt im Seitenraster.", actions: actions(), footer: footer() }).element);
+      pattern("createFormPage (Formularseite)", lx.createFormPage({ title: "Eintrag bearbeiten", form: demoForm(), footer: footer() }).element);
+      pattern("createListDetail (Liste-Detail)", lx.createListDetail({
+        title: "Einträge",
+        list: cx.createMenu({ id: "demo-list-menu", label: "Einträge", items: [{ key: "a", label: "Eintrag A" }, { key: "b", label: "Eintrag B" }] }).element,
+        detail: cx.createCard({ title: "Eintrag A", content: "Details zum Eintrag." }).element,
+        footer: footer(),
+      }).element);
+      pattern("createFooter (Footer für interne Apps)", lx.createFooter({ version: "1.5.0" }).element);
+      pattern("createAccountMenu (Konto-Menü)", lx.createAccountMenu({ name: "Beispiel Person", onSettings() {}, onSignOut() {} }).element);
+      pattern("createThemeToggle (Hell/Dunkel-Umschalter)", lx.createThemeToggle({ theme: "dark", onChange: (next) => { document.documentElement.dataset.theme = next; } }).element);
+      pattern("createLanguageSwitch (Sprachumschalter)", lx.createLanguageSwitch({ language: "de", onChange() {} }).element);
+      pattern("createSettingsPage (Einstellungsseite)", lx.createSettingsPage({ theme: "dark", language: "de", footer: footer(), onThemeChange(next) { document.documentElement.dataset.theme = next; }, onLanguageChange() {} }).element);
+    }
+  </script>
+</body>
+</html>

@@ -193,6 +193,47 @@ ConfirmDialog, Toast, Toaster, InlineMessage, Table, Card, Tabs, Menu, Skeleton,
 Beispiel mit allen Zuständen: `examples/composites/index.html` (`?theme=light|dark|system`); `examples/composites/overview.html` zeigt Hell und Dunkel
 bei 390, 768 und 1440 px. Die Version 1.4.0 ist vorbereitet; die 2FA-Freigabe ist ein eigener Schritt für Ehsan.
 
+## Seitenlayout (ab 1.5.0)
+
+Muster für Seiten interner Apps aus den Bausteinen von 1.3.0 und 1.4.0; alle bisherigen Exporte bleiben unverändert. Gleiche Regeln: nur Tokens,
+Radius über `var(--radius)` (0), Hell und Dunkel, `TypeError` bei ungültiger Config, `{ element, destroy(), … }`. Auth, Rechte und Speichern bleiben
+in den Apps: Menü und Umschalter rufen nur die übergebenen Callbacks und setzen kein `data-theme`. Die öffentliche Navigation von ehsanrajol.com
+bleibt Ausnahme (EHS-1815).
+
+```js
+import "@ehsanrajol/rj-design-system/components.css";
+import "@ehsanrajol/rj-design-system/composites.css";
+import "@ehsanrajol/rj-design-system/layout.css";
+import { createPage, createFooter } from "@ehsanrajol/rj-design-system/layout.js";
+
+const footer = createFooter({ version: "1.5.0", imprintHref: "/impressum", privacyHref: "/datenschutz" }, { document });
+const page = createPage({ title: "Übersicht", width: "lg", content: "…", footer: footer.element }, { document });
+```
+
+| Muster | Import (`…/layout.js`) | Schnittstelle |
+|---|---|---|
+| Seitenraster | `createPage` | `{ title, description, actions (Elemente), content (Text\|Element), footer (Element), width: xs\|sm\|md\|lg\|xl, language }`; `banner`, `main`, `contentinfo`. Breiten 320, 390, 768, 1024, 1440 px (Standard `lg`) |
+| Seitenkopf | `createPageHeader` | `{ title, level 1–6, description, actions, language }`; Überschrift und Aktionen |
+| Abschnitt | `createSection` | `{ id, title, level 2–6, content, actions }`; benannt über die Überschrift |
+| Formularseite | `createFormPage` | `{ title, form (Element), actions, footer, width }` (Standard `sm`) |
+| Liste-Detail | `createListDetail` | `{ title, list, detail, listLabel, detailLabel, emptyText, footer, width }` (Standard `xl`); unter 768 px untereinander |
+| Footer | `createFooter` | `{ version, imprintHref, privacyHref, language }`; Links „Impressum“ und „Datenschutz“, Text „Version …“ |
+| Konto-Menü | `createAccountMenu` | `{ id, name, items, onSettings, onSignOut, language }` auf Basis von `createMenu` |
+| Einstellungsseite | `createSettingsPage` | `{ title, theme, language, onThemeChange, onLanguageChange, sections: [{ id, title, content }], footer, width }` |
+| Hell/Dunkel | `createThemeToggle` | `{ theme: dark\|light, onChange(theme), language }`; `aria-pressed`, `setTheme(theme)` |
+| Sprache | `createLanguageSwitch` | `{ id, language, onChange(language) }`; Auswahlfeld „de“/„en“ |
+| Stil | `layout.css` | Klassen `rj-page`, `rj-page-header`, `rj-section`, `rj-list-detail`, `rj-settings`, `rj-footer` (setzt `components.css` und `composites.css` voraus) |
+
+Fehlende Pflichtangaben brechen nicht: ein fehlender Titel zeigt „⟦Titel fehlt⟧“, eine fehlende Version „Version ⟦fehlt⟧“; eine unbekannte
+Sprache fällt auf Deutsch zurück (`src/i18n.js`). Fehlen die Adressen im Footer, zeigen die Links auf `/impressum` und `/datenschutz`.
+
+React: `createLayout(React)` aus `@ehsanrajol/rj-design-system/react` liefert `{ PageHeader, Section, Page, FormPage, ListDetail, Footer,
+AccountMenu, ThemeToggle, LanguageSwitch, SettingsPage }` nach dem Muster von `createComposites`.
+
+Beispiel: `examples/layout/index.html` zeigt alle Muster in Hell und Dunkel bei 390, 768 und 1440 px (`?embed=1&theme=light|dark` zeigt eine
+einzelne Ansicht). Die Version 1.5.0 ist vorbereitet; die 2FA-Freigabe des npm-Releases ist ein eigener Schritt für Ehsan.
+Offen: Playwright-E2E für die sichtbaren Muster läuft in der vollen Prüfung im Merge-Zug, nicht in `npm test`.
+
 ## Wartung
 
 1. Werte nur in `tokens.json` ändern, dann `npm run build` und `npm test`.
