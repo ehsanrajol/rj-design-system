@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Zusammengesetzte Bausteine: alle Zustände</title>
+  <!-- Pfade wie nach npm install (Import Map auf das Repo). Thema: ?theme=light|dark|system. Überblick in 390, 768 und 1440 px: overview.html -->
+  <script type="importmap">
+    { "imports": {
+      "@ehsanrajol/rj-design-system/components.js": "../../src/components.js",
+      "@ehsanrajol/rj-design-system/composites.js": "../../src/composites.js",
+      "@ehsanrajol/rj-design-system/icons.js": "../../src/icons.js",
+      "@ehsanrajol/rj-design-system/validation.js": "../../src/validation.js"
+    } }
+  </script>
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../src/components.css"><!-- @ehsanrajol/rj-design-system/components.css -->
+  <link rel="stylesheet" href="../../src/composites.css"><!-- @ehsanrajol/rj-design-system/composites.css -->
+  <style>
+    body { margin: 0; padding: var(--space-4); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height-normal); }
+    h1 { margin: 0 0 var(--space-4); font-size: var(--font-size-xl); font-weight: var(--font-weight-headline); }
+    h2 { margin: var(--space-6) 0 var(--space-3); font-size: var(--font-size-lg); font-weight: var(--font-weight-headline); }
+    section > div { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
+    section > div.stack { flex-direction: column; align-items: stretch; max-width: 520px; }
+    section > div.stack > * { max-width: none; }
+  </style>
+</head>
+<body>
+  <h1>RJ. Zusammengesetzte Bausteine</h1>
+  <main id="app"></main>
+  <script type="module">
+    import * as ui from "@ehsanrajol/rj-design-system/components.js";
+    import * as cx from "@ehsanrajol/rj-design-system/composites.js";
+
+    const theme = new URLSearchParams(location.search).get("theme");
+    if (theme) document.documentElement.dataset.theme = theme;
+
+    const app = document.getElementById("app");
+    // Ein Abschnitt je Baustein; `stack` stapelt die Elemente, sonst laufen sie in einer Reihe.
+    const section = (title, parts, stack = false) => {
+      const s = document.createElement("section");
+      const h = document.createElement("h2");
+      h.textContent = title;
+      const row = document.createElement("div");
+      if (stack) row.className = "stack";
+      for (const p of parts) row.append(p.element || p);
+      s.append(h, row);
+      app.append(s);
+    };
+
+    section("Pflichtmarke und Feldgruppe", [
+      cx.createFieldGroup({
+        id: "grp-app", legend: "App wählen", help: "Genau eine App.", required: true,
+        fields: ["EOS", "Studio", "Style"].map((label, i) => ui.createChoice({ id: `grp-${i}`, kind: "radio", name: "grp", label, checked: i === 0 })),
+      }),
+    ], true);
+
+    const name = ui.createField({ id: "form-name", label: "Name" });
+    const mail = ui.createField({ id: "form-mail", label: "E-Mail", type: "email", help: "Wir antworten an diese Adresse." });
+    const age = ui.createField({ id: "form-age", label: "Alter", type: "number" });
+    const date = ui.createField({ id: "form-date", label: "Datum (TT.MM.JJJJ)" });
+    const agb = ui.createChoice({ id: "form-agb", label: "Ich stimme zu" });
+    const toaster = cx.createToaster();
+    document.body.append(toaster.element);
+    const form = cx.createForm({
+      id: "demo-form", submitLabel: "Absenden",
+      fields: [
+        { name: "name", field: name, required: true, rules: [cx.rules.length({ min: 2, max: 40 })] },
+        { name: "mail", field: mail, required: true, rules: [cx.rules.email()] },
+        { name: "age", field: age, rules: [cx.rules.number({ min: 0, max: 120, integer: true })] },
+        { name: "date", field: date, rules: [cx.rules.date({ min: "01.01.2000" })] },
+        { name: "agb", field: agb, required: true },
+      ],
+      onSubmit: () => toaster.show({ tone: "success", message: "Formular gesendet (nur Beispiel).", duration: 4000 }),
+    });
+    section("Formular mit Fehlerzusammenfassung (leer absenden zeigt die Fehler)", [form], true);
+    const invalid = cx.createForm({
+      fields: [{ name: "mail", field: ui.createField({ id: "inv-mail", label: "E-Mail", value: "kein-mail" }), required: true, rules: [cx.rules.email()] }],
+      onSubmit() {},
+    });
+    invalid.validate();
+    section("Formular im Fehlerzustand", [invalid], true);
+
+    const opener = ui.createButton({ label: "Dialog öffnen", variant: "secondary", onClick: () => dialog.open() });
+    const dialog = cx.createDialog({
+      id: "demo-dialog", title: "Dialog", content: "Modal mit Fokusfalle. Escape, der Hintergrund oder die Schaltfläche schließen ihn.",
+      actions: [ui.createButton({ label: "Fertig", onClick: () => dialog.close() }).element],
+    });
+    const killer = ui.createButton({ label: "Bestätigungsdialog öffnen", variant: "danger", onClick: () => confirm.open() });
+    const confirm = cx.createConfirmDialog({
+      id: "demo-confirm", title: "Eintrag löschen?", message: "Das lässt sich nicht rückgängig machen.", tone: "danger", confirmLabel: "Löschen",
+      onConfirm: () => toaster.show({ tone: "info", message: "Gelöscht (nur Beispiel).", duration: 4000 }),
+    });
+    section("Dialog und Bestätigungsdialog", [opener, killer, dialog.element, confirm.element]);
+
+    section("Inline-Meldung", ["success", "warning", "error", "info"].map((tone) => cx.createInlineMessage({ tone, title: tone, message: "Text der Meldung, der auch umbrechen darf." })), true);
+    section("Toast (hier fest, im Einsatz über createToaster)", ["success", "warning", "error", "info"].map((tone) => cx.createToast({ tone, message: `Toast ${tone}`, duration: 0 })), true);
+    section("Toaster", [ui.createButton({ label: "Toast zeigen", variant: "secondary", onClick: () => toaster.show({ tone: "success", message: "Gespeichert.", duration: 4000 }) })]);
+
+    const table = cx.createTable({
+      caption: "Apps (Spaltenköpfe sortieren; unter 768 px als Karten)",
+      columns: [{ key: "name", label: "Name", sortable: true }, { key: "users", label: "Nutzer", sortable: true }, { key: "state", label: "Status" }],
+      rows: [{ name: "EOS", users: 12, state: "Live" }, { name: "Studio", users: 4, state: "Live" }, { name: "Learning", users: 30, state: "Beta" }],
+    });
+    section("Tabelle", [table]);
+    section("Tabelle leer", [cx.createTable({ caption: "Leere Tabelle", columns: [{ key: "name", label: "Name" }], rows: [] })]);
+
+    section("Karte", [cx.createCard({ title: "Karte", content: "Inhalt der Karte.", footer: "Fußbereich" })]);
+    section("Tabs", [cx.createTabs({
+      id: "demo-tabs", label: "Bereiche",
+      tabs: [{ key: "a", label: "Übersicht", panel: "Inhalt 1" }, { key: "b", label: "Details", panel: "Inhalt 2" }, { key: "c", label: "Verlauf", panel: "Inhalt 3" }],
+    })], true);
+    section("Menü", [cx.createMenu({
+      id: "demo-menu", label: "Aktionen",
+      items: [{ key: "a", label: "Bearbeiten" }, { key: "b", label: "Teilen", disabled: true }, { key: "c", label: "Archivieren" }],
+    })]);
+    section("Ladezustand (Skeleton)", [cx.createSkeleton({ lines: 3 })], true);
+    section("Leerzustand", [cx.createEmptyState({ title: "Noch nichts da", text: "Lege den ersten Eintrag an.", action: ui.createButton({ label: "Neu anlegen" }).element })], true);
+    section("Fehlerzustand", [cx.createErrorState({ onRetry: () => {} })], true);
+    section("Pflichtmarke", [(() => {
+      const p = document.createElement("p");
+      p.append("Beispiel", cx.createRequiredMark().element);
+      return p;
+    })()]);
+    const summary = cx.createErrorSummary({ title: "Bitte prüfen Sie Ihre Eingaben:" });
+    summary.show([{ control: name.control, label: "Name", message: "Dieses Feld ist ein Pflichtfeld." }, { control: mail.control, label: "E-Mail", message: "Bitte eine gültige E-Mail-Adresse eingeben." }]);
+    section("Fehlerzusammenfassung", [summary], true);
+  </script>
+</body>
+</html>
