@@ -1,0 +1,81 @@
+/* RJ. Seitenlayout (ab 1.5.0): nur Tokens aus tokens.css, keine festen Farbwerte, Radius aus --radius. Setzt components.css und composites.css voraus. */
+/* Entscheidung von EOS: Der Haltepunkt 768 px steht als Zahl in @media (Breakpoint-Variablen gelten dort nicht). */
+.rj-page, .rj-page-header, .rj-section, .rj-footer, .rj-list-detail, .rj-settings {
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-text);
+  color: var(--text);
+}
+
+/* Seitenraster: Inhaltsbreiten 320 / 390 / 768 / 1024 / 1440 px, mittig, mit seitlichem Rand */
+.rj-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: var(--space-4);
+  background: var(--bg);
+}
+.rj-page[data-width="xs"] { max-width: var(--breakpoint-xs); }
+.rj-page[data-width="sm"] { max-width: var(--breakpoint-sm); }
+.rj-page[data-width="md"] { max-width: var(--breakpoint-md); }
+.rj-page[data-width="lg"] { max-width: var(--breakpoint-lg); }
+.rj-page[data-width="xl"] { max-width: var(--breakpoint-xl); }
+.rj-page__main { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-5); min-width: 0; }
+
+/* Seitenkopf */
+.rj-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+.rj-page-header__title { margin: 0; font-size: var(--font-size-xl); font-weight: var(--font-weight-headline); line-height: var(--line-height-tight); }
+.rj-page-header__text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.rj-page-header__actions, .rj-section__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+/* Abschnitt */
+.rj-section { display: flex; flex-direction: column; gap: var(--space-3); }
+.rj-section__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.rj-section__title { margin: 0; font-size: var(--font-size-lg); font-weight: var(--font-weight-headline); line-height: var(--line-height-tight); }
+.rj-section__text { margin: 0; color: var(--text-secondary); line-height: var(--line-height-normal); }
+
+/* Formularseite und Einstellungen */
+.rj-form-page { display: flex; flex-direction: column; gap: var(--space-4); }
+.rj-settings { display: flex; flex-direction: column; gap: var(--space-5); }
+.rj-settings__controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
+
+/* Liste-Detail: zwei Spalten, unter 768 px untereinander */
+.rj-list-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4); align-items: start; }
+.rj-list-detail__list, .rj-list-detail__detail {
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.rj-list-detail__empty { margin: 0; color: var(--text-tertiary); }
+@media (max-width: 767px) {
+  .rj-list-detail { grid-template-columns: minmax(0, 1fr); }
+  .rj-page { padding: var(--space-3); }
+}
+
+/* Footer für interne Apps */
+.rj-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+.rj-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.rj-footer .rj-link { display: inline-flex; align-items: center; min-height: var(--target-min); }
