@@ -51,8 +51,10 @@ createAppShell(
 );
 ```
 
-React (react ist optionale peerDependency): `createAppShellComponent(React)` aus `@ehsanrajol/rj-design-system/react`
+React (react ist optionale peerDependency, ab 1.1.1 React 18 oder 19): `createAppShellComponent(React)` aus `@ehsanrajol/rj-design-system/react`
 liefert die Komponente `<AppShell config={...} />`.
+
+Ab 1.1.1 gibt es zusätzlich `mount(target, config)` aus `app-shell.js` (zeigt Mount-Fehler im Ziel an, siehe `docs/app-shell.md`).
 
 Konfigurationsfelder: `items`, `active`, `navigate`, `onSignOut`, `onAccount`, `settingsHref`, `focusMode`.
 Die vier App-Ziele (OS., ST., SY., LR.) sind fest.

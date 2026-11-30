@@ -1,6 +1,6 @@
 # RJ. AppShell (Vanilla): Mount
 
-Version: 1.1.0 (`@ehsanrajol/rj-design-system`). Vertrag des Aufbaus: `rj-app-navigation.md`.
+Version: `mount` ab 1.1.1 (`@ehsanrajol/rj-design-system`); 1.1.0 hat nur `createAppShell(config, { container })`. Vertrag des Aufbaus: `rj-app-navigation.md`.
 
 ## Export-Pfad
 
