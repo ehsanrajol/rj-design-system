@@ -85,6 +85,55 @@ Ab 1.1.1 gibt es zusätzlich `mount(target, config)` aus `app-shell.js` (zeigt M
 
 Die vier App-Ziele (EOS, Studio, Style, Learning) sind fest.
 
+## Foundations und Bausteine (ab 1.3.0)
+
+Foundations stehen in `tokens.json` (`foundation`) und erscheinen in `tokens.css` themenunabhängig als Variablen:
+`--space-1…7` (4, 8, 12, 16, 24, 32, 48 px), `--font-size-xs…xl` (12, 13, 16, 18, 24 px), `--line-height-tight|normal`,
+`--breakpoint-xs…xl` (320, 390, 768, 1024, 1440 px; in `@media` als Zahl schreiben, Variablen gelten dort nicht),
+`--focus-ring`, `--focus-offset`, `--duration-fast|normal`, `--z-sticky|tabs|dropdown|overlay|tooltip`, `--target-min` (44 px).
+Schriftgewichte bleiben `--font-weight-text` (400) und `--font-weight-headline` (500).
+
+```js
+import "@ehsanrajol/rj-design-system/components.css";
+import { createButton, createField } from "@ehsanrajol/rj-design-system/components.js";
+import { createIcon, ICONS } from "@ehsanrajol/rj-design-system/icons.js";
+
+const save = createButton({ label: "Speichern", variant: "primary", onClick: () => {} }, { document });
+container.append(save.element); // save.setLoading(true), save.setDisabled(true), save.destroy()
+```
+
+Jede Factory aus `components.js` nimmt `(config, { document })`, wirft bei ungültiger Config einen `TypeError` („RJ Button: config.label …“)
+und liefert `{ element, destroy() }` plus Zustandsmethoden. Alle Bausteine nutzen nur Tokens (Hell und Dunkel), Radius 0, Klickziel 44 px.
+
+| Baustein | Import (`@ehsanrajol/rj-design-system/…`) | Schnittstelle |
+|---|---|---|
+| Button | `components.js` → `createButton` | `{ label, variant: primary\|secondary\|quiet\|danger, size: sm\|md\|lg, type, loading, disabled, onClick }`; `setLoading(bool)` (setzt `aria-busy`), `setDisabled(bool)` |
+| IconButton | `createIconButton` | `{ label (Pflicht, Screenreader-Name), icon, variant, size, disabled, onClick }` |
+| Link | `createLink` | `{ label, href, external }` (extern: `target="_blank"`, `rel`, Hinweis für Screenreader) |
+| Eingabefeld, Textbereich, Auswahl | `createField` | `{ id, label, kind: input\|textarea\|select, type, name, value, help, error, placeholder, required, disabled, options (Auswahl), onInput }`; `setError(text\|null)`, `control` |
+| Checkbox, Radio | `createChoice` | `{ id, label, kind: checkbox\|radio, name (Radio Pflicht), value, checked, help, error, disabled, onChange }`; `setError`, `control`. Radios gehören in ein `fieldset` mit `legend`. |
+| Schalter | `createSwitch` | `{ label, checked, disabled, onChange(on, event) }`; `setChecked(bool)`; `role="switch"` |
+| Badge | `createBadge` | `{ label, tone: neutral\|success\|warning\|error\|info }` |
+| Status | `createStatus` | `{ label, tone: success\|warning\|error\|info }` (Marker plus Text) |
+| Avatar | `createAvatar` | `{ name (Pflicht), src }` (ohne `src` Initialen) |
+| Trennlinie | `createDivider` | `{ orientation: horizontal\|vertical }` |
+| Spinner | `createSpinner` | `{ label }` (ohne Label dekorativ) |
+| Tooltip | `createTooltip` | `{ id, text, target (Element) }`; `show()`, `hide()`; Fokus, Hover, Escape |
+| Icons | `icons.js` → `createIcon(name, { size })`, `ICONS` | check, chevron-down, close, plus, info, alert (24er viewBox, Stroke 1.5) |
+| Stil | `components.css` | Klassen `rj-btn`, `rj-field`, `rj-choice`, `rj-switch`, `rj-badge`, `rj-status`, `rj-avatar`, `rj-divider`, `rj-spinner`, `rj-tooltip`, `rj-link`, `rj-icon` |
+
+React: `createComponents(React)` aus `@ehsanrajol/rj-design-system/react` liefert `{ Button, IconButton, Link, Field, Choice, Switch, Badge,
+Status, Avatar, Divider, Spinner, Tooltip }`. Props sind die Config des Bausteins plus `className` und `document`. Ein Baustein wird bei
+geänderten Props neu aufgebaut, außer bei Funktionen (`onClick`, `onInput` …): `value` und `checked` sind Startwerte, ihre Änderung baut den
+Baustein neu auf.
+
+Beispiel mit allen Zuständen: `examples/components/index.html` (Thema über `?theme=light|dark|system`); `examples/components/overview.html`
+zeigt Hell und Dunkel bei 390 und 1440 px nebeneinander.
+
+Offen (Owner): Abgleich mit `docs/rj-design-system-inventur.md` (iEhsanOS), das hier nicht lesbar war. Werte und Icons stammen aus
+`src/app-shell.css` und den Bausteinen selbst; ein Info-Farbtoken gibt es nicht, Info nutzt `--accent-ink`. Die 2FA-Freigabe von 1.3.0 ist
+ein eigener Schritt.
+
 ## Wartung
 
 1. Werte nur in `tokens.json` ändern, dann `npm run build` und `npm test`.

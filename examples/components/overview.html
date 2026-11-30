@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RJ. Bausteine: Überblick hell und dunkel, 390 und 1440 px</title>
+  <!-- Vier Ansichten derselben Seite (index.html): je Thema 390 und 1440 px Breite. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    body { margin: var(--space-4); background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+    h2 { margin: var(--space-5) 0 var(--space-2); font-size: var(--font-size-md); }
+    iframe { display: block; max-width: none; height: 900px; border: 1px solid var(--border-strong); }
+  </style>
+</head>
+<body>
+  <h1>RJ. Bausteine: Überblick</h1>
+  <h2>Dunkel, 390 px</h2>
+  <iframe title="Dunkel 390 px" src="index.html?theme=dark" width="390"></iframe>
+  <h2>Hell, 390 px</h2>
+  <iframe title="Hell 390 px" src="index.html?theme=light" width="390"></iframe>
+  <h2>Dunkel, 1440 px</h2>
+  <iframe title="Dunkel 1440 px" src="index.html?theme=dark" width="1440"></iframe>
+  <h2>Hell, 1440 px</h2>
+  <iframe title="Hell 1440 px" src="index.html?theme=light" width="1440"></iframe>
+</body>
+</html>
