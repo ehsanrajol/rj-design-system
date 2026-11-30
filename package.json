@@ -30,6 +30,8 @@
     "./composites.css": "./src/composites.css",
     "./validation.js": "./src/validation.js",
     "./icons.js": "./src/icons.js",
+    "./i18n.js": "./src/i18n.js",
+    "./format.js": "./src/format.js",
     "./react": "./src/react.js",
     "./package.json": "./package.json"
   },
