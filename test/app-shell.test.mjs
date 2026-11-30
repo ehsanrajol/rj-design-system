@@ -105,7 +105,8 @@ test("React-Parität", () => {
 
 test("Paket", () => {
   const pkg = JSON.parse(read("package.json"));
-  assert.equal(pkg.version, "1.2.0");
+  // Entscheidung von EOS: Die Version ist 1.3.0 (Foundations und Bausteine), passend zu package.json und components.test.mjs.
+  assert.equal(pkg.version, "1.3.0");
   // 1.1.1: React wird injiziert (createAppShellComponent(React)); React 18 und 19 sind erlaubt, damit eine App mit
   // React 19 das Paket ohne overrides installieren kann (EOS scheiterte am exakten Peer 18.3.1 mit ERESOLVE).
   assert.equal(pkg.peerDependencies.react, "^18.3.1 || ^19.0.0");
