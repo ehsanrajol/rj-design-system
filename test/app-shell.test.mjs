@@ -103,6 +103,28 @@ test("React-Parität", () => {
   assert.deepEqual(hrefs(container), hrefs(createAppShell(config, { document: doc }).element));
 });
 
+test("README-Testvertrag", () => {
+  const source = read("src/app-shell.js");
+  const names = ["Hauptnavigation", "Tabs", "Apps", "Mehr", "Konto", "Einstellungen", "Abmelden"];
+  const section = (md, heading) => {
+    const start = md.indexOf(`${heading} Testvertrag\n`);
+    assert.ok(start >= 0, `${heading} Testvertrag`);
+    const rest = md.slice(start + 1);
+    const end = rest.search(/\n#{1,3} /);
+    return end < 0 ? rest : rest.slice(0, end);
+  };
+  const readme = section(read("README.md"), "###");
+  assert.ok(readme.length < 1200, `README-Testvertrag: ${readme.length} Zeichen`);
+  const docs = section(read("docs/app-shell.md"), "##");
+  for (const name of names) {
+    assert.ok(source.includes(`"${name}"`), `Quelltext: ${name}`);
+    assert.ok(readme.includes(name), `README: ${name}`);
+    assert.ok(docs.includes(name), `docs: ${name}`);
+  }
+  // Entscheidung von EOS: „240 px“ wird gegen das CSS geprüft, die Zahl steht nicht im Quelltext der Shell.
+  assert.ok(read("src/app-shell.css").includes("--rj-shell-sidebar-width: 240px"));
+});
+
 test("Paket", () => {
   const pkg = JSON.parse(read("package.json"));
   // Entscheidung von EOS: Die Version ist 1.5.0 (Seitenlayout), passend zu package.json und components.test.mjs.

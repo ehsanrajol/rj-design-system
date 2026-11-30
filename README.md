@@ -85,6 +85,15 @@ Ab 1.1.1 gibt es zusätzlich `mount(target, config)` aus `app-shell.js` (zeigt M
 
 Die vier App-Ziele (EOS, Studio, Style, Learning) sind fest.
 
+### Testvertrag
+
+- Marke: Link „RJ. <App-Name>“ zu `homeHref`.
+- Ab 1024 px: `navigation` „Hauptnavigation“, 240 px breit. Reihenfolge: Marke, Hauptpunkte (mit `groups` je ein `group`), App-Wechsler, Konto, Einstellungen, Button „Abmelden“.
+- Wechsler: `list` „Apps“ mit vier Links (EOS, Studio, Style, Learning); die eigene App trägt `aria-current="page"`.
+- Unter 1024 px: Leiste oben mit der Marke, `navigation` „Tabs“ mit den `tab: true`-Punkten (höchstens 5) und Button „Mehr“ (`aria-expanded`); der Rest erscheint erst nach dem Klick.
+- Beide Leisten stehen immer im DOM, das CSS blendet eine aus.
+- React-Adapter: baut erst im Browser auf und bei jedem neuen `config`-Objekt neu; `config` mit `useMemo` stabil halten.
+
 ## Foundations und Bausteine (ab 1.3.0)
 
 Foundations stehen in `tokens.json` (`foundation`) und erscheinen in `tokens.css` themenunabhängig als Variablen:
