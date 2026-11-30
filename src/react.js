@@ -3,6 +3,7 @@
 // Entscheidung von EOS: Factory statt `import "react"`, kleinste Lösung ohne Dependency im Repo.
 import { createAppShell } from "./app-shell.js";
 import * as parts from "./components.js";
+import * as composites from "./composites.js";
 
 export function createAppShellComponent(React) {
   return function AppShell({ config, className, document }) {
@@ -34,9 +35,39 @@ const FACTORIES = {
   Tooltip: parts.createTooltip,
 };
 
+// Bausteine ab 1.4.0: createComposites(React) liefert { RequiredMark, FieldGroup, ErrorSummary, Form, Dialog, ConfirmDialog, Toast,
+// Toaster, InlineMessage, Table, Card, Tabs, Menu, Skeleton, EmptyState, ErrorState } nach demselben Muster wie createComponents.
+// Entscheidung von EOS: Dialog und ConfirmDialog öffnen über die Prop open (Startwert beim Aufbau); eine Änderung baut den Baustein neu auf.
+const COMPOSITES = {
+  RequiredMark: composites.createRequiredMark,
+  FieldGroup: composites.createFieldGroup,
+  ErrorSummary: composites.createErrorSummary,
+  Form: composites.createForm,
+  Dialog: composites.createDialog,
+  ConfirmDialog: composites.createConfirmDialog,
+  Toast: composites.createToast,
+  Toaster: composites.createToaster,
+  InlineMessage: composites.createInlineMessage,
+  Table: composites.createTable,
+  Card: composites.createCard,
+  Tabs: composites.createTabs,
+  Menu: composites.createMenu,
+  Skeleton: composites.createSkeleton,
+  EmptyState: composites.createEmptyState,
+  ErrorState: composites.createErrorState,
+};
+
 export function createComponents(React) {
+  return adapt(React, FACTORIES);
+}
+
+export function createComposites(React) {
+  return adapt(React, COMPOSITES);
+}
+
+function adapt(React, factories) {
   const out = {};
-  for (const [name, create] of Object.entries(FACTORIES)) {
+  for (const [name, create] of Object.entries(factories)) {
     out[name] = function RjComponent(props = {}) {
       const { className, document, ...config } = props;
       const ref = React.useRef(null);

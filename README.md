@@ -134,6 +134,65 @@ Offen (Owner): Abgleich mit `docs/rj-design-system-inventur.md` (iEhsanOS), das 
 `src/app-shell.css` und den Bausteinen selbst; ein Info-Farbtoken gibt es nicht, Info nutzt `--accent-ink`. Die 2FA-Freigabe von 1.3.0 ist
 ein eigener Schritt.
 
+## Zusammengesetzte Bausteine und Validierung (ab 1.4.0)
+
+Bausteine aus den Grundbausteinen (1.3.0); alle bisherigen Exporte bleiben unverändert. Gleiche Regeln: nur Tokens, Radius 0, Hell und
+Dunkel, Klickziel 44 px, `TypeError` bei ungültiger Config, `{ element, destroy(), … }`.
+
+```js
+import "@ehsanrajol/rj-design-system/components.css";
+import "@ehsanrajol/rj-design-system/composites.css";
+import { createField } from "@ehsanrajol/rj-design-system/components.js";
+import { createForm, createDialog, rules } from "@ehsanrajol/rj-design-system/composites.js";
+
+const mail = createField({ id: "mail", label: "E-Mail", type: "email" }, { document });
+const form = createForm({
+  fields: [{ name: "mail", field: mail, required: true, rules: [rules.email()] }],
+  submitLabel: "Senden",
+  onSubmit: (values) => {}, // nur bei gültigen Feldern
+}, { document });
+```
+
+| Baustein | Import (`…/composites.js`) | Schnittstelle |
+|---|---|---|
+| Pflichtmarke | `createRequiredMark` | `{}`; „ *“ sichtbar, „(Pflichtfeld)“ für Screenreader |
+| Feldgruppe | `createFieldGroup` | `{ id, legend, fields, help, required }` (`fieldset` mit `legend`, z. B. für Radios) |
+| Fehlerzusammenfassung | `createErrorSummary` | `{ title }`; `show([{ control, label, message }])`, `hide()`; `role="alert"`, Links springen zum Feld |
+| Formular | `createForm` | `{ id, fields: [{ name, field, rules, required, label }], submitLabel, summaryTitle, onSubmit(values, event) }`; `validate()`, `values()`. Fehler am Feld (`aria-invalid`, `aria-describedby`), Zusammenfassung, Fokus auf das erste fehlerhafte Feld, `aria-required` und Pflichtmarke bei `required` |
+| Dialog | `createDialog` | `{ id, title, content (Text\|Element), actions (Elemente), role: dialog\|alertdialog, closeLabel, initialFocus, open, onClose }`; `open()`, `close()`, `isOpen`. Modal, Fokusfalle, Escape, Klick auf den Hintergrund, Fokus kehrt zurück |
+| Bestätigungsdialog | `createConfirmDialog` | `{ id, title, message, tone: primary\|danger, confirmLabel, cancelLabel, onConfirm, onCancel }`; `alertdialog`, bei `danger` liegt der Fokus zuerst auf „Abbrechen“ |
+| Toast | `createToast` | `{ tone: success\|warning\|error\|info, message, title, duration (ms, 0 = bleibt), dismissLabel, onClose }`; Erfolg und Info `role="status"` und nach 6000 ms weg, Warnung und Fehler `role="alert"` und bleiben bis zum Schließen; Hover und Fokus pausieren |
+| Toaster | `createToaster` | `{ label }`; `show(toastConfig)`, `clear()`; benannte Region für Toasts |
+| Inline-Meldung | `createInlineMessage` | `{ tone, message, title }`; Rollen wie beim Toast |
+| Tabelle | `createTable` | `{ caption, columns: [{ key, label, sortable, format }], rows, emptyText, sort: { key, direction }, onSort }`; `setRows`, `sortBy(key, direction)`, `getSort()`. `aria-sort`, leerer Zustand, unter 768 px jede Zeile als Karte |
+| Karte | `createCard` | `{ title, level 2–6, content, footer }` |
+| Tabs | `createTabs` | `{ id, label, tabs: [{ key, label, panel }], active, onChange }`; `select(key)`, `getActive()`; Pfeile, Home, Ende |
+| Menü | `createMenu` | `{ id, label, variant, items: [{ key, label, disabled, onSelect }] }`; `open()`, `close()`; Pfeile, Home, Ende, Escape, Tab |
+| Ladezustand | `createSkeleton` | `{ lines 1–12, label }` |
+| Leerzustand | `createEmptyState` | `{ title, text, action (Element) }` |
+| Fehlerzustand | `createErrorState` | `{ title, text, retryLabel, onRetry }`; `role="alert"` |
+| Stil | `composites.css` | Klassen `rj-form`, `rj-group`, `rj-summary`, `rj-dialog`, `rj-overlay`, `rj-message`, `rj-toast`, `rj-table`, `rj-card`, `rj-tabs`, `rj-menu`, `rj-skeleton`, `rj-state` (setzt `components.css` voraus) |
+
+Validierungsregeln (`…/validation.js`) sind reine Funktionen: Wert rein, `null` (gültig) oder deutsche Meldung raus. Leere Werte sind für jede Regel
+außer der Pflichtregel gültig. Fachregeln und Serverprüfung bleiben in der jeweiligen App.
+
+| Funktion | Regel | Fabrik für Formulare |
+|---|---|---|
+| `validateRequired(value)` | nicht leer (auch nicht nur Leerzeichen, `false` oder leere Liste) | `rules.required()` |
+| `validateLength(value, { min, max })` | Länge in Zeichen (Codepunkte) | `rules.length(options)` |
+| `validateEmail(value)` | einfache Adressform, höchstens 254 Zeichen | `rules.email()` |
+| `validateNumber(value, { min, max, integer })` | Punkt oder Komma als Dezimaltrenner, keine Tausendertrenner | `rules.number(options)` |
+| `validateDate(value, { min, max })` | `JJJJ-MM-TT` oder `TT.MM.JJJJ`, echtes Kalenderdatum | `rules.date(options)` |
+
+Dazu `validate(value, [rules])` (erste Meldung), `isEmpty`, `parseNumber`, `parseDate`.
+
+React: `createComposites(React)` aus `@ehsanrajol/rj-design-system/react` liefert `{ RequiredMark, FieldGroup, ErrorSummary, Form, Dialog,
+ConfirmDialog, Toast, Toaster, InlineMessage, Table, Card, Tabs, Menu, Skeleton, EmptyState, ErrorState }` nach dem Muster von
+`createComponents` (Config als Props plus `className`, `document`; Funktionen lösen keinen Neuaufbau aus).
+
+Beispiel mit allen Zuständen: `examples/composites/index.html` (`?theme=light|dark|system`); `examples/composites/overview.html` zeigt Hell und Dunkel
+bei 390, 768 und 1440 px. Die Version 1.4.0 ist vorbereitet; die 2FA-Freigabe ist ein eigener Schritt für Ehsan.
+
 ## Wartung
 
 1. Werte nur in `tokens.json` ändern, dann `npm run build` und `npm test`.
