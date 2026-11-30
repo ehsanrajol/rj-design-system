@@ -167,3 +167,22 @@ export function createAppShell(config, options = {}) {
   if (options.container) options.container.append(root);
   return { element: root, model, destroy: () => root.remove && root.remove() };
 }
+
+// mount(target, config, options?) -> { element, model, destroy }. Dokumentiert in docs/app-shell.md.
+// Entscheidung von EOS: Fehler beim Mount werden als role="alert" im Ziel angezeigt und erneut geworfen; vorhandener Inhalt des Ziels bleibt unangetastet und bedienbar.
+export function mount(target, config, options = {}) {
+  if (!target || typeof target.append !== "function") fail("mount: Zielelement fehlt");
+  try {
+    return createAppShell(config, { ...options, container: target });
+  } catch (error) {
+    const doc = options.document || globalThis.document;
+    if (doc) {
+      const box = doc.createElement("div");
+      box.setAttribute("role", "alert");
+      box.setAttribute("data-part", "mount-error");
+      box.textContent = error.message;
+      target.append(box);
+    }
+    throw error;
+  }
+}
