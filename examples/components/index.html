@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Bausteine: alle Zustände</title>
+  <!-- Pfade wie nach npm install (Import Map auf das Repo). Thema: ?theme=light|dark|system. Überblick in 390 und 1440 px: overview.html -->
+  <script type="importmap">
+    { "imports": {
+      "@ehsanrajol/rj-design-system/components.js": "../../src/components.js",
+      "@ehsanrajol/rj-design-system/icons.js": "../../src/icons.js"
+    } }
+  </script>
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../src/components.css"><!-- @ehsanrajol/rj-design-system/components.css -->
+  <style>
+    body { margin: 0; padding: var(--space-4); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height-normal); }
+    h1 { margin: 0 0 var(--space-4); font-size: var(--font-size-xl); font-weight: var(--font-weight-headline); }
+    h2 { margin: var(--space-6) 0 var(--space-3); font-size: var(--font-size-lg); font-weight: var(--font-weight-headline); }
+    section > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+    section > div.stack { flex-direction: column; align-items: stretch; max-width: 420px; }
+  </style>
+</head>
+<body>
+  <h1>RJ. Bausteine</h1>
+  <main id="app"></main>
+  <script type="module">
+    import * as ui from "@ehsanrajol/rj-design-system/components.js";
+    import { ICONS, createIcon } from "@ehsanrajol/rj-design-system/icons.js";
+
+    const theme = new URLSearchParams(location.search).get("theme");
+    if (theme) document.documentElement.dataset.theme = theme;
+
+    const app = document.getElementById("app");
+    // Ein Abschnitt je Baustein; `stack` stapelt die Elemente (Felder), sonst laufen sie in einer Reihe.
+    const section = (title, parts, stack = false) => {
+      const s = document.createElement("section");
+      const h = document.createElement("h2");
+      h.textContent = title;
+      const row = document.createElement("div");
+      if (stack) row.className = "stack";
+      for (const p of parts) row.append(p.element || p);
+      s.append(h, row);
+      app.append(s);
+    };
+    const load = (b) => { b.setLoading(true); return b; };
+    const off = (b) => { b.setDisabled(true); return b; };
+
+    section("Button: Varianten", ui.BUTTON_VARIANTS.map((variant) => ui.createButton({ label: variant, variant })));
+    section("Button: Größen", ui.SIZES.map((size) => ui.createButton({ label: size, size })));
+    section("Button: Laden und deaktiviert", [
+      load(ui.createButton({ label: "Speichern" })),
+      load(ui.createButton({ label: "Löschen", variant: "danger" })),
+      off(ui.createButton({ label: "Primär" })),
+      off(ui.createButton({ label: "Sekundär", variant: "secondary" })),
+      off(ui.createButton({ label: "Gefahr", variant: "danger" })),
+    ]);
+    section("IconButton", [
+      ui.createIconButton({ label: "Schließen", icon: "close" }),
+      ui.createIconButton({ label: "Hinzufügen", icon: "plus", variant: "primary" }),
+      ui.createIconButton({ label: "Löschen", icon: "close", variant: "danger" }),
+      ui.createIconButton({ label: "Nicht verfügbar", icon: "info", disabled: true }),
+    ]);
+    section("Link", [
+      ui.createLink({ label: "Interner Link", href: "#" }),
+      ui.createLink({ label: "Externer Link", href: "https://ehsanrajol.com", external: true }),
+    ]);
+    section("Eingabefeld, Textbereich, Auswahl", [
+      ui.createField({ id: "f-name", label: "Name", help: "So erscheint er in der App.", placeholder: "Vorname" }),
+      ui.createField({ id: "f-mail", label: "E-Mail", type: "email", value: "ungültig", error: "Bitte eine gültige E-Mail eingeben." }),
+      ui.createField({ id: "f-off", label: "Deaktiviert", value: "Nicht änderbar", disabled: true }),
+      ui.createField({ id: "f-text", label: "Notiz", kind: "textarea", help: "Optional." }),
+      ui.createField({ id: "f-sel", label: "App", kind: "select", value: "st", options: [{ value: "os", label: "EOS" }, { value: "st", label: "Studio" }, { value: "sy", label: "Style" }, { value: "lr", label: "Learning" }] }),
+      ui.createField({ id: "f-sel-err", label: "Auswahl mit Fehler", kind: "select", options: [{ value: "a", label: "Eintrag A" }], error: "Bitte wählen." }),
+    ], true);
+    section("Checkbox und Radio", [
+      ui.createChoice({ id: "c-1", label: "Newsletter", help: "Höchstens einmal im Monat." }),
+      ui.createChoice({ id: "c-2", label: "Bedingungen akzeptiert", checked: true }),
+      ui.createChoice({ id: "c-3", label: "Pflichtfeld", error: "Bitte bestätigen." }),
+      ui.createChoice({ id: "c-4", label: "Deaktiviert", disabled: true }),
+      ui.createChoice({ id: "r-1", kind: "radio", name: "r", label: "Option A", checked: true }),
+      ui.createChoice({ id: "r-2", kind: "radio", name: "r", label: "Option B" }),
+    ], true);
+    section("Schalter", [
+      ui.createSwitch({ label: "Aus" }),
+      ui.createSwitch({ label: "An", checked: true }),
+      ui.createSwitch({ label: "Deaktiviert", disabled: true }),
+    ]);
+    section("Badge", ui.TONES.map((tone) => ui.createBadge({ label: tone, tone })));
+    section("Status", ["success", "warning", "error", "info"].map((tone) => ui.createStatus({ label: tone, tone })));
+    section("Avatar", [ui.createAvatar({ name: "Ehsan Rajol" }), ui.createAvatar({ name: "Studio" })]);
+    section("Trennlinie", [ui.createDivider(), ui.createDivider({ orientation: "vertical" })]);
+    section("Spinner", [ui.createSpinner({ label: "Lädt" })]);
+    const tipTarget = ui.createButton({ label: "Mit Tooltip", variant: "secondary" });
+    section("Tooltip (Fokus, Hover; Escape schließt)", [ui.createTooltip({ id: "tip-1", text: "Erklärt die Aktion.", target: tipTarget.element })]);
+    section("Icons", Object.keys(ICONS).map((name) => createIcon(name, { size: 24 })));
+  </script>
+</body>
+</html>

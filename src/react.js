@@ -2,6 +2,7 @@
 // damit dieses Modul ohne installiertes react ladbar bleibt.
 // Entscheidung von EOS: Factory statt `import "react"`, kleinste Lösung ohne Dependency im Repo.
 import { createAppShell } from "./app-shell.js";
+import * as parts from "./components.js";
 
 export function createAppShellComponent(React) {
   return function AppShell({ config, className, document }) {
@@ -12,4 +13,50 @@ export function createAppShellComponent(React) {
     }, [config]);
     return React.createElement("div", { ref, className });
   };
+}
+
+// Bausteine ab 1.3.0: createComponents(React) liefert { Button, IconButton, Link, Field, Choice, Switch, Badge, Status, Avatar,
+// Divider, Spinner, Tooltip }. Props = Config des Vanilla-Bausteins plus className und document; der Baustein wird in ein
+// <span style="display: contents"> gehängt und beim Entfernen mit destroy() abgebaut.
+// Entscheidung von EOS: Der Baustein wird bei geänderten Nicht-Funktions-Props neu aufgebaut (value und checked sind Startwerte), das ist die kleinste Lösung.
+const FACTORIES = {
+  Button: parts.createButton,
+  IconButton: parts.createIconButton,
+  Link: parts.createLink,
+  Field: parts.createField,
+  Choice: parts.createChoice,
+  Switch: parts.createSwitch,
+  Badge: parts.createBadge,
+  Status: parts.createStatus,
+  Avatar: parts.createAvatar,
+  Divider: parts.createDivider,
+  Spinner: parts.createSpinner,
+  Tooltip: parts.createTooltip,
+};
+
+export function createComponents(React) {
+  const out = {};
+  for (const [name, create] of Object.entries(FACTORIES)) {
+    out[name] = function RjComponent(props = {}) {
+      const { className, document, ...config } = props;
+      const ref = React.useRef(null);
+      // Funktionen (onClick, onInput …) ändern sich bei jedem Render; sie laufen über latest und lösen keinen Neuaufbau aus,
+      // sonst gingen Fokus und Eingabe nach jedem Tastendruck verloren. Nur Nicht-Funktions-Props sind Abhängigkeiten.
+      const latest = React.useRef(config);
+      latest.current = config;
+      const stable = {};
+      for (const [k, v] of Object.entries(config)) stable[k] = typeof v === "function" ? (...args) => latest.current[k](...args) : v;
+      React.useEffect(() => {
+        const part = create(stable, { document });
+        ref.current.append(part.element);
+        return () => {
+          part.destroy();
+          part.element.remove();
+        };
+      }, Object.values(config).filter((v) => typeof v !== "function"));
+      return React.createElement("span", { ref, className, style: { display: "contents" } });
+    };
+    out[name].displayName = `Rj${name}`;
+  }
+  return out;
 }
