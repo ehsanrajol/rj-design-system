@@ -4,6 +4,7 @@
 import { createAppShell } from "./app-shell.js";
 import * as parts from "./components.js";
 import * as composites from "./composites.js";
+import * as layout from "./layout.js";
 
 export function createAppShellComponent(React) {
   return function AppShell({ config, className, document }) {
@@ -56,6 +57,25 @@ const COMPOSITES = {
   EmptyState: composites.createEmptyState,
   ErrorState: composites.createErrorState,
 };
+
+// Layout ab 1.5.0: createLayout(React) liefert { PageHeader, Section, Page, FormPage, ListDetail, Footer, AccountMenu, ThemeToggle,
+// LanguageSwitch, SettingsPage } nach demselben Muster; Inhalte (content, form, list, detail, footer) sind DOM-Elemente.
+const LAYOUT = {
+  PageHeader: layout.createPageHeader,
+  Section: layout.createSection,
+  Page: layout.createPage,
+  FormPage: layout.createFormPage,
+  ListDetail: layout.createListDetail,
+  Footer: layout.createFooter,
+  AccountMenu: layout.createAccountMenu,
+  ThemeToggle: layout.createThemeToggle,
+  LanguageSwitch: layout.createLanguageSwitch,
+  SettingsPage: layout.createSettingsPage,
+};
+
+export function createLayout(React) {
+  return adapt(React, LAYOUT);
+}
 
 export function createComponents(React) {
   return adapt(React, FACTORIES);
