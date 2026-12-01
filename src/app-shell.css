@@ -141,6 +141,9 @@
   box-shadow: none;
   border-top: 3px solid transparent;
 }
+/* Ab 1.6.0: In den Tabs steht das Icon über dem Text (fünf Tabs passen sonst ab 320 px nicht). */
+.rj-shell__tabs > ul > li > .rj-shell__link:has(.rj-shell__icon) { flex-direction: column; gap: 4px; font-size: 12px; }
+.rj-shell__tabs .rj-shell__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rj-shell__tabs > ul > li > .rj-shell__link[aria-current="page"],
 .rj-shell__tabs > ul > li > .rj-shell__link[data-active="true"],
 .rj-shell__tabs > ul > li > .rj-shell__link[aria-expanded="true"] { border-top-color: var(--accent-ink); background: transparent; }

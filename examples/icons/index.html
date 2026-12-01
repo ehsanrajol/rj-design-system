@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RJ. Icons</title>
+  <!-- Thema: ?theme=light|dark|system. Regeln: docs/icons.md -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    body { margin: 0; padding: var(--space-5); background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+    h1 { margin: 0 0 var(--space-2); font-size: var(--font-size-xl); font-weight: var(--font-weight-headline); }
+    p { margin: 0 0 var(--space-5); color: var(--text-secondary); }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    li { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-2); background: var(--surface); }
+    .sizes { display: flex; align-items: center; gap: var(--space-3); color: var(--text-secondary); }
+    small { font-size: var(--font-size-xs); color: var(--text-tertiary); }
+  </style>
+</head>
+<body>
+  <h1>RJ. Icons</h1>
+  <p>24er Raster, Strich 1.5, eckig. Einzige runde Form: der Markenpunkt.</p>
+  <ul id="grid"></ul>
+  <script type="module">
+    import { ICON_NAMES, createIcon } from "../../src/icons.js";
+    const theme = new URLSearchParams(location.search).get("theme");
+    if (theme) document.documentElement.dataset.theme = theme;
+    const grid = document.getElementById("grid");
+    for (const name of ICON_NAMES) {
+      const li = document.createElement("li");
+      const sizes = document.createElement("div");
+      sizes.className = "sizes";
+      sizes.append(...[16, 20, 24].map((size) => createIcon(name, { size })));
+      const label = document.createElement("small");
+      label.textContent = name;
+      li.append(createIcon(name, { size: 48 }), sizes, label);
+      grid.append(li);
+    }
+  </script>
+</body>
+</html>

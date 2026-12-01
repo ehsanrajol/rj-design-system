@@ -65,7 +65,7 @@ Konfigurationsfelder ab 1.2.0 (jede Config aus 1.1 bleibt gültig):
 
 | Feld | Bedeutung |
 |---|---|
-| `items` | Hauptpunkte `{ key, label, href, icon?, disabled?, tab? }`. `tab: true` wählt die Tabs unter 1024 px, sonst die ersten vier. |
+| `items` | Hauptpunkte `{ key, label, href, icon?, disabled?, tab? }`. `icon` ist ab 1.6.0 ein Name aus `icons.js` (z. B. `board`), ein SVG-Pfad bleibt gültig; Konto, Einstellungen, Abmelden und Mehr tragen feste Icons. `tab: true` wählt die Tabs unter 1024 px, sonst die ersten vier. |
 | `groups` | Statt `items`: benannte Gruppen `{ key, label, hint?, items }` (z. B. Studio: Geschäftlich und Privat). |
 | `active` | Schlüssel des aktuellen Punkts; unbekannt: nichts aktiv. |
 | `app`, `homeHref` | Marke „RJ. \| Studio“ als Link zur Startseite; die App ist im Wechsler mit `aria-current` markiert. |
@@ -128,7 +128,7 @@ und liefert `{ element, destroy() }` plus Zustandsmethoden. Alle Bausteine nutze
 | Trennlinie | `createDivider` | `{ orientation: horizontal\|vertical }` |
 | Spinner | `createSpinner` | `{ label }` (ohne Label dekorativ) |
 | Tooltip | `createTooltip` | `{ id, text, target (Element) }`; `show()`, `hide()`; Fokus, Hover, Escape |
-| Icons | `icons.js` → `createIcon(name, { size })`, `ICONS` | check, chevron-down, close, plus, info, alert (24er viewBox, Stroke 1.5) |
+| Icons | `icons.js` → `createIcon(name, { size, className })`, `iconSvg(name, { size, className })`, `ICONS`, `ICON_NAMES`, `isIcon` | ab 1.6.0 der ganze RJ.-Icon-Satz (über 80 Icons, 24er viewBox, Stroke 1.5, eckig), siehe `docs/icons.md` |
 | Stil | `components.css` | Klassen `rj-btn`, `rj-field`, `rj-choice`, `rj-switch`, `rj-badge`, `rj-status`, `rj-avatar`, `rj-divider`, `rj-spinner`, `rj-tooltip`, `rj-link`, `rj-icon` |
 
 React: `createComponents(React)` aus `@ehsanrajol/rj-design-system/react` liefert `{ Button, IconButton, Link, Field, Choice, Switch, Badge,
@@ -242,6 +242,13 @@ AccountMenu, ThemeToggle, LanguageSwitch, SettingsPage }` nach dem Muster von `c
 Beispiel: `examples/layout/index.html` zeigt alle Muster in Hell und Dunkel bei 390, 768 und 1440 px (`?embed=1&theme=light|dark` zeigt eine
 einzelne Ansicht). Die Version 1.5.0 ist vorbereitet; die 2FA-Freigabe des npm-Releases ist ein eigener Schritt für Ehsan.
 Offen: Playwright-E2E für die sichtbaren Muster läuft in der vollen Prüfung im Merge-Zug, nicht in `npm test`.
+
+## Icons (ab 1.6.0)
+
+Ein Icon-Satz für alle Apps und die Website: 24er Raster, Strich 1.5, `currentColor`, eckig (square, miter), keine Radien.
+Die einzige runde Form ist der Markenpunkt. Regeln, feste Zuordnung (z. B. Freigeben `check`, Entwurf von Claude `sparkle`) und alle
+Namen: `docs/icons.md`, Ansicht: `examples/icons/index.html`. `icons.js` hat keine Imports und kann einzeln ausgeliefert werden;
+`app-shell.js` importiert es (Apps, die die AppShell ausliefern, liefern `icons.js` daneben aus).
 
 ## Wartung
 

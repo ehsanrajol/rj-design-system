@@ -1,4 +1,5 @@
 // RJ. AppShell (Vanilla). Reine Navigation, keine Geschäftslogik. Vertrag: docs/rj-app-navigation.md
+import { ICONS, isIcon } from "./icons.js";
 
 export const APP_TARGETS = Object.freeze([
   Object.freeze({ key: "os", label: "OS.", name: "EOS", href: "https://os.ehsanrajol.com" }),
@@ -21,6 +22,9 @@ function validateItems(list, where) {
   list.forEach((item, i) => {
     for (const f of ["key", "label", "href"])
       if (!item || !isText(item[f])) fail(`${where}[${i}].${f} muss ein nicht leerer String sein`);
+    // Ab 1.6.0: Name aus icons.js oder SVG-Pfad (beginnt mit M). Ein unbekannter Name fällt sofort auf statt leer zu zeichnen.
+    if (item.icon !== undefined && !(isIcon(item.icon) || (isText(item.icon) && /^[Mm]/.test(item.icon) && /\d/.test(item.icon))))
+      fail(`${where}[${i}].icon muss ein Icon-Name aus icons.js oder ein SVG-Pfad sein ("${item.icon}")`);
   });
 }
 
@@ -106,12 +110,16 @@ export function createAppShell(config, options = {}) {
   };
 
   // Icon-Policy: 20 px, Stroke 1.5, currentColor, immer vor dem Text.
-  const icon = (d) =>
-    d
+  // Ab 1.6.0: `icon` ist ein Name aus dem RJ.-Icon-Satz (icons.js); ein roher SVG-Pfad (1.2) bleibt gültig.
+  const icon = (value) => {
+    const d = isIcon(value) ? ICONS[value] : value;
+    return d
       ? el("svg", { class: "rj-shell__icon", viewBox: "0 0 24 24", width: "20", height: "20", fill: "none",
-          stroke: "currentColor", "stroke-width": "1.5", "aria-hidden": "true", focusable: "false" },
+          stroke: "currentColor", "stroke-width": "1.5", "stroke-linecap": "square", "stroke-linejoin": "miter",
+          "aria-hidden": "true", focusable: "false" },
           [el("path", { d }, [], SVG_NS)], SVG_NS)
       : null;
+  };
   // Der runde Markenpunkt: einzige Ausnahme von „keine Radien“, immer in der Farbe der Schrift daneben.
   const dot = () => el("span", { class: "rj-shell__dot", "aria-hidden": "true" });
 
@@ -148,20 +156,20 @@ export function createAppShell(config, options = {}) {
       return a;
     };
 
-    const button = (part, label, handler) => {
-      const b = el("button", { type: "button", class: "rj-shell__link", "data-part": part }, [text("span", { class: "rj-shell__label" }, label)]);
+    const button = (part, label, handler, name) => {
+      const b = el("button", { type: "button", class: "rj-shell__link", "data-part": part }, [icon(name), text("span", { class: "rj-shell__label" }, label)]);
       b.addEventListener("click", (e) => handler(e));
       return b;
     };
 
     // Kein toter Eintrag: ohne Ziel und ohne Funktion entfällt „Konto“, mit settingsHref: false „Einstellungen“.
     const account = () =>
-      model.accountHref ? link({ key: "account", label: "Konto", href: model.accountHref }, "account")
-      : typeof current.onAccount === "function" ? button("account", "Konto", (e) => current.onAccount(e))
+      model.accountHref ? link({ key: "account", label: "Konto", href: model.accountHref, icon: "user" }, "account")
+      : typeof current.onAccount === "function" ? button("account", "Konto", (e) => current.onAccount(e), "user")
       : null;
     const settings = () => {
       if (!model.settingsHref) return null;
-      const item = { key: "settings", label: "Einstellungen", href: model.settingsHref };
+      const item = { key: "settings", label: "Einstellungen", href: model.settingsHref, icon: "settings" };
       const a = link(item, "settings");
       a.addEventListener("click", (e) => {
         if (typeof current.navigate !== "function") return;
@@ -173,8 +181,8 @@ export function createAppShell(config, options = {}) {
     // Apps ohne eigene Sitzung melden über ein echtes Formular ab (POST), die anderen über ihre Funktion.
     const signOut = () => {
       const form = current.signOutForm;
-      if (!form) return button("signout", "Abmelden", (e) => current.onSignOut(e));
-      const submit = el("button", { type: "submit", class: "rj-shell__link", "data-part": "signout" }, [text("span", { class: "rj-shell__label" }, "Abmelden")]);
+      if (!form) return button("signout", "Abmelden", (e) => current.onSignOut(e), "sign-out");
+      const submit = el("button", { type: "submit", class: "rj-shell__link", "data-part": "signout" }, [icon("sign-out"), text("span", { class: "rj-shell__label" }, "Abmelden")]);
       if (typeof current.onSignOut === "function") submit.addEventListener("click", (e) => current.onSignOut(e));
       return el("form", { class: "rj-shell__form", method: "post", action: form.action, "data-part": "signout-form" }, [
         ...Object.entries(form.fields || {}).map(([name, value]) => el("input", { type: "hidden", name, value })),
@@ -228,7 +236,7 @@ export function createAppShell(config, options = {}) {
 
     const moreButton = el("button", { type: "button", class: "rj-shell__link", "data-part": "more", "aria-expanded": "false",
       "aria-controls": "rj-shell-more", "data-active": model.overflowActive ? "true" : undefined },
-      [text("span", { class: "rj-shell__label" }, "Mehr")]);
+      [icon("more"), text("span", { class: "rj-shell__label" }, "Mehr")]);
     const morePanel = el("div", { id: "rj-shell-more", class: "rj-shell__more", hidden: "" }, [
       mainItems(model.overflow, "overflow", "more"),
       apps(),
