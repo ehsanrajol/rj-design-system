@@ -32,7 +32,8 @@ createAppShell({ items: [{ key: "posts", label: "Posts", href: "/", icon: "board
 | Posts, Board | `board` |
 | Idee, neue Idee | `idea` |
 | Research, Suche | `search` |
-| Inspiration, mit KI erzeugt (Entwurf, Bildideen, Claude) | `sparkle` |
+| Mit KI erzeugt (Entwurf, Bildideen, alles „von Claude“) | `sparkle` |
+| Inspiration, Gemerktes | `bookmark` |
 | Wochenplan, Termin | `calendar` |
 | Später, Uhrzeit | `clock` |
 | Aufnahmen, Foto | `camera` |
