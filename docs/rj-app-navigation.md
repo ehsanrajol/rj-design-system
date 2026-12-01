@@ -11,7 +11,7 @@ Entscheidung von EOS: Der Vertrag aus dem Ticket EHS-1973 liegt hier, weil die D
 - Klickziele mindestens 44 px, Tabs 56 px, unten `env(safe-area-inset-bottom)`, oben `env(safe-area-inset-top)`.
 - Aktiv: `aria-current="page"` plus Balken, Fettung und Unterstreichung (nicht nur Farbe). Unbekannter `active`-Schlüssel: nichts aktiv.
 - Zustände: hover, `:focus-visible`, `:active` (pressed), `[disabled]`.
-- Icons: optional (`icon` = SVG-Pfad, 24er viewBox), 20 px, Stroke 1.5, immer vor dem Text.
+- Icons: optional (`icon` = Name aus `icons.js`, ab 1.6.0; SVG-Pfad bleibt gültig), 20 px, Stroke 1.5, eckig, immer vor dem Text; in den Tabs über dem Text. Konto `user`, Einstellungen `settings`, Abmelden `sign-out`, Mehr `more`. Regeln: `docs/icons.md`.
 - Der runde Markenpunkt ist die einzige Rundung und hat die Farbe der Schrift daneben.
 - `focusMode: true` (Learning): nur Marke, keine Navigation.
 - `update(config)` ändert Felder (z. B. `active`), ohne die Shell neu einzuhängen.

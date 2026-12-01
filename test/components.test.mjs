@@ -255,7 +255,7 @@ test("Kontrast: Statusfarben auf Grund und Fläche, Schrift auf Gefahr, Feldrahm
 });
 
 test("Exporte: components, icons und Stil zeigen auf vorhandene Dateien, bestehende Exporte bleiben", () => {
-  assert.equal(pkg.version, "1.5.0");
+  assert.equal(pkg.version, "1.6.0");
   for (const key of ["./components.js", "./components.css", "./icons.js", "./react", "./app-shell.js", "./app-shell.css", "./tokens.css", "./tokens.json"])
     assert.ok(existsSync(new URL(`../${pkg.exports[key]}`, import.meta.url)), key);
   assert.ok(pkg.files.includes("src/") && pkg.files.includes("examples/"));
