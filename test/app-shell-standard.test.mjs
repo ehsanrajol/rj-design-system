@@ -223,6 +223,10 @@ test("CSS: nur Tokens, Maße des Standards, runder Punkt als einzige Rundung", (
   // Der Inhalt neben der Seitenleiste kennt deren Breite (in 1.1 fehlte die Variable dort: Inhalt lag unter der Leiste).
   assert.match(css, /\.rj-shell,\s*\.rj-shell-content \{[^}]*--rj-shell-sidebar-width: 240px/);
   assert.match(css, /\.rj-shell__sidebar \{[^}]*box-sizing: border-box/);
+  // 1.6.1: Schrift fest in der Shell, nicht von der App geerbt; Links 15 px, App-Name 16 px, Logo 24 px.
+  assert.match(css, /\.rj-shell \{[^}]*font-size: 15px/);
+  assert.match(css, /\.rj-shell__app-name \{[^}]*font-size: 16px/);
+  assert.match(css, /\.rj-shell__brand \{[^}]*font-size: 24px/);
   const rounded = [...css.matchAll(/border-radius:\s*([^;]+);/g)].map((m) => m[1].trim());
   assert.deepEqual(rounded.filter((r) => r !== "var(--radius)"), ["50%"]);
 });

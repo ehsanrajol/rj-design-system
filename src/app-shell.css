@@ -7,6 +7,9 @@
 }
 .rj-shell {
   font-family: var(--font-sans);
+  /* 1.6.1: feste Größe, damit die Seitenleiste nicht die Body-Schrift der App erbt (EOS, Studio, Style, Learning gleich).
+     Owner 1.12.2026: Links 2 px kleiner als bisher (17 → 15), App-Name 18 → 16; Logo bleibt 24. */
+  font-size: 15px;
   font-weight: var(--font-weight-text);
   color: var(--text);
 }
@@ -36,7 +39,7 @@
   background: currentColor;
 }
 .rj-shell__divider { align-self: center; width: 1px; height: 0.9em; margin: 0 0.25em; background: var(--border-strong); }
-.rj-shell__app-name { font-size: 18px; font-weight: var(--font-weight-text); }
+.rj-shell__app-name { font-size: 16px; font-weight: var(--font-weight-text); }
 
 .rj-shell__section-label {
   display: flex;
