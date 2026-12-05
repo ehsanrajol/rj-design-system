@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Social: creatives and page banners</title>
+  <!-- Brand standard areas 9 and 10 (docs/brand). Static page, no script. -->
+  <!-- Entscheidung von EOS: the photo ground is a token gradient stand-in, because the package ships no photo; stock photos are not allowed. -->
+  <!-- Entscheidung von EOS: topic and audience stay "open"; content-studio audience.md is not part of this repository, so no audience is named. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
+    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
+    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
+    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
+    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
+    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+    .grid.two { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    .frame { container-type: inline-size; box-sizing: border-box; border: 1px solid var(--border-strong); padding: 4cqw 6cqw; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    .frame .tag { margin: 0; text-transform: uppercase; font-size: 3cqw; font-weight: var(--type-weight-label); }
+    .frame .headline { margin: 0; font-size: 6cqw; line-height: 1.1; font-weight: var(--type-weight-heading-m); overflow-wrap: anywhere; }
+    .banner { aspect-ratio: var(--banner-w) / var(--banner-h); }
+    .post { aspect-ratio: var(--post-ratio); }
+    [data-ground="light"] { background: var(--surface); color: var(--text); }
+    [data-ground="dark"] { background: var(--text); color: var(--bg); }
+    [data-ground="accent"] { background: var(--accent); color: var(--accent-contrast); }
+    [data-ground="photo"] { background: linear-gradient(var(--surface-3), var(--surface-2)); color: var(--text); }
+    .open { border: 1px dashed var(--border-strong); padding: var(--space-3); color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Social</h1>
+    <p class="intro">Brand standard areas 9 and 10. Page banners from one template on four grounds, then the post formats, topic and audience, each with its fallback.</p>
+
+    <h2>Page banners</h2>
+    <!-- The one place of the banner size: the width and the height of the template, nothing else changes with a new size. -->
+    <section id="banners" style="--banner-w: 1584; --banner-h: 396">
+      <p class="meta">LinkedIn cover. The size is the only parameter of the template.</p>
+      <ul class="grid">
+        <li><div class="frame banner" data-ground="light"><p class="tag">Banner</p><p class="headline">Light ground.</p></div></li>
+        <li><div class="frame banner" data-ground="dark"><p class="tag">Banner</p><p class="headline">Dark ground.</p></div></li>
+        <li><div class="frame banner" data-ground="accent"><p class="tag">Banner</p><p class="headline">Accent ground.</p></div></li>
+        <li><div class="frame banner" data-ground="photo"><p class="tag">Banner</p><p class="headline">Photo ground.</p></div></li>
+      </ul>
+      <p class="meta">Fallback: a ground without a photo uses the dark ground. Other profiles: open.</p>
+    </section>
+
+    <h2>Format</h2>
+    <ul class="grid two" id="formats">
+      <li><div class="frame post" data-format="4:5" style="--post-ratio: 4 / 5" data-ground="light"><p class="tag">Card</p><p class="headline">Format 4:5.</p></div></li>
+      <li><div class="frame post" data-format="9:16" style="--post-ratio: 9 / 16" data-ground="dark"><p class="tag">Own video</p><p class="headline">Format 9:16.</p></div></li>
+    </ul>
+    <p class="meta">Fallback: a format not listed is not produced.</p>
+
+    <h2>Topic</h2>
+    <p class="open" data-axis="topic">Open: no visual rule per topic. Fallback: light ground, standard card.</p>
+
+    <h2>Audience</h2>
+    <p class="open" data-axis="audience">Open: no audience is named here. Fallback: light ground, standard card.</p>
+  </main>
+</body>
+</html>
