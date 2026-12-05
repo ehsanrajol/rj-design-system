@@ -1,4 +1,5 @@
 // Entscheidung von EOS: eigene Datei .mjs, weil `npm test` nur test/*.test.mjs ausführt und bestehende Tests unverändert bleiben.
+// Entscheidung von EOS (EHS-2350): Fälle unverändert (5 Tests); die TypeError-Meldungen von src/app-shell.js bleiben, daher passen alle Assertions weiter.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

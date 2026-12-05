@@ -1,5 +1,5 @@
-/* RJ. Seitenlayout (ab 1.5.0): nur Tokens aus tokens.css, keine festen Farbwerte, Radius aus --radius. Setzt components.css und composites.css voraus. */
-/* Entscheidung von EOS: Der Haltepunkt 768 px steht als Zahl in @media (Breakpoint-Variablen gelten dort nicht). */
+/* RJ. Page layout (since 1.5.0): only tokens from tokens.css, no fixed colour values, radius from --radius. Requires components.css and composites.css. */
+/* Entscheidung von EOS: The 768 px breakpoint is written as a number in @media (breakpoint variables do not apply there). */
 .rj-page, .rj-page-header, .rj-section, .rj-footer, .rj-list-detail, .rj-settings {
   box-sizing: border-box;
   font-family: var(--font-sans);
@@ -7,7 +7,7 @@
   color: var(--text);
 }
 
-/* Seitenraster: Inhaltsbreiten 320 / 390 / 768 / 1024 / 1440 px, mittig, mit seitlichem Rand */
+/* Page grid: content widths 320 / 390 / 768 / 1024 / 1440 px, centred, with side padding */
 .rj-page {
   display: flex;
   flex-direction: column;
@@ -45,7 +45,7 @@
 .rj-section__title { margin: 0; font-size: var(--font-size-lg); font-weight: var(--font-weight-headline); line-height: var(--line-height-tight); }
 .rj-section__text { margin: 0; color: var(--text-secondary); line-height: var(--line-height-normal); }
 
-/* Formularseite und Einstellungen */
+/* Form page and settings */
 .rj-form-page { display: flex; flex-direction: column; gap: var(--space-4); }
 .rj-settings { display: flex; flex-direction: column; gap: var(--space-5); }
 .rj-settings__controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
@@ -65,7 +65,7 @@
   .rj-page { padding: var(--space-3); }
 }
 
-/* Footer für interne Apps */
+/* Footer for internal apps */
 .rj-footer {
   display: flex;
   flex-wrap: wrap;

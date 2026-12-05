@@ -1,4 +1,5 @@
-// RJ. AppShell (Vanilla). Reine Navigation, keine Geschäftslogik. Vertrag: docs/rj-app-navigation.md
+// RJ. AppShell (vanilla). Navigation only, no business logic. Contract: docs/rj-app-navigation.md
+// Entscheidung von EOS: Visible labels are English; TypeError messages stay as they are (same rejection, app-shell-standard and app-shell-mount tests stay unchanged).
 import { ICONS, isIcon } from "./icons.js";
 
 export const APP_TARGETS = Object.freeze([
@@ -9,7 +10,7 @@ export const APP_TARGETS = Object.freeze([
 ]);
 
 export const MAX_TABS = 5;
-// Ohne config.app (Config aus 1.1) bleibt der neutrale Name stehen.
+// Without config.app (config from 1.1) the neutral name stays.
 export const BRAND = "RJ. | App";
 
 const fail = (msg) => {
@@ -22,7 +23,7 @@ function validateItems(list, where) {
   list.forEach((item, i) => {
     for (const f of ["key", "label", "href"])
       if (!item || !isText(item[f])) fail(`${where}[${i}].${f} muss ein nicht leerer String sein`);
-    // Ab 1.6.0: Name aus icons.js oder SVG-Pfad (beginnt mit M). Ein unbekannter Name fällt sofort auf statt leer zu zeichnen.
+    // Since 1.6.0: name from icons.js or SVG path (starts with M). An unknown name fails at once instead of drawing nothing.
     if (item.icon !== undefined && !(isIcon(item.icon) || (isText(item.icon) && /^[Mm]/.test(item.icon) && /\d/.test(item.icon))))
       fail(`${where}[${i}].icon muss ein Icon-Name aus icons.js oder ein SVG-Pfad sein ("${item.icon}")`);
   });
@@ -55,7 +56,7 @@ export function validateConfig(config) {
     fail(`config.app muss einer von ${APP_TARGETS.map((a) => a.key).join(", ")} sein`);
 }
 
-// Reines Modell: DOM-frei, auch vom React-Adapter und den Tests genutzt.
+// Pure model: DOM-free, also used by the React adapter and the tests.
 export function buildModel(config) {
   validateConfig(config);
   const groups = config.groups
@@ -63,11 +64,11 @@ export function buildModel(config) {
     : null;
   const items = groups ? groups.flatMap((g) => g.items) : config.items.map((i) => ({ ...i }));
   const known = items.some((i) => i.key === config.active);
-  const active = known ? config.active : null; // Unbekannter Schlüssel: nichts aktiv.
+  const active = known ? config.active : null; // Unknown key: nothing is active.
   const focusMode = config.focusMode === true;
   const app = APP_TARGETS.find((a) => a.key === config.app) || null;
-  // Standard (docs/rj-app-navigation.md): höchstens fünf Tabs, „Mehr“ eingeschlossen. `tab: true` wählt die Tabs,
-  // sonst die ersten vier. Alles andere liegt unter „Mehr“ und bleibt erreichbar.
+  // Standard (docs/rj-app-navigation.md): at most five tabs, "More" included. `tab: true` selects the tabs,
+  // otherwise the first four. Everything else sits under "More" and stays reachable.
   const chosen = items.filter((i) => i.tab === true);
   const tabs = (chosen.length ? chosen : items).slice(0, MAX_TABS - 1);
   const overflow = items.filter((i) => !tabs.includes(i));
@@ -80,7 +81,7 @@ export function buildModel(config) {
     groups,
     active,
     focusMode,
-    apps: APP_TARGETS, // App-Ziele fest, config.apps wird ignoriert.
+    apps: APP_TARGETS, // App targets are fixed, config.apps is ignored.
     settingsHref: config.settingsHref === false ? null : config.settingsHref || "/settings",
     accountHref: config.accountHref || null,
     tabs,
@@ -109,8 +110,8 @@ export function createAppShell(config, options = {}) {
     return n;
   };
 
-  // Icon-Policy: 20 px, Stroke 1.5, currentColor, immer vor dem Text.
-  // Ab 1.6.0: `icon` ist ein Name aus dem RJ.-Icon-Satz (icons.js); ein roher SVG-Pfad (1.2) bleibt gültig.
+  // Icon policy: 20 px, stroke 1.5, currentColor, always before the text.
+  // Since 1.6.0: `icon` is a name from the RJ. icon set (icons.js); a raw SVG path (1.2) stays valid.
   const icon = (value) => {
     const d = isIcon(value) ? ICONS[value] : value;
     return d
@@ -120,7 +121,7 @@ export function createAppShell(config, options = {}) {
           [el("path", { d }, [], SVG_NS)], SVG_NS)
       : null;
   };
-  // Der runde Markenpunkt: einzige Ausnahme von „keine Radien“, immer in der Farbe der Schrift daneben.
+  // The round brand dot: the only exception to "no radii", always in the colour of the adjacent text.
   const dot = () => el("span", { class: "rj-shell__dot", "aria-hidden": "true" });
 
   let cleanup = [];
@@ -162,14 +163,14 @@ export function createAppShell(config, options = {}) {
       return b;
     };
 
-    // Kein toter Eintrag: ohne Ziel und ohne Funktion entfällt „Konto“, mit settingsHref: false „Einstellungen“.
+    // No dead entry: without a target and without a function "Account" is dropped, with settingsHref: false "Settings" is dropped.
     const account = () =>
-      model.accountHref ? link({ key: "account", label: "Konto", href: model.accountHref, icon: "user" }, "account")
-      : typeof current.onAccount === "function" ? button("account", "Konto", (e) => current.onAccount(e), "user")
+      model.accountHref ? link({ key: "account", label: "Account", href: model.accountHref, icon: "user" }, "account")
+      : typeof current.onAccount === "function" ? button("account", "Account", (e) => current.onAccount(e), "user")
       : null;
     const settings = () => {
       if (!model.settingsHref) return null;
-      const item = { key: "settings", label: "Einstellungen", href: model.settingsHref, icon: "settings" };
+      const item = { key: "settings", label: "Settings", href: model.settingsHref, icon: "settings" };
       const a = link(item, "settings");
       a.addEventListener("click", (e) => {
         if (typeof current.navigate !== "function") return;
@@ -178,11 +179,11 @@ export function createAppShell(config, options = {}) {
       });
       return a;
     };
-    // Apps ohne eigene Sitzung melden über ein echtes Formular ab (POST), die anderen über ihre Funktion.
+    // Apps without their own session sign out through a real form (POST), the others through their function.
     const signOut = () => {
       const form = current.signOutForm;
-      if (!form) return button("signout", "Abmelden", (e) => current.onSignOut(e), "sign-out");
-      const submit = el("button", { type: "submit", class: "rj-shell__link", "data-part": "signout" }, [icon("sign-out"), text("span", { class: "rj-shell__label" }, "Abmelden")]);
+      if (!form) return button("signout", "Sign out", (e) => current.onSignOut(e), "sign-out");
+      const submit = el("button", { type: "submit", class: "rj-shell__link", "data-part": "signout" }, [icon("sign-out"), text("span", { class: "rj-shell__label" }, "Sign out")]);
       if (typeof current.onSignOut === "function") submit.addEventListener("click", (e) => current.onSignOut(e));
       return el("form", { class: "rj-shell__form", method: "post", action: form.action, "data-part": "signout-form" }, [
         ...Object.entries(form.fields || {}).map(([name, value]) => el("input", { type: "hidden", name, value })),
@@ -197,7 +198,7 @@ export function createAppShell(config, options = {}) {
         text("span", { class: "rj-shell__app-name", "aria-hidden": "true" }, model.appName),
       ]);
 
-    // Wechsler: Logo-Kachel plus Name, echte Links, die aktuelle App mit aria-current.
+    // Switcher: logo tile plus name, real links, the current app with aria-current.
     const appLink = (a) =>
       el("a", { class: "rj-shell__link", "data-part": "app", "data-key": a.key, href: a.href, "aria-current": a.key === model.app ? "page" : undefined }, [
         el("span", { class: "rj-shell__app-logo", "aria-hidden": "true" }, [text("span", {}, a.label.replace(/\.$/, "")), dot()]),
@@ -209,7 +210,7 @@ export function createAppShell(config, options = {}) {
         el("ul", { class: "rj-shell__list", "aria-label": "Apps" }, model.apps.map((a) => el("li", {}, [appLink(a)]))),
       ]);
 
-    // Hauptpunkte: flach oder als benannte Gruppen (z. B. Studio: Geschäftlich und Privat).
+    // Main items: flat or as named groups (e.g. Studio: Business and Private).
     const list = (entries, part) => el("ul", { class: "rj-shell__list" }, entries.map((i) => el("li", {}, [link(i, part)])));
     const mainItems = (entries, part, scope) => {
       if (!model.groups) return el("div", { "data-part": "items" }, entries.length ? [list(entries, part)] : []);
@@ -224,19 +225,19 @@ export function createAppShell(config, options = {}) {
       }));
     };
 
-    const sidebar = el("nav", { class: "rj-shell__sidebar", "aria-label": "Hauptnavigation" }, [
+    const sidebar = el("nav", { class: "rj-shell__sidebar", "aria-label": "Main navigation" }, [
       brand(),
       mainItems(model.items, "item", "side"),
       apps(),
       el("div", { class: "rj-shell__footer" }, [account(), settings(), signOut()]),
     ]);
 
-    // Unter 1024 px: oben nur die Marke; Wechsler, Konto, Einstellungen und Abmelden liegen unter „Mehr“.
+    // Below 1024 px: only the brand on top; switcher, account, settings and sign out sit under "More".
     const topbar = el("header", { class: "rj-shell__topbar" }, [brand()]);
 
     const moreButton = el("button", { type: "button", class: "rj-shell__link", "data-part": "more", "aria-expanded": "false",
       "aria-controls": "rj-shell-more", "data-active": model.overflowActive ? "true" : undefined },
-      [icon("more"), text("span", { class: "rj-shell__label" }, "Mehr")]);
+      [icon("more"), text("span", { class: "rj-shell__label" }, "More")]);
     const morePanel = el("div", { id: "rj-shell-more", class: "rj-shell__more", hidden: "" }, [
       mainItems(model.overflow, "overflow", "more"),
       apps(),
@@ -251,7 +252,7 @@ export function createAppShell(config, options = {}) {
     const isOpen = () => moreButton.getAttribute("aria-expanded") === "true";
     moreButton.addEventListener("click", () => setMore(!isOpen(), false));
     const more = el("li", {}, [moreButton, morePanel]);
-    // Escape schließt und gibt den Fokus zurück; ein Klick daneben schließt.
+    // Escape closes and returns focus; a click outside closes.
     const onKey = (e) => { if (e.key === "Escape" && isOpen()) setMore(false, true); };
     const onOutside = (e) => { if (isOpen() && typeof more.contains === "function" && !more.contains(e.target)) setMore(false, false); };
     if (typeof doc.addEventListener === "function") {
@@ -263,7 +264,7 @@ export function createAppShell(config, options = {}) {
       el("ul", { class: "rj-shell__list" }, [...model.tabs.map((i) => el("li", {}, [link(i, "tab")])), more]),
     ]);
 
-    // focusMode (Learning): keine Navigation, nur die Marke.
+    // focusMode (Learning): no navigation, only the brand.
     const parts = model.focusMode ? [el("header", { class: "rj-shell__topbar" }, [brand()])] : [sidebar, topbar, tabbar];
     if (model.focusMode) root.setAttribute("data-focus", "true");
     else root.removeAttribute("data-focus");
@@ -278,7 +279,7 @@ export function createAppShell(config, options = {}) {
   const handle = {
     element: root,
     model,
-    // Ändert einzelne Felder (z. B. active), ohne neu einzuhängen; eine ungültige Config ändert nichts und wirft.
+    // Changes single fields (e.g. active) without remounting; an invalid config changes nothing and throws.
     update(next = {}) {
       const merged = { ...current, ...next };
       const nextModel = buildModel(merged);
@@ -297,8 +298,8 @@ export function createAppShell(config, options = {}) {
   return handle;
 }
 
-// mount(target, config, options?) -> { element, model, destroy }. Dokumentiert in docs/app-shell.md.
-// Entscheidung von EOS: Fehler beim Mount werden als role="alert" im Ziel angezeigt und erneut geworfen; vorhandener Inhalt des Ziels bleibt unangetastet und bedienbar.
+// mount(target, config, options?) -> { element, model, destroy }. Documented in docs/app-shell.md.
+// Entscheidung von EOS: Mount errors are shown as role="alert" in the target and rethrown; existing content of the target stays untouched and usable.
 export function mount(target, config, options = {}) {
   if (!target || typeof target.append !== "function") fail("mount: Zielelement fehlt");
   try {
