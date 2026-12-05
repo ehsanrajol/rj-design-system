@@ -65,6 +65,18 @@
   --focus-offset: 2px;
   --duration-fast: 120ms;
   --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --duration-stage: 600ms;
+  --easing-out: cubic-bezier(.2, .65, .3, 1);
+  --easing-in-out: cubic-bezier(.65, 0, .35, 1);
+  --distance-small: 4px;
+  --distance-medium: 12px;
+  --distance-large: 24px;
+  --stagger: 50ms;
+  --blur: 6px;
+  --wait-threshold: 150ms;
+  --loop-spinner: 800ms linear;
+  --loop-skeleton: 1.4s ease-in-out;
   --z-sticky: 18;
   --z-tabs: 19;
   --z-dropdown: 30;

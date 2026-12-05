@@ -23,7 +23,7 @@ test("Abstände wachsen streng, Klickziel 44 px, Radius bleibt 0", () => {
 test("Schriftgrößen, Zeilenhöhen, Übergänge und Ebenen sind vollständig", () => {
   assert.deepEqual(Object.keys(f["font-size"]), ["xs", "sm", "md", "lg", "xl"]);
   assert.deepEqual(Object.keys(f["line-height"]), ["tight", "normal"]);
-  assert.deepEqual(Object.keys(f.duration), ["fast", "normal"]);
+  assert.deepEqual(Object.keys(f.duration), ["fast", "normal", "slow", "stage"]);
   const z = Object.values(f.z).map(Number);
   assert.ok(z.every((v, i) => i === 0 || v > z[i - 1]), "z-index steigt");
   assert.match(f.focus.ring, /var\(--accent-ink\)/);

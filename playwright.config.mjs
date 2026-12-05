@@ -14,7 +14,12 @@ export default defineConfig({
     colorScheme: "light",
     reducedMotion: "reduce",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // Entscheidung von EOS: The task names playwright.config.ts; the repository has playwright.config.mjs, so this file is changed.
+  // Entscheidung von EOS: "chromium" keeps reduced motion for every spec, motion.spec.mjs included; "chromium-motion" runs only that spec, with motion.
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "chromium-motion", testMatch: "**/motion.spec.mjs", use: { ...devices["Desktop Chrome"], reducedMotion: "no-preference" } },
+  ],
   webServer: {
     command: "node browser/serve.mjs",
     url: `http://127.0.0.1:${PORT}/package.json`,

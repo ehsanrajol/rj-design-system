@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Motion: patterns P1 to P6 and S1 to S4</title>
+  <!-- Paths as after npm install (import map onto the repo). Theme: ?theme=light|dark|system. Only tokens move this page; see docs/motion.md. -->
+  <!-- Entscheidung von EOS: Every pattern shows its content complete without JavaScript and with reduced motion; script only starts what a person triggers. -->
+  <script type="importmap">
+    { "imports": {
+      "@ehsanrajol/rj-design-system/components.js": "../../src/components.js",
+      "@ehsanrajol/rj-design-system/composites.js": "../../src/composites.js",
+      "@ehsanrajol/rj-design-system/icons.js": "../../src/icons.js",
+      "@ehsanrajol/rj-design-system/validation.js": "../../src/validation.js"
+    } }
+  </script>
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../src/components.css">
+  <link rel="stylesheet" href="../../src/composites.css">
+  <style>
+    body { margin: 0; padding: var(--space-4); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height-normal); }
+    h1 { margin: 0 0 var(--space-2); font-size: var(--font-size-xl); font-weight: var(--font-weight-headline); }
+    h2 { margin: 0 0 var(--space-2); font-size: var(--font-size-lg); font-weight: var(--font-weight-headline); }
+    p { margin: 0 0 var(--space-3); color: var(--text-secondary); }
+    section { max-width: 640px; padding: var(--space-4) 0; border-top: 1px solid var(--border); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); }
+    li + li { margin-top: var(--space-2); }
+
+    /* P3: a finished item slides distance-large and fades; the script removes it afterwards. */
+    .item { transition: opacity var(--duration-normal) var(--easing-out), transform var(--duration-normal) var(--easing-out); }
+    .item[data-leaving] { opacity: 0; transform: translateX(var(--distance-large)); }
+
+    /* P4: a 2px line in accent ink at the top edge; it shows after wait-threshold. */
+    .work { position: relative; padding-top: var(--space-3); }
+    .work::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-ink); transform-origin: left; opacity: 0; }
+    .work[data-active]::before { opacity: 1; animation: demo-line-in var(--duration-fast) var(--easing-out) var(--wait-threshold) backwards, demo-line-run var(--loop-skeleton) infinite; }
+    @keyframes demo-line-in { from { opacity: 0; } }
+    @keyframes demo-line-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* P5: the new view fades in; a whole page would use duration-slow. */
+    .view:not([hidden]) { animation: demo-fade var(--duration-normal) var(--easing-out) backwards; }
+    @keyframes demo-fade { from { opacity: 0; } }
+
+    /* S1: one stagger after the last, four steps, complete within 400ms. */
+    .reveal li { animation: demo-rise var(--duration-normal) var(--easing-out) backwards; animation-delay: calc(var(--stagger) * var(--step)); }
+    @keyframes demo-rise { from { opacity: 0; transform: translateY(var(--distance-medium)); } }
+
+    /* S2: one element comes from blurred to sharp. */
+    .sharpen { margin: 0; font-size: var(--type-size-heading-m); font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); animation: demo-sharpen var(--duration-stage) var(--easing-out) backwards; }
+    @keyframes demo-sharpen { from { opacity: 0; filter: blur(var(--blur)); } }
+
+    /* S3: tabular figures. */
+    .figure { font-size: var(--type-size-heading-m); font-weight: var(--type-weight-heading-m); font-variant-numeric: tabular-nums; }
+
+    /* S4: scroll narrative. Without browser support the steps stand still and are complete. */
+    .story li { min-height: 25vh; }
+    @supports (animation-timeline: view()) {
+      .story li { animation: demo-step both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+      @keyframes demo-step { from { opacity: 0.3; } }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .item, .view:not([hidden]), .reveal li, .sharpen, .story li, .work[data-active]::before { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>RJ. Motion</h1>
+  <p>Every movement below takes its duration, curve and distance from the package tokens. With reduced motion every change is instant.</p>
+  <main id="app">
+    <section data-pattern="P1">
+      <h2>P1 State feedback</h2>
+      <p>Hover, press and focus change colour in duration-fast.</p>
+      <div class="row" id="p1"></div>
+    </section>
+
+    <section data-pattern="P2">
+      <h2>P2 Surface enters and leaves</h2>
+      <p>Enters in duration-normal with a fade and a rise of distance-small. Leaves in duration-fast with a fade.</p>
+      <div class="row" id="p2"></div>
+    </section>
+
+    <section data-pattern="P3">
+      <h2>P3 Item leaves</h2>
+      <p>A finished item slides distance-large and fades in duration-normal.</p>
+      <ul id="p3">
+        <li class="item"><span>Draft the summary</span></li>
+        <li class="item"><span>Review the figures</span></li>
+        <li class="item"><span>Send for approval</span></li>
+      </ul>
+    </section>
+
+    <section data-pattern="P4">
+      <h2>P4 Progress line</h2>
+      <p>The line shows only when a wait is longer than wait-threshold.</p>
+      <div class="work" id="p4"><div class="row" id="p4-controls"></div></div>
+    </section>
+
+    <section data-pattern="P5">
+      <h2>P5 View change</h2>
+      <p>One view replaces another in duration-normal. No slide.</p>
+      <div class="row" id="p5-controls"></div>
+      <div class="view" id="p5-a"><p>View A: overview of the example project.</p></div>
+      <div class="view" id="p5-b" hidden><p>View B: details of the example project.</p></div>
+    </section>
+
+    <section data-pattern="P6">
+      <h2>P6 Loading placeholder</h2>
+      <p>Skeleton and spinner loop only while content loads.</p>
+      <div class="row" id="p6"></div>
+    </section>
+
+    <section data-pattern="S1">
+      <h2>S1 Staggered reveal</h2>
+      <p>Each element fades in and rises distance-medium, one stagger after the last.</p>
+      <ul class="reveal">
+        <li style="--step: 0">First element</li>
+        <li style="--step: 1">Second element</li>
+        <li style="--step: 2">Third element</li>
+        <li style="--step: 3">Fourth element</li>
+      </ul>
+    </section>
+
+    <section data-pattern="S2">
+      <h2>S2 Sharpen</h2>
+      <p>One element comes from blurred to sharp in duration-stage.</p>
+      <p class="sharpen">Calm and precise</p>
+    </section>
+
+    <section data-pattern="S3">
+      <h2>S3 Count-up</h2>
+      <p>One figure counts up within duration-stage after an action of the person.</p>
+      <!-- Entscheidung von EOS: The figure is synthetic example data; a real figure needs a source (offen). -->
+      <p class="figure" id="s3-figure" aria-live="polite">1240</p>
+      <div class="row" id="s3-controls"></div>
+    </section>
+
+    <section data-pattern="S4">
+      <h2>S4 Scroll narrative</h2>
+      <p>Three steps. The scroll is never captured or slowed.</p>
+      <ul class="story">
+        <li>Step 1: the question</li>
+        <li>Step 2: the change</li>
+        <li>Step 3: the result</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    import * as ui from "@ehsanrajol/rj-design-system/components.js";
+    import * as cx from "@ehsanrajol/rj-design-system/composites.js";
+
+    const theme = new URLSearchParams(location.search).get("theme");
+    if (theme) document.documentElement.dataset.theme = theme;
+
+    const $ = (id) => document.getElementById(id);
+    const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const add = (id, ...parts) => $(id).append(...parts.map((p) => p.element || p));
+
+    add("p1", ui.createButton({ label: "Primary" }), ui.createButton({ label: "Secondary", variant: "secondary" }), ui.createSwitch({ id: "p1-switch", label: "Switch" }));
+
+    const toaster = cx.createToaster();
+    document.body.append(toaster.element);
+    const dialog = cx.createDialog({
+      id: "motion-dialog", title: "Example dialog", content: "This dialog fades and rises in, and fades out.",
+      actions: [ui.createButton({ label: "Done", onClick: () => dialog.close() }).element],
+    });
+    add("p2",
+      ui.createButton({ label: "Show dialog", variant: "secondary", onClick: () => dialog.open() }),
+      ui.createButton({ label: "Show toast", variant: "secondary", onClick: () => toaster.show({ tone: "info", message: "Saved (example only).", duration: 0 }) }),
+      dialog.element);
+
+    // Leave of a P3 item: wait for the running transition; without one (reduced motion) it goes at once.
+    for (const item of document.querySelectorAll(".item")) {
+      const finish = ui.createButton({ label: "Finish", variant: "secondary", onClick: () => {
+        item.setAttribute("data-leaving", "");
+        Promise.allSettled(item.getAnimations().map((a) => a.finished)).then(() => item.remove());
+      } });
+      item.append(" ", finish.element);
+    }
+
+    add("p4-controls", ui.createButton({ label: "Start or stop work", variant: "secondary", onClick: () => $("p4").toggleAttribute("data-active") }));
+
+    add("p5-controls", ui.createButton({ label: "Switch view", variant: "secondary", onClick: () => { $("p5-a").toggleAttribute("hidden"); $("p5-b").toggleAttribute("hidden"); } }));
+
+    add("p6", cx.createSkeleton({ lines: 2 }), ui.createSpinner({ label: "Loading" }));
+
+    add("s3-controls", ui.createButton({ label: "Count up", variant: "secondary", onClick: () => {
+      const end = 1240;
+      const total = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--duration-stage"));
+      const start = performance.now();
+      const tick = (now) => {
+        const t = reduced() ? 1 : Math.min((now - start) / total, 1);
+        $("s3-figure").textContent = Math.round(end * t);
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    } }));
+  </script>
+</body>
+</html>

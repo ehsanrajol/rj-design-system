@@ -173,7 +173,7 @@
 
 /* States */
 .rj-skeleton { display: flex; flex-direction: column; gap: var(--space-2); }
-.rj-skeleton__line { display: block; height: 14px; background: var(--surface-3); animation: rj-pulse 1.4s ease-in-out infinite; }
+.rj-skeleton__line { display: block; height: 14px; background: var(--surface-3); animation: rj-pulse var(--loop-skeleton) infinite; }
 .rj-skeleton__line:last-of-type { width: 60%; }
 @keyframes rj-pulse { 50% { opacity: 0.4; } }
 .rj-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-5) var(--space-4); border: 1px dashed var(--border-strong); }
@@ -182,6 +182,15 @@
 .rj-state__text { margin: 0; color: var(--text-secondary); line-height: var(--line-height-normal); }
 .rj-state--error .rj-state__title { color: var(--danger); }
 
+/* Motion pattern P2 (surface enters and leaves): enter in duration-normal with a fade and a rise of distance-small, leave in duration-fast with a fade.
+   Entscheidung von EOS: The leave animation runs under [data-leaving], which the script sets in close(); the script hides the element when the animation ends. */
+@keyframes rj-surface-in { from { opacity: 0; transform: translateY(var(--distance-small)); } }
+@keyframes rj-surface-out { to { opacity: 0; } }
+.rj-overlay { animation: rj-fade-in var(--duration-normal) var(--easing-out) backwards; }
+@keyframes rj-fade-in { from { opacity: 0; } }
+.rj-dialog, .rj-toast { animation: rj-surface-in var(--duration-normal) var(--easing-out) backwards; }
+.rj-overlay[data-leaving], .rj-toast[data-leaving] { animation: rj-surface-out var(--duration-fast) var(--easing-out) forwards; }
+
 @media (prefers-reduced-motion: reduce) {
-  .rj-skeleton__line { animation: none; }
+  .rj-skeleton__line, .rj-overlay, .rj-dialog, .rj-toast, .rj-overlay[data-leaving], .rj-toast[data-leaving] { animation: none; }
 }

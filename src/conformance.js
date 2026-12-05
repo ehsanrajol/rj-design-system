@@ -43,7 +43,36 @@ function finding(ruleId, { file, route, line, message }) {
 const lineOf = (text, index) => text.slice(0, index).split("\n").length;
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
 
-// RJ-TOK-001/003/004: harte Farbwerte, Eckenradius und Schriftgewichte im CSS.
+// Motion written by hand (RJ-TOK-001): a time other than 0, a curve, or a non-zero length.
+// Entscheidung von EOS: Durations, delays and curves are checked in transition* and animation* only; a distance is checked inside @keyframes only, because a position at rest (for example the switch thumb) is no movement.
+const MOTION_PROP = /^(?:transition|animation)(?:-[a-z-]+)?$/i;
+const HAND_TIME = /(?<![\w.-])(?:\d*\.\d*[1-9]\d*|[1-9]\d*(?:\.\d*)?)m?s\b/i;
+const HAND_CURVE = /\b(?:cubic-bezier|steps)\(|(?<![\w-])(?:ease(?:-in)?(?:-out)?|linear|step-start|step-end)(?![\w-])/i;
+const HAND_LENGTH = /(?<![\w.-])-?(?:\d*\.\d*[1-9]\d*|[1-9]\d*(?:\.\d*)?)(?:px|rem|em|vh|vw|%)/i;
+
+function checkMotion(css, file) {
+  const out = [];
+  const text = stripComments(String(css));
+  text.split("\n").forEach((row, i) => {
+    for (const [, prop, value] of row.matchAll(/([a-z-]+)\s*:\s*([^;}]+)/gi)) {
+      if (!MOTION_PROP.test(prop)) continue;
+      const bare = value.replace(/var\([^)]*\)/g, "");
+      if (HAND_TIME.test(bare))
+        out.push(finding("RJ-TOK-001", { file, line: i + 1, message: `Hard-coded duration or delay in "${prop}"; use a duration token.` }));
+      if (HAND_CURVE.test(bare))
+        out.push(finding("RJ-TOK-001", { file, line: i + 1, message: `Hard-coded curve in "${prop}"; use an easing token.` }));
+    }
+  });
+  for (const block of text.matchAll(/@keyframes[^{]*\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/g)) {
+    const bodyStart = block.index + block[0].indexOf("{") + 1;
+    for (const m of block[1].matchAll(/\b(transform|translate)\s*:\s*([^;}]+)/gi))
+      if (HAND_LENGTH.test(m[2].replace(/var\([^)]*\)/g, "")))
+        out.push(finding("RJ-TOK-001", { file, line: lineOf(text, bodyStart + m.index), message: `Hard-coded distance in "${m[1]}"; use a distance token.` }));
+  }
+  return out;
+}
+
+// RJ-TOK-001/003/004: harte Farbwerte, Eckenradius und Schriftgewichte im CSS; RJ-TOK-001 auch für Bewegung (Dauer, Kurve, Weg, Verzögerung).
 export function checkTokens(css, { file } = {}) {
   const out = [];
   stripComments(String(css)).split("\n").forEach((text, i) => {
@@ -59,7 +88,7 @@ export function checkTokens(css, { file } = {}) {
         out.push(finding("RJ-TOK-003", { file, line, message: `font-weight "${value.trim()}" is not 400 or 500.` }));
     }
   });
-  return out;
+  return [...out, ...checkMotion(css, file)];
 }
 
 // RJ-API-001..004 und RJ-A11Y-003: Komponentenaufrufe im Quelltext.
