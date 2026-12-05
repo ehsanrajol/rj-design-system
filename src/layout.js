@@ -1,15 +1,15 @@
-// RJ. Seitenlayout (ab 1.5.0): Seitenraster, Seitenkopf, Abschnitt, Formularseite, Liste-Detail, Footer für interne Apps, Konto-Menü,
-// Einstellungsseite, Hell/Dunkel- und Sprachumschalter. Stil: layout.css (zusammen mit components.css und composites.css).
-// Gleiche Regeln wie components.js: Config wird geprüft (TypeError "RJ <Baustein>: ..."), Rückgabe { element, destroy(), ... }.
-// Entscheidung von EOS: Auth, Rechte und Speichern bleiben in den Apps; Menü und Umschalter rufen nur übergebene Callbacks und setzen kein data-theme.
-// Entscheidung von EOS: Die Beschriftungen des Layouts stehen hier, nicht in i18n.js (Vorgängeraufgabe); Sprache und Rückfall auf "de" kommen aus i18n.js.
-// Entscheidung von EOS: Fehlende Pflichtangaben (Titel, Version) werfen nicht, sondern zeigen sichtbar "⟦…⟧" wie i18n.js bei unbekannten Schlüsseln.
+// RJ. Page layout (since 1.5.0): page grid, page header, section, form page, list-detail, footer for internal apps, account menu,
+// settings page, light/dark and language switch. Style: layout.css (together with components.css and composites.css).
+// Same rules as components.js: the config is checked (TypeError "RJ <Component>: ..."), the return value is { element, destroy(), ... }.
+// Entscheidung von EOS: Auth, permissions and saving stay in the apps; menu and switches only call the callbacks they are given and set no data-theme.
+// Entscheidung von EOS: The layout labels live here, not in i18n.js (earlier task); the language and the fallback "de" come from i18n.js. The "de" table stays as the German localization, so no function is dropped.
+// Entscheidung von EOS: Missing required values (title, version) do not throw but show "⟦…⟧" visibly, like i18n.js for unknown keys. TypeError messages stay as they are (same rejection).
 import { dom, failure, requireConfig, requireFunction, requireOneOf, isText } from "./dom.js";
 import { createButton, createField, createLink } from "./components.js";
 import { createMenu } from "./composites.js";
 import { LANGUAGES, resolveLanguage } from "./i18n.js";
 
-// Inhaltsbreiten aus den Haltepunkt-Tokens (--breakpoint-xs … -xl).
+// Content widths from the breakpoint tokens (--breakpoint-xs … -xl).
 export const PAGE_WIDTHS = Object.freeze({ xs: 320, sm: 390, md: 768, lg: 1024, xl: 1440 });
 export const THEMES = Object.freeze(["dark", "light"]);
 
@@ -34,7 +34,7 @@ const requireNodes = (component, config, field) => {
   if (v !== undefined && (!Array.isArray(v) || v.some((n) => !isNode(n)))) throw failure(component, `config.${field} muss eine Liste aus Elementen sein`);
   return v || [];
 };
-// Text oder Element als Inhalt; alles andere ist ein Konfigurationsfehler.
+// Text or element as content; anything else is a configuration error.
 const requireContent = (component, config, field) => {
   const v = config[field];
   if (v !== undefined && !isText(v) && !isNode(v)) throw failure(component, `config.${field} muss ein Text oder ein Element sein`);
@@ -46,7 +46,7 @@ const requireLevel = (component, config, fallback) => {
   return level;
 };
 
-// Seitenkopf: Überschrift (Standard h1) und Aktionen; banner, wenn er eine Seite einleitet (asBanner).
+// Page header: heading (default h1) and actions; banner when it opens a page (asBanner).
 export function createPageHeader(config = {}, options = {}) {
   requireConfig("PageHeader", config);
   const level = requireLevel("PageHeader", config, 1);
@@ -60,7 +60,7 @@ export function createPageHeader(config = {}, options = {}) {
   return { element, title, destroy: d.destroy };
 }
 
-// Abschnitt: benannte Region mit Überschrift (Standard h2).
+// Section: named region with a heading (default h2).
 export function createSection(config = {}, options = {}) {
   requireConfig("Section", config);
   const level = requireLevel("Section", config, 2);
@@ -74,7 +74,7 @@ export function createSection(config = {}, options = {}) {
   return { element, title, destroy: d.destroy };
 }
 
-// Seitenraster: banner (Seitenkopf), main und contentinfo (Footer) mit gewählter Inhaltsbreite. Standard-Breite lg (1024 px).
+// Page grid: banner (page header), main and contentinfo (footer) with the chosen content width. Default width lg (1024 px).
 export function createPage(config = {}, options = {}) {
   requireConfig("Page", config);
   const width = requireOneOf("Page", config, "width", Object.keys(PAGE_WIDTHS), "lg");
@@ -88,7 +88,7 @@ export function createPage(config = {}, options = {}) {
   return { element, header, main: children[1], destroy: () => { header.destroy(); d.destroy(); } };
 }
 
-// Formularseite: schmale Seite (Standard sm) mit Seitenkopf, Formular und Abbrechen/Speichern-Aktionen der App.
+// Form page: narrow page (default sm) with page header, form and the app's cancel/save actions.
 export function createFormPage(config = {}, options = {}) {
   requireConfig("FormPage", config);
   if (!isNode(config.form)) throw failure("FormPage", "config.form muss ein Element sein (z. B. createForm)");
@@ -98,7 +98,7 @@ export function createFormPage(config = {}, options = {}) {
   return { element: page.element, header: page.header, main: page.main, destroy: () => { page.destroy(); d.destroy(); } };
 }
 
-// Liste-Detail: Liste links, Details rechts; unter 768 px untereinander. Ohne Details steht ein Hinweis.
+// List-detail: list on the left, details on the right; stacked below 768 px. Without details a hint is shown.
 export function createListDetail(config = {}, options = {}) {
   requireConfig("ListDetail", config);
   if (!isNode(config.list)) throw failure("ListDetail", "config.list muss ein Element sein");
@@ -113,8 +113,8 @@ export function createListDetail(config = {}, options = {}) {
   return { element: page.element, header: page.header, main: page.main, listPane, detailPane, destroy: () => { page.destroy(); d.destroy(); } };
 }
 
-// Footer für interne Apps: Impressum und Datenschutz als Links, Version als Text. Ohne Adresse zeigen die Links auf /impressum und /datenschutz.
-// Entscheidung von EOS: Die Standard-Adressen sind die kleinste sichere Wahl; die App gibt die echten Adressen über imprintHref und privacyHref an.
+// Footer for internal apps: legal notice and privacy as links, version as text. Without an address the links point to /impressum and /datenschutz.
+// Entscheidung von EOS: The default addresses are the smallest safe choice and stay as URL paths (changing them would break consumers); the app passes the real addresses via imprintHref and privacyHref.
 export function createFooter(config = {}, options = {}) {
   requireConfig("Footer", config);
   const d = dom("Footer", options);
@@ -127,7 +127,7 @@ export function createFooter(config = {}, options = {}) {
   return { element, imprint, privacy, version, destroy: () => { imprint.destroy(); privacy.destroy(); d.destroy(); } };
 }
 
-// Konto-Menü auf Basis von createMenu: Einstellungen und Abmelden rufen onSettings und onSignOut; weitere Einträge über items.
+// Account menu based on createMenu: settings and sign out call onSettings and onSignOut; further entries via items.
 export function createAccountMenu(config = {}, options = {}) {
   requireConfig("AccountMenu", config);
   requireFunction("AccountMenu", config, "onSettings");
@@ -148,7 +148,7 @@ export function createAccountMenu(config = {}, options = {}) {
   return menu;
 }
 
-// Hell/Dunkel-Umschalter: Schaltfläche mit aria-pressed (Dunkel = gedrückt). onChange("light" | "dark") genau einmal je Betätigung.
+// Light/dark switch: button with aria-pressed (dark = pressed). onChange("light" | "dark") exactly once per press.
 export function createThemeToggle(config = {}, options = {}) {
   requireConfig("ThemeToggle", config);
   const theme = requireOneOf("ThemeToggle", config, "theme", THEMES, "dark");
@@ -176,7 +176,7 @@ export function createThemeToggle(config = {}, options = {}) {
   return api;
 }
 
-// Sprachumschalter: Auswahlfeld (Tastatur nativ). Eine unbekannte Sprache zeigt "de". onChange(language) genau einmal je Änderung.
+// Language switch: select field (native keyboard). An unknown language shows "de". onChange(language) exactly once per change.
 export function createLanguageSwitch(config = {}, options = {}) {
   requireConfig("LanguageSwitch", config);
   requireFunction("LanguageSwitch", config, "onChange");
@@ -195,7 +195,7 @@ export function createLanguageSwitch(config = {}, options = {}) {
   return { element: field.element, control: field.control, language, destroy: field.destroy };
 }
 
-// Einstellungsseite: Formularseite mit Abschnitt "Darstellung" (Hell/Dunkel, Sprache) und weiteren Abschnitten { id, title, content } der App.
+// Settings page: form page with an "Appearance" section (light/dark, language) and further app sections { id, title, content }.
 export function createSettingsPage(config = {}, options = {}) {
   requireConfig("SettingsPage", config);
   const extra = config.sections === undefined ? [] : config.sections;

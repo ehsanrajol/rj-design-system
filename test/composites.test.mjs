@@ -36,7 +36,7 @@ test("Formular: Pflichtmarke am Label, aria-required, Absenden mit leeren Felder
   assert.equal(form.element.hasAttribute("novalidate"), true);
   assert.equal(name.label.children[0].attrs.class, "rj-required");
   assert.equal(name.label.children[0].children[0].attrs["aria-hidden"], "true");
-  assert.match(name.label.children[0].children[1].textContent, /Pflichtfeld/);
+  assert.match(name.label.children[0].children[1].textContent, /required/);
   assert.equal(name.control.attrs["aria-required"], "true");
   const event = {};
   form.element.emit("submit", event);
@@ -105,7 +105,7 @@ test("Feldgruppe, Pflichtmarke und Fehlerzusammenfassung", () => {
   const s = cx.createErrorSummary({}, opts);
   assert.equal(s.element.attrs.role, "alert");
   assert.equal(s.element.hasAttribute("hidden"), true);
-  assert.equal(s.element.children[0].textContent, "Bitte prüfen Sie Ihre Eingaben:");
+  assert.equal(s.element.children[0].textContent, "Please check your input:");
   s.show([{ control: a.control, message: "Fehlt" }]);
   assert.equal(s.element.hasAttribute("hidden"), false);
   assert.equal(s.element.children[1].children[0].children[0].textContent, "Fehlt");
@@ -234,7 +234,7 @@ test("Bestätigungsdialog: alertdialog, Fokus zuerst auf Abbrechen bei danger, B
   const calm = cx.createConfirmDialog({ id: "c2", title: "T", message: "M" }, o);
   calm.open();
   assert.equal(FakeNode.active, calm.confirmButton.element);
-  assert.equal(calm.cancelButton.element.children[1].textContent, "Abbrechen");
+  assert.equal(calm.cancelButton.element.children[1].textContent, "Cancel");
   calm.destroy();
   dlg.destroy();
   assert.equal(o.document.listeners.keydown.length, 0);
@@ -289,7 +289,7 @@ test("Toast: Rolle je Ton, Erfolg schließt nach 6000 ms, Fehler bleibt, Hover p
   assert.equal(bad.element.attrs.role, "alert");
   assert.equal(o.timers.length, 2, "Fehler schließt nicht von selbst");
   const closeButton = bad.element.children[bad.element.children.length - 1];
-  assert.equal(closeButton.attrs["aria-label"], "Meldung schließen");
+  assert.equal(closeButton.attrs["aria-label"], "Dismiss message");
   closeButton.emit("click");
   assert.equal(bad.element.removed, true);
   const timed = cx.createToast({ tone: "warning", message: "x", duration: 100 }, o);
@@ -305,7 +305,7 @@ test("Toaster: benannte Region, show fügt ein, Schließen entfernt, clear schli
   const o = timerOptions();
   const toaster = cx.createToaster({}, o);
   assert.equal(toaster.element.attrs.role, "region");
-  assert.equal(toaster.element.attrs["aria-label"], "Meldungen");
+  assert.equal(toaster.element.attrs["aria-label"], "Messages");
   const seen = [];
   const a = toaster.show({ tone: "info", message: "A", onClose: () => seen.push("a") });
   const b = toaster.show({ tone: "error", message: "B" });
@@ -374,7 +374,7 @@ test("Tabelle: leerer Zustand, Startsortierung, Fehlerfälle", () => {
   table.setRows([{ name: "X" }]);
   assert.equal(body().children[0].children[0].textContent, "X");
   table.setRows([]);
-  assert.equal(sampleTable({ rows: undefined }).body().children[0].children[0].textContent, "Keine Einträge.");
+  assert.equal(sampleTable({ rows: undefined }).body().children[0].children[0].textContent, "No entries.");
   assert.equal(sampleTable({ sort: { key: "n", direction: "desc" } }).head(1).attrs["aria-sort"], "descending");
   assert.throws(() => table.setRows("x"), /rows muss eine Liste sein/);
   assert.throws(() => table.sortBy("info"), /nicht sortierbar/);
@@ -545,13 +545,42 @@ test("Menü: Fehlerfälle", () => {
 
 // ---- Zustände -------------------------------------------------------------------------------------------------------------------
 
+test("composites render english labels", () => {
+  const o = fresh();
+  // Dialog and confirm dialog: default button labels are English.
+  const dialog = cx.createDialog({ id: "d", title: "T" }, o);
+  assert.equal(dialog.closeButton.element.attrs["aria-label"], "Close");
+  const confirm = cx.createConfirmDialog({ id: "c", title: "T", message: "M", onConfirm() {}, onCancel() {} }, o);
+  assert.equal(confirm.cancelButton.element.children[1].textContent, "Cancel");
+  assert.equal(confirm.confirmButton.element.children[1].textContent, "Confirm");
+  // Table: empty text; toast: dismiss label; toaster: region name; empty/error state: error defaults.
+  assert.equal(sampleTable({ rows: undefined }).body().children[0].children[0].textContent, "No entries.");
+  const toast = cx.createToast({ tone: "error", message: "m" }, o);
+  assert.equal(toast.element.children[toast.element.children.length - 1].attrs["aria-label"], "Dismiss message");
+  assert.equal(cx.createToaster({}, o).element.attrs["aria-label"], "Messages");
+  assert.equal(cx.createErrorState({}, o).element.children[0].textContent, "Something went wrong");
+  assert.equal(cx.createSkeleton({}, o).element.children[3].textContent, "Loading …");
+  // Rejections (missing required texts) are unchanged.
+  assert.throws(() => cx.createDialog({ id: "x" }, o), /RJ Dialog: config\.title/);
+  assert.throws(() => cx.createEmptyState({}, o), /RJ EmptyState: config\.title/);
+});
+
+test("deprecated alias still works", () => {
+  // No alias is needed: docs/migration-2.0.md (Entscheidung von EOS, line 7) records that no German public identifier existed.
+  // Assert that every documented composites export still resolves under its name.
+  const names = ["rules", "MESSAGE_TONES", "createRequiredMark", "createFieldGroup", "createErrorSummary", "createForm", "createDialog",
+    "createConfirmDialog", "createInlineMessage", "createToast", "createToaster", "createTable", "createCard", "createTabs", "createMenu",
+    "createSkeleton", "createEmptyState", "createErrorState"];
+  for (const name of names) assert.ok(name in cx, name);
+});
+
 test("Skeleton, Leerzustand, Fehlerzustand", () => {
   const s = cx.createSkeleton({ lines: 2 }, opts).element;
   assert.equal(s.attrs.role, "status");
   assert.equal(s.attrs["aria-busy"], "true");
   assert.equal(s.children.length, 3);
   assert.equal(s.children[0].attrs["aria-hidden"], "true");
-  assert.equal(s.children[2].textContent, "Wird geladen …");
+  assert.equal(s.children[2].textContent, "Loading …");
   assert.equal(cx.createSkeleton({}, opts).element.children.length, 4, "Standard drei Zeilen");
   assert.equal(cx.createSkeleton({ label: "Lade Liste" }, opts).element.children[3].textContent, "Lade Liste");
   for (const lines of [0, 13, 1.5, "3"]) assert.throws(() => cx.createSkeleton({ lines }, opts), /config\.lines/);
@@ -565,11 +594,11 @@ test("Skeleton, Leerzustand, Fehlerzustand", () => {
   let retries = 0;
   const err = cx.createErrorState({ onRetry: () => { retries++; } }, opts);
   assert.equal(err.element.attrs.role, "alert");
-  assert.equal(err.element.children[0].textContent, "Das hat nicht geklappt");
-  assert.match(err.element.children[1].textContent, /Bitte versuchen Sie es erneut/);
+  assert.equal(err.element.children[0].textContent, "Something went wrong");
+  assert.match(err.element.children[1].textContent, /Please try again/);
   err.retry.element.emit("click");
   assert.equal(retries, 1);
-  assert.equal(err.retry.element.children[1].textContent, "Erneut versuchen");
+  assert.equal(err.retry.element.children[1].textContent, "Try again");
   assert.equal(cx.createErrorState({}, opts).retry, null);
   assert.throws(() => cx.createErrorState({ title: "" }, opts), /config\.title/);
   assert.throws(() => cx.createErrorState({ onRetry: 1 }, opts), /config\.onRetry/);
