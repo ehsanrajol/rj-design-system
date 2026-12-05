@@ -106,16 +106,17 @@ test("React-Parität", () => {
 test("README-Testvertrag", () => {
   const source = read("src/app-shell.js");
   const names = ["Main navigation", "Tabs", "Apps", "More", "Account", "Settings", "Sign out"];
-  const section = (md, heading) => {
-    const start = md.indexOf(`${heading} Testvertrag\n`);
-    assert.ok(start >= 0, `${heading} Testvertrag`);
+  // Entscheidung von EOS: the README heading is English ("Test contract"); docs/app-shell.md keeps "Testvertrag" until it is translated.
+  const section = (md, heading, title) => {
+    const start = md.indexOf(`${heading} ${title}\n`);
+    assert.ok(start >= 0, `${heading} ${title}`);
     const rest = md.slice(start + 1);
     const end = rest.search(/\n#{1,3} /);
     return end < 0 ? rest : rest.slice(0, end);
   };
-  const readme = section(read("README.md"), "###");
+  const readme = section(read("README.md"), "###", "Test contract");
   assert.ok(readme.length < 1200, `README-Testvertrag: ${readme.length} Zeichen`);
-  const docs = section(read("docs/app-shell.md"), "##");
+  const docs = section(read("docs/app-shell.md"), "##", "Testvertrag");
   for (const name of names) {
     assert.ok(source.includes(`"${name}"`), `Quelltext: ${name}`);
     assert.ok(readme.includes(name), `README: ${name}`);
@@ -150,8 +151,8 @@ test("deprecated alias still works", () => {
 
 test("Paket", () => {
   const pkg = JSON.parse(read("package.json"));
-  // Entscheidung von EOS: Die Version ist 1.6.0 (Icon-Satz), passend zu package.json und components.test.mjs.
-  assert.equal(pkg.version, "1.6.1");
+  // Entscheidung von EOS: Die Version ist 2.0.0 (EHS-2351), passend zu package.json und den anderen Versionstests.
+  assert.equal(pkg.version, "2.0.0");
   // 1.1.1: React wird injiziert (createAppShellComponent(React)); React 18 und 19 sind erlaubt, damit eine App mit
   // React 19 das Paket ohne overrides installieren kann (EOS scheiterte am exakten Peer 18.3.1 mit ERESOLVE).
   assert.equal(pkg.peerDependencies.react, "^18.3.1 || ^19.0.0");

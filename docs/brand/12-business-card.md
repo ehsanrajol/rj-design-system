@@ -8,36 +8,56 @@ The business card carries the identity and the contact details in print.
 
 ## Rules
 
-`open`. No rule yet.
+- Size: 85 × 55 mm, front and back. Template: `examples/brand/business-card.html`.
+- Bleed: 3 mm on every side. Background colour and images run to the bleed edge.
+- Safety zone: 5 mm inside the trim edge. No type and no mark sits outside it. Entscheidung von EOS: 5 mm is the smallest safe proposal, the owner has not set a value.
+- Front: the lockup, with the clearspace of area 3 (2 P on every side, 0.28 × the lockup height). The value is taken from `03-logo-clearspace.md` and depends on it: if that area changes, this one changes with it.
+- Lockup size: at least 8 mm high, the print minimum of area 3. That minimum is a proposal until a print proof exists, so this rule is a proposal too.
+- Back: name, role and contact lines from the tokens of this package. The contact values are placeholders in the template; no real person is named.
+- Colours come from the tokens: ink on light, white on dark and on the accent (area 1).
+- Print colour values (CMYK, Pantone): `open`.
+- Order of realisation of areas 12 to 15: `open`. This is the owner's decision.
+- Nothing is printed or ordered by this area.
 
 ## Assets
 
-`open`. No asset yet.
+- Template page with front and back in three variants: `examples/brand/business-card.html`.
+- The page uses `brand/rj-lockup-ink.svg` and `brand/rj-lockup-white.svg` unchanged.
 
 ## Variants
 
 | Axis | Rule |
 | --- | --- |
-| Ground and colour | `open` |
+| Ground and colour | Light, dark and accent. Ink lockup on light, white lockup on dark and accent. |
 | Topic | `open` |
 | Audience | `open` |
-| Format and size | `open` |
-| Language and direction | `open` |
+| Format and size | 85 × 55 mm trim, 3 mm bleed (91 × 61 mm with bleed), safety zone 5 mm. Other sizes: `open`. |
+| Language and direction | `open`. The template is left to right. |
 
 ## Do and don't
 
-`open`. No list yet.
+Do:
+
+- Extend the ground to the bleed edge.
+- Keep type and mark inside the safety zone.
+
+Don't:
+
+- Do not use the lockup below 8 mm high.
+- Do not put a print colour value in the files before the owner decides (`open`).
 
 ## Fallback
 
-`open`. No fallback is defined. A case not listed here is not produced until the owner decides.
+A card without a decided variant uses the light ground. A size, a ground or a language not listed here is not produced until the owner decides.
 
 ## Status
 
-`open`
+`proposed`
 
-Nothing exists for this area.
+The template is written down from the sources and waits for the owner's approval. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented and only the owner approves. Open: the order of realisation, CMYK and Pantone values, a print proof, the safety zone value.
 
 ## Sources
 
-- No source exists yet.
+- `03-logo-clearspace.md` (clearspace, print minimum).
+- rj-design-system `brand/rj-lockup-ink.svg`, `brand/rj-lockup-white.svg`, `tokens.css`.
+- Brief EHS-2400 (size 85 × 55 mm, bleed 3 mm, variants).
