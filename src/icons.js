@@ -1,13 +1,13 @@
-// RJ. Icon-Satz (ab 1.6.0). Eine Quelle für EOS, Studio, Style, Learning und ehsanrajol.com.
-// Raster 24 × 24, Strich 1.5, currentColor, eckig: Enden square, Ecken miter, keine Radien, keine Füllung.
-// Einzige runde Form ist der Markenpunkt (Scheibe, Durchmesser 3). Regeln und Zuordnung: docs/icons.md.
-// Ohne Import: auch app-shell.js nutzt diese Datei, und Apps können sie einzeln ausliefern.
+// RJ. Icon set (since 1.6.0). One source for EOS, Studio, Style, Learning and ehsanrajol.com.
+// 24 × 24 grid, stroke 1.5, currentColor, angular: square caps, miter joins, no radii, no fill.
+// The only round shape is the brand dot (disc, diameter 3). Rules and mapping: docs/icons.md.
+// No imports: app-shell.js also uses this file, and apps can ship it on its own.
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const n = (v) => String(Math.round(v * 1000) / 1000).replace(/^(-?)0\./, "$1.");
-// Der Markenpunkt: Kreis mit r 0.75 plus Strich 1.5 ergibt eine volle Scheibe mit Durchmesser 3.
+// The brand dot: a circle with r 0.75 plus stroke 1.5 gives a full disc with diameter 3.
 const dot = (x, y) => `M${n(x - 0.75)} ${n(y)}a.75.75 0 1 0 1.5 0a.75.75 0 1 0-1.5 0zM${n(x - 0.4)} ${n(y)}h.8`;
-// Voller Kreis um (cx, cy) mit Radius r.
+// Full circle around (cx, cy) with radius r.
 const ring = (cx, cy, r) => `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 0 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-2 * r)} 0z`;
 
 export const ICONS = Object.freeze({
@@ -27,7 +27,7 @@ export const ICONS = Object.freeze({
   more: `${dot(5, 12)}${dot(12, 12)}${dot(19, 12)}`,
   menu: "M4 6.5h16M4 12h16M4 17.5h16",
   apps: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
-  // Inhalte
+  // Content
   text: "M4 6h16M4 10.5h16M4 15h16M4 19.5h9",
   card: "M3.5 4.5h17v15h-17zM7 10h10M7 14h6",
   file: "M6 3.5h8l4 4v13H6zM14 3.5v4h4",
@@ -55,7 +55,7 @@ export const ICONS = Object.freeze({
   archive: "M3.5 4.5h17v4h-17zM5 8.5v11h14v-11M10 12.5h4",
   inbox: "M3.5 13.5V5h17v8.5M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5v6h-17z",
   tasks: "M4 4h16v16H4zM8 12l3 3 5-6",
-  // Aktionen
+  // Actions
   plus: "M12 5v14M5 12h14",
   minus: "M5 12h14",
   close: "M6 6l12 12M18 6L6 18",
@@ -76,7 +76,7 @@ export const ICONS = Object.freeze({
   eye: `M2.5 12L12 5.5l9.5 6.5-9.5 6.5z${ring(12, 12, 2.5)}`,
   "eye-off": `M2.5 12L12 5.5l9.5 6.5-9.5 6.5z${ring(12, 12, 2.5)}M4.5 4.5l15 15`,
   lock: `M5.5 10.5h13v10h-13zM8.5 10.5v-6h7v6${dot(12, 15.5)}`,
-  // Richtung
+  // Direction
   "arrow-right": "M4 12h15M13.5 6.5L19 12l-5.5 5.5",
   "arrow-left": "M20 12H5M10.5 6.5L5 12l5.5 5.5",
   "arrow-up": "M12 20V5M6.5 10.5L12 5l5.5 5.5",
@@ -90,7 +90,7 @@ export const ICONS = Object.freeze({
   info: `${ring(12, 12, 8.5)}M12 11v5.5${dot(12, 7.5)}`,
   alert: `M12 4l9 16H3zM12 9.5v4${dot(12, 16.5)}`,
   help: `${ring(12, 12, 8.5)}M9.5 9V7h5v2.5L12 11.5V13${dot(12, 16.25)}`,
-  // Kontakt und Umgebung
+  // Contact and environment
   mail: "M3.5 5.5h17v13h-17zM3.5 6l8.5 7 8.5-7",
   globe: `${ring(12, 12, 8.5)}M3.5 12h17M12 4.25a9.5 9.5 0 0 0 0 15.5a9.5 9.5 0 0 0 0-15.5z`,
   sun: `${ring(12, 12, 3.5)}M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M5.6 18.4l1.5-1.5M16.9 7.1l1.5-1.5`,
@@ -103,7 +103,7 @@ export const ICONS = Object.freeze({
 
 export const ICON_NAMES = Object.freeze(Object.keys(ICONS));
 
-// Feste Darstellung: jede App zeichnet Icons mit genau diesen Attributen (auch der String-Weg unten).
+// Fixed rendering: every app draws icons with exactly these attributes (also the string path below).
 export const ICON_ATTRS = Object.freeze({
   viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.5",
   "stroke-linecap": "square", "stroke-linejoin": "miter", "aria-hidden": "true", focusable: "false",
@@ -112,19 +112,19 @@ export const ICON_ATTRS = Object.freeze({
 export const isIcon = (name) => typeof name === "string" && Object.hasOwn(ICONS, name);
 
 const fail = (msg) => new TypeError(`RJ Icon: ${msg}`);
-const unknown = (name) => fail(`unbekanntes Icon "${name}" (${ICON_NAMES.join(", ")})`);
+const unknown = (name) => fail(`unknown icon "${name}" (${ICON_NAMES.join(", ")})`);
 const sizeOf = (options) => {
   const size = options.size === undefined ? 20 : options.size;
-  if (!Number.isFinite(size) || size <= 0) throw fail("options.size muss eine positive Zahl sein");
+  if (!Number.isFinite(size) || size <= 0) throw fail("options.size must be a positive number");
   return size;
 };
 
-// DOM: <svg class="rj-icon" …><path d="…"/></svg>. Dekorativ (aria-hidden); den Namen trägt der Text oder das aria-label daneben.
+// DOM: <svg class="rj-icon" …><path d="…"/></svg>. Decorative (aria-hidden); the name comes from the adjacent text or aria-label.
 export function createIcon(name, options = {}) {
   if (!isIcon(name)) throw unknown(name);
   const size = sizeOf(options);
   const doc = options.document || globalThis.document;
-  if (!doc) throw fail("kein document verfügbar (options.document angeben)");
+  if (!doc) throw fail("no document available (pass options.document)");
   const svg = doc.createElementNS(SVG_NS, "svg");
   const attrs = { class: options.className ? `rj-icon ${options.className}` : "rj-icon", ...ICON_ATTRS, width: String(size), height: String(size) };
   for (const [k, v] of Object.entries(attrs)) svg.setAttribute(k, v);
@@ -134,7 +134,7 @@ export function createIcon(name, options = {}) {
   return svg;
 }
 
-// String: dieselbe Grafik für Template-Strings und statische Seiten (Server, Build-Skripte, innerHTML).
+// String: the same graphic for template strings and static pages (server, build scripts, innerHTML).
 export function iconSvg(name, options = {}) {
   if (!isIcon(name)) throw unknown(name);
   const size = sizeOf(options);

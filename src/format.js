@@ -1,7 +1,7 @@
-// RJ. Formatter (ab 1.5.0): reine Funktionen auf Basis von Intl, keine Abhängigkeit.
-// Entscheidung von EOS: Ungültige Eingabe (null, undefined, NaN, Text, leer) liefert den festen Platzhalter "–", nie eine Exception.
-// Entscheidung von EOS: Zeiten werden immer in Europe/Berlin angezeigt; Sprache "de" nutzt de-DE, "en" en-GB, sonst "de".
-// Entscheidung von EOS: Zahlen akzeptieren number und numerische Texte (Punkt als Dezimaltrenner); Datumsangaben Date, ISO-Text und Zeitstempel.
+// RJ. Formatters (since 1.5.0): pure functions based on Intl, no dependency.
+// Entscheidung von EOS: Invalid input (null, undefined, NaN, text, empty) returns the fixed placeholder "–", never an exception.
+// Entscheidung von EOS: Times are always shown in Europe/Berlin; language "de" uses de-DE, "en" uses en-GB, anything else "de".
+// Entscheidung von EOS: Numbers accept number and numeric text (dot as decimal separator); dates accept Date, ISO text and timestamps.
 
 export const PLACEHOLDER = "–";
 export const TIME_ZONE = "Europe/Berlin";

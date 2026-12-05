@@ -1,7 +1,7 @@
-// RJ. Bausteine (Vanilla): Button, IconButton, Link, Field, Choice, Switch, Badge, Status, Avatar, Divider, Spinner, Tooltip.
-// Entscheidung von EOS: Der Platzhalter in der Pfadliste des Auftrags ist als Paketquellen gelesen (src/, test/, examples/, README.md,
-// tokens.*, scripts/build.mjs), nicht als CI, Workflows oder package-lock.json.
-// Jede Factory prüft ihre Config (TypeError "RJ <Baustein>: ...") und liefert { element, destroy(), ... }. Stil: components.css.
+// RJ. Building blocks (vanilla): Button, IconButton, Link, Field, Choice, Switch, Badge, Status, Avatar, Divider, Spinner, Tooltip.
+// Entscheidung von EOS: The placeholder in the task's path list is read as package sources (src/, test/, examples/, README.md,
+// tokens.*, scripts/build.mjs), not as CI, workflows or package-lock.json.
+// Each factory validates its config (TypeError "RJ <Component>: ...") and returns { element, destroy(), ... }. Style: components.css.
 import { dom, failure, requireConfig, requireFunction, requireOneOf, requireText, isText } from "./dom.js";
 import { createIcon } from "./icons.js";
 
@@ -15,7 +15,7 @@ const spinnerNode = (d, label) =>
 
 export function createSpinner(config = {}, options = {}) {
   requireConfig("Spinner", config);
-  // Entscheidung von EOS: Ohne label ist der Spinner dekorativ (aria-hidden); mit label kündigt er sich als Status an.
+  // Entscheidung von EOS: Without a label the spinner is decorative (aria-hidden); with a label it announces itself as a status.
   if (config.label !== undefined && config.label !== false) requireText("Spinner", config, "label");
   const d = dom("Spinner", options);
   return { element: spinnerNode(d, config.label || null), destroy: d.destroy };
@@ -36,7 +36,7 @@ export function createButton(config, options = {}) {
   const state = { loading: false, disabled: false };
   const api = {
     element,
-    // Entscheidung von EOS: Laden sperrt per aria-disabled statt disabled, damit der Fokus auf der Schaltfläche bleibt.
+    // Entscheidung von EOS: Loading blocks via aria-disabled instead of disabled so that focus stays on the button.
     setLoading(on) {
       state.loading = on === true;
       d.flag(element, "aria-busy", state.loading, "true");
@@ -60,7 +60,7 @@ export function createButton(config, options = {}) {
 
 export function createIconButton(config, options = {}) {
   requireConfig("IconButton", config);
-  requireText("IconButton", config, "label"); // Pflicht: der Screenreader-Name, ein Icon allein hat keinen.
+  requireText("IconButton", config, "label"); // Required: the screen reader name, an icon alone has none.
   const variant = requireOneOf("IconButton", config, "variant", BUTTON_VARIANTS, "quiet");
   const size = requireOneOf("IconButton", config, "size", SIZES, "md");
   requireFunction("IconButton", config, "onClick");
@@ -82,11 +82,11 @@ export function createLink(config, options = {}) {
   const external = config.external === true;
   const element = d.el("a", { class: "rj-link", href: config.href, target: external ? "_blank" : undefined, rel: external ? "noopener noreferrer" : undefined });
   element.textContent = config.label;
-  if (external) element.append(d.text("span", { class: "rj-visually-hidden" }, " (öffnet in neuem Fenster)"));
+  if (external) element.append(d.text("span", { class: "rj-visually-hidden" }, " (opens in a new window)"));
   return { element, destroy: d.destroy };
 }
 
-// Gemeinsamer Aufbau von Label, Hilfetext und Fehler. Der Fehler ist immer da (hidden), damit aria-describedby stabil bleibt.
+// Shared structure of label, help text and error. The error is always present (hidden) so that aria-describedby stays stable.
 function describe(d, config, control, wrapper) {
   const helpId = `${config.id}-help`;
   const errorId = `${config.id}-error`;
@@ -113,7 +113,7 @@ export function createField(config, options = {}) {
   const kind = requireOneOf("Field", config, "kind", ["input", "textarea", "select"], "input");
   const type = requireOneOf("Field", config, "type", INPUT_TYPES, "text");
   if (kind === "select" && (!Array.isArray(config.options) || config.options.length === 0 || config.options.some((o) => !o || !isText(o.value) || !isText(o.label))))
-    throw failure("Field", "config.options muss bei kind select eine nicht leere Liste aus { value, label } sein");
+    throw failure("Field", "config.options must be a non-empty list of { value, label } for kind select");
   requireFunction("Field", config, "onInput");
   const d = dom("Field", options);
   const common = { id: config.id, name: config.name, required: config.required === true ? true : undefined, disabled: config.disabled === true ? true : undefined };
@@ -141,7 +141,7 @@ export function createChoice(config, options = {}) {
   requireText("Choice", config, "id");
   requireText("Choice", config, "label");
   const kind = requireOneOf("Choice", config, "kind", ["checkbox", "radio"], "checkbox");
-  if (kind === "radio") requireText("Choice", config, "name"); // Radios ohne name bilden keine Gruppe.
+  if (kind === "radio") requireText("Choice", config, "name"); // Radios without a name do not form a group.
   requireFunction("Choice", config, "onChange");
   const d = dom("Choice", options);
   const control = d.el("input", {
@@ -185,7 +185,7 @@ export function createBadge(config, options = {}) {
   return { element: d.text("span", { class: `rj-badge rj-badge--${tone}` }, config.label), destroy: d.destroy };
 }
 
-// Entscheidung von EOS: Status trägt Marker plus Text (nie nur Farbe). Info nutzt --accent-ink, es gibt kein eigenes Info-Token.
+// Entscheidung von EOS: Status carries a marker plus text (never colour alone). Info uses --accent-ink, there is no dedicated info token.
 const STATUS_TONES = Object.freeze(["success", "warning", "error", "info"]);
 export function createStatus(config, options = {}) {
   requireConfig("Status", config);
@@ -199,7 +199,7 @@ export function createStatus(config, options = {}) {
 
 export function createAvatar(config, options = {}) {
   requireConfig("Avatar", config);
-  requireText("Avatar", config, "name"); // Screenreader-Name, auch bei Bild.
+  requireText("Avatar", config, "name"); // Screen reader name, also with an image.
   if (config.src !== undefined) requireText("Avatar", config, "src");
   const d = dom("Avatar", options);
   if (config.src) return { element: d.el("img", { class: "rj-avatar", src: config.src, alt: config.name }), destroy: d.destroy };
@@ -218,14 +218,14 @@ export function createDivider(config = {}, options = {}) {
   return { element, destroy: d.destroy };
 }
 
-// Tooltip: Beschreibung, kein Name (aria-describedby). Sichtbar bei Fokus und Hover, bleibt beim Überfahren stehen,
-// Escape schließt (WCAG 1.4.13).
+// Tooltip: description, not a name (aria-describedby). Visible on focus and hover, stays open while hovered,
+// Escape closes it (WCAG 1.4.13).
 export function createTooltip(config, options = {}) {
   requireConfig("Tooltip", config);
   requireText("Tooltip", config, "id");
   requireText("Tooltip", config, "text");
   const target = config.target;
-  if (!target || typeof target.setAttribute !== "function") throw failure("Tooltip", "config.target muss ein Element sein");
+  if (!target || typeof target.setAttribute !== "function") throw failure("Tooltip", "config.target must be an element");
   const d = dom("Tooltip", options);
   const tip = d.text("span", { class: "rj-tooltip__tip", role: "tooltip", id: config.id, hidden: true }, config.text);
   target.setAttribute("aria-describedby", config.id);
