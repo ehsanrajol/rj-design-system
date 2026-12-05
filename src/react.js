@@ -1,6 +1,6 @@
-// Dünner React-Adapter über createAppShell. react ist optionale peerDependency und wird injiziert,
-// damit dieses Modul ohne installiertes react ladbar bleibt.
-// Entscheidung von EOS: Factory statt `import "react"`, kleinste Lösung ohne Dependency im Repo.
+// Thin React adapter over createAppShell. react is an optional peerDependency and is injected
+// so that this module stays loadable without react installed.
+// Entscheidung von EOS: Factory instead of `import "react"`, the smallest solution without a dependency in the repo.
 import { createAppShell } from "./app-shell.js";
 import * as parts from "./components.js";
 import * as composites from "./composites.js";
@@ -17,10 +17,10 @@ export function createAppShellComponent(React) {
   };
 }
 
-// Bausteine ab 1.3.0: createComponents(React) liefert { Button, IconButton, Link, Field, Choice, Switch, Badge, Status, Avatar,
-// Divider, Spinner, Tooltip }. Props = Config des Vanilla-Bausteins plus className und document; der Baustein wird in ein
-// <span style="display: contents"> gehängt und beim Entfernen mit destroy() abgebaut.
-// Entscheidung von EOS: Der Baustein wird bei geänderten Nicht-Funktions-Props neu aufgebaut (value und checked sind Startwerte), das ist die kleinste Lösung.
+// Building blocks since 1.3.0: createComponents(React) returns { Button, IconButton, Link, Field, Choice, Switch, Badge, Status, Avatar,
+// Divider, Spinner, Tooltip }. Props = config of the vanilla block plus className and document; the block is mounted in a
+// <span style="display: contents"> and torn down with destroy() on removal.
+// Entscheidung von EOS: The block is rebuilt when non-function props change (value and checked are initial values), this is the smallest solution.
 const FACTORIES = {
   Button: parts.createButton,
   IconButton: parts.createIconButton,
@@ -36,9 +36,9 @@ const FACTORIES = {
   Tooltip: parts.createTooltip,
 };
 
-// Bausteine ab 1.4.0: createComposites(React) liefert { RequiredMark, FieldGroup, ErrorSummary, Form, Dialog, ConfirmDialog, Toast,
-// Toaster, InlineMessage, Table, Card, Tabs, Menu, Skeleton, EmptyState, ErrorState } nach demselben Muster wie createComponents.
-// Entscheidung von EOS: Dialog und ConfirmDialog öffnen über die Prop open (Startwert beim Aufbau); eine Änderung baut den Baustein neu auf.
+// Building blocks since 1.4.0: createComposites(React) returns { RequiredMark, FieldGroup, ErrorSummary, Form, Dialog, ConfirmDialog, Toast,
+// Toaster, InlineMessage, Table, Card, Tabs, Menu, Skeleton, EmptyState, ErrorState } following the same pattern as createComponents.
+// Entscheidung von EOS: Dialog and ConfirmDialog open via the open prop (initial value on build); a change rebuilds the block.
 const COMPOSITES = {
   RequiredMark: composites.createRequiredMark,
   FieldGroup: composites.createFieldGroup,
@@ -58,8 +58,8 @@ const COMPOSITES = {
   ErrorState: composites.createErrorState,
 };
 
-// Layout ab 1.5.0: createLayout(React) liefert { PageHeader, Section, Page, FormPage, ListDetail, Footer, AccountMenu, ThemeToggle,
-// LanguageSwitch, SettingsPage } nach demselben Muster; Inhalte (content, form, list, detail, footer) sind DOM-Elemente.
+// Layout since 1.5.0: createLayout(React) returns { PageHeader, Section, Page, FormPage, ListDetail, Footer, AccountMenu, ThemeToggle,
+// LanguageSwitch, SettingsPage } following the same pattern; contents (content, form, list, detail, footer) are DOM elements.
 const LAYOUT = {
   PageHeader: layout.createPageHeader,
   Section: layout.createSection,
@@ -91,8 +91,8 @@ function adapt(React, factories) {
     out[name] = function RjComponent(props = {}) {
       const { className, document, ...config } = props;
       const ref = React.useRef(null);
-      // Funktionen (onClick, onInput …) ändern sich bei jedem Render; sie laufen über latest und lösen keinen Neuaufbau aus,
-      // sonst gingen Fokus und Eingabe nach jedem Tastendruck verloren. Nur Nicht-Funktions-Props sind Abhängigkeiten.
+      // Functions (onClick, onInput …) change on every render; they go through latest and do not trigger a rebuild,
+      // otherwise focus and input would be lost after every keystroke. Only non-function props are dependencies.
       const latest = React.useRef(config);
       latest.current = config;
       const stable = {};

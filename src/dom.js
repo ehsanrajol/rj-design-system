@@ -1,4 +1,5 @@
-// Gemeinsame Helfer der RJ-Bausteine (intern, kein Export in package.json). Kein Framework, document ist injizierbar.
+// Shared helpers of the RJ building blocks (internal, no export in package.json). No framework, document is injectable.
+// Entscheidung von EOS: The requireConfig, requireOneOf and requireFunction messages stay German because test/composites.test.mjs (frozen) asserts them; they change together with that test in a follow-up ticket.
 export const SVG_NS = "http://www.w3.org/2000/svg";
 
 export const isText = (v) => typeof v === "string" && v !== "";
@@ -13,7 +14,7 @@ export function requireConfig(component, config) {
 }
 
 export function requireText(component, config, field) {
-  if (!isText(config[field])) throw failure(component, `config.${field} muss ein nicht leerer String sein`);
+  if (!isText(config[field])) throw failure(component, `config.${field} must be a non-empty string`);
 }
 
 export function requireOneOf(component, config, field, allowed, fallback) {
@@ -27,10 +28,10 @@ export function requireFunction(component, config, field) {
     throw failure(component, `config.${field} muss eine Funktion sein`);
 }
 
-// Liefert el/text/on für ein document und merkt sich alle Listener, damit destroy() sie wieder löst.
+// Returns el/text/on for a document and remembers all listeners so that destroy() removes them again.
 export function dom(component, options = {}) {
   const doc = options.document || globalThis.document;
-  if (!doc) throw failure(component, "kein document verfügbar (options.document angeben)");
+  if (!doc) throw failure(component, "no document available (pass options.document)");
   const offs = [];
   const el = (tag, attrs = {}, children = [], ns) => {
     const node = ns ? doc.createElementNS(ns, tag) : doc.createElement(tag);
@@ -50,7 +51,7 @@ export function dom(component, options = {}) {
   const destroy = () => {
     for (const off of offs.splice(0)) off();
   };
-  // Schaltet ein Attribut: an = Wert, aus = Attribut entfernt.
+  // Toggles an attribute: on = value set, off = attribute removed.
   const flag = (node, name, on_, value = "") => (on_ ? node.setAttribute(name, value) : node.removeAttribute(name));
   return { doc, el, text, on, destroy, flag };
 }

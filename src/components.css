@@ -1,7 +1,7 @@
-/* RJ. Bausteine: nur Tokens aus tokens.css (Hell/Dunkel über data-theme), keine festen Farbwerte, Radius aus --radius. */
-/* Entscheidung von EOS: Maße und Fokus folgen src/app-shell.css (44 px, Fokusring 2 px --accent-ink); Abgleich mit dem Inventar: offen. */
-/* Breakpoint-Tokens gelten nicht in @media; Abfragen nutzen die Werte aus tokens.json als Zahl (768, 1024). Die Bausteine sind
-   fließend (Breite 100 % des Containers) und brauchen selbst keine Breakpoints. */
+/* RJ. Building blocks: only tokens from tokens.css (light/dark via data-theme), no fixed colour values, radius from --radius. */
+/* Entscheidung von EOS: Sizes and focus follow src/app-shell.css (44 px, focus ring 2 px --accent-ink); comparison with the inventory: offen. */
+/* Breakpoint tokens do not work in @media; queries use the values from tokens.json as numbers (768, 1024). The blocks are
+   fluid (width 100 % of the container) and need no breakpoints themselves. */
 .rj-btn, .rj-link, .rj-field, .rj-choice, .rj-switch, .rj-badge, .rj-status, .rj-avatar, .rj-tooltip {
   box-sizing: border-box;
   font-family: var(--font-sans);
@@ -11,13 +11,13 @@
 [class*="rj-"][hidden] { display: none; }
 .rj-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Fokus: überall derselbe sichtbare Ring. */
+/* Focus: the same visible ring everywhere. */
 .rj-btn:focus-visible, .rj-link:focus-visible, .rj-control:focus-visible, .rj-choice__input:focus-visible, .rj-switch:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
-/* Button: Höhe mindestens 44 px, auch bei sm. */
+/* Button: height at least 44 px, also for sm. */
 .rj-btn {
   display: inline-flex;
   align-items: center;
@@ -44,18 +44,18 @@
 .rj-btn--secondary { border-color: var(--text-tertiary); }
 .rj-btn--secondary:hover, .rj-btn--quiet:hover { background: var(--surface-2); }
 .rj-btn--secondary:active, .rj-btn--quiet:active { background: var(--surface-3); }
-/* Gefahr: Grundfarbe als Schrift auf --danger, in beiden Themen mit Kontrast über 4,5:1 (test/components.test.mjs). */
+/* Danger: base colour as text on --danger, in both themes with contrast above 4.5:1 (test/components.test.mjs). */
 .rj-btn--danger { background: var(--danger); color: var(--bg); border-color: var(--danger); }
 .rj-btn--danger:hover { box-shadow: inset 0 0 0 2px var(--bg); }
 .rj-btn[aria-busy="true"] { cursor: progress; }
 .rj-btn[disabled] { background: var(--surface-2); color: var(--text-tertiary); border-color: var(--border); box-shadow: none; cursor: not-allowed; }
 .rj-btn__label { min-width: 0; }
 
-/* Link: Unterstreichung bleibt, damit Farbe nicht allein trägt. */
+/* Link: the underline stays so that colour does not carry the meaning alone. */
 .rj-link { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
 .rj-link:hover { color: var(--text); }
 
-/* Felder: Rahmen mit --text-tertiary, damit die Grenze 3:1 erreicht (--border-strong ist dafür zu schwach). */
+/* Fields: border with --text-tertiary so that the boundary reaches 3:1 (--border-strong is too weak for that). */
 .rj-field, .rj-choice { display: flex; flex-direction: column; gap: var(--space-1); }
 .rj-field__label { font-size: var(--font-size-sm); font-weight: var(--font-weight-headline); }
 .rj-field__help { margin: 0; font-size: var(--font-size-sm); color: var(--text-secondary); }
@@ -79,14 +79,14 @@
 .rj-control[aria-invalid="true"], [data-invalid="true"] .rj-control { border-color: var(--danger); box-shadow: inset 3px 0 0 var(--danger); }
 textarea.rj-control { resize: vertical; }
 
-/* Checkbox und Radio: natives Element mit Markenfarbe, Klickfläche über das Label. */
-/* Entscheidung von EOS: Das native Radio bleibt rund, damit es als Radio erkennbar ist (Radius 0 gilt für alle übrigen Bausteine). */
+/* Checkbox and radio: native element with brand colour, click area via the label. */
+/* Entscheidung von EOS: The native radio stays round so that it is recognisable as a radio (radius 0 applies to all other blocks). */
 .rj-choice { display: grid; grid-template-columns: var(--target-min) 1fr; column-gap: 0; align-items: center; }
 .rj-choice__input { grid-column: 1; grid-row: 1; justify-self: center; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 .rj-choice__label { grid-column: 2; grid-row: 1; display: flex; align-items: center; min-height: var(--target-min); font-size: var(--font-size-md); }
 .rj-choice > .rj-field__help, .rj-choice > .rj-field__error { grid-column: 2; }
 
-/* Schalter: Zustand über Position des Reglers und aria-checked, nicht nur über Farbe. */
+/* Switch: state via the position of the knob and aria-checked, not only via colour. */
 .rj-switch {
   display: inline-flex;
   align-items: center;
@@ -123,7 +123,7 @@ textarea.rj-control { resize: vertical; }
 .rj-switch[aria-checked="true"] .rj-switch__track::after { transform: translateX(20px); background: var(--accent-contrast); }
 .rj-switch[disabled] { color: var(--text-tertiary); cursor: not-allowed; }
 
-/* Badge und Status: immer mit Text, Status zusätzlich mit Marker. */
+/* Badge and status: always with text, status additionally with a marker. */
 .rj-badge, .rj-status { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-xs); line-height: var(--line-height-tight); }
 .rj-badge { padding: var(--space-1) var(--space-2); border: 1px solid var(--border-strong); background: var(--surface-2); }
 .rj-badge--success { border-color: var(--success); }
@@ -136,7 +136,7 @@ textarea.rj-control { resize: vertical; }
 .rj-status--warning .rj-status__marker { background: var(--warning); }
 .rj-status--error .rj-status__marker { background: var(--danger); }
 
-/* Avatar: quadratisch (Radius 0). Die Marken-Ausnahme „runder Punkt“ gilt hier nicht. */
+/* Avatar: square (radius 0). The brand exception "round dot" does not apply here. */
 .rj-avatar {
   display: inline-flex;
   align-items: center;
@@ -155,7 +155,7 @@ textarea.rj-control { resize: vertical; }
 .rj-divider { border: 0; border-top: 1px solid var(--border); margin: var(--space-4) 0; }
 .rj-divider--vertical { align-self: stretch; width: 1px; margin: 0 var(--space-3); border: 0; background: var(--border); }
 
-/* Spinner: eckig, dreht sich; bei reduzierter Bewegung steht er still. */
+/* Spinner: angular, rotates; with reduced motion it stands still. */
 .rj-spinner {
   display: inline-block;
   flex: none;
@@ -169,7 +169,7 @@ textarea.rj-control { resize: vertical; }
 }
 @keyframes rj-spin { to { transform: rotate(360deg); } }
 
-/* Tooltip: bleibt beim Überfahren stehen (WCAG 1.4.13). */
+/* Tooltip: stays open while hovered (WCAG 1.4.13). */
 .rj-tooltip { position: relative; display: inline-flex; }
 .rj-tooltip__tip {
   position: absolute;
