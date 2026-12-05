@@ -10,7 +10,7 @@ Every value in these files comes from a source that the file names. No value is 
 | --- | --- | --- | --- |
 | 1 | Primary Logo | [01-primary-logo.md](01-primary-logo.md) | `proposed` |
 | 2 | Logomark | [02-logomark.md](02-logomark.md) | `proposed` |
-| 3 | Logo Clearspace | [03-logo-clearspace.md](03-logo-clearspace.md) | `open` |
+| 3 | Logo Clearspace | [03-logo-clearspace.md](03-logo-clearspace.md) | `proposed` |
 | 4 | Primary Typeface | [04-primary-typeface.md](04-primary-typeface.md) | `proposed` |
 | 5 | Typeface Hierarchy | [05-typeface-hierarchy.md](05-typeface-hierarchy.md) | `proposed` |
 | 6 | Color Palette | [06-color-palette.md](06-color-palette.md) | `proposed` |
@@ -73,5 +73,7 @@ A finding names a difference between two sources. Where code and the brand book 
 
 - "brand book 01.12.2026": the RJ. Design System brand book, state of 1 December 2026.
 - File paths name the repository first: rj-design-system (this package), ehsanrajol.com, content-studio.
+
+Rendered examples of areas 1 to 3: `examples/brand/identity.html`. The logo files are in `brand/`.
 
 `test/brand-docs.test.mjs` fails when an area file or a heading is missing, when a variant axis is missing, or when a status is not one of the four above.
