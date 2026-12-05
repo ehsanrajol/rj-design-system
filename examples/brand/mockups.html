@@ -3,83 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RJ. Brand mockups</title>
-  <!-- Brand standard area 11 (docs/brand). Static page, no script. Scenes are HTML and SVG only. -->
-  <!-- Entscheidung von EOS: each scene frames the template page of its area in an iframe, so the template stays the single source; the SVG draws only the context. -->
-  <!-- Entscheidung von EOS: areas 9 and 10 share social.html, because that page holds both templates. -->
+  <title>RJ. Brand mockups: the applications in context</title>
+  <!-- Brand standard area 11 (docs/brand). Static page. Each scene frames a piece of a template page (the address after # names the piece) and draws the context in SVG. No photo, no render, no external file. -->
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="applications.css">
   <style>
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
-    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
-    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
-    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
-    h2 { font-size: var(--font-size-xl); margin: 0 0 var(--space-3); }
-    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
-    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
-    .scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-    .scene { margin: 0; }
-    .stage { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--border-strong); background: var(--surface); overflow: hidden; }
-    .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--text-secondary); }
-    .stage iframe { position: absolute; border: 0; background: var(--bg); }
-    .scene[data-area="9"] iframe { inset: 6% 22%; width: 56%; height: 88%; }
-    .scene[data-area="10"] iframe { inset: 24% 8%; width: 84%; height: 52%; }
-    .scene[data-area="12"] iframe { inset: 18% 12%; width: 76%; height: 64%; }
-    .scene[data-area="13"] iframe { inset: 10% 8% 30%; width: 84%; height: 60%; }
-    .scene[data-area="14"] iframe { inset: 12% 14%; width: 72%; height: 76%; }
-    .scene[data-area="15"] iframe { inset: 10% 10% 22%; width: 80%; height: 68%; }
-    figcaption { margin-top: var(--space-2); }
+    .scenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-4); margin-top: var(--space-6); }
+    .stage { position: relative; aspect-ratio: 4 / 3; background: var(--g-scene); overflow: hidden; }
+    .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .stage iframe { position: absolute; height: auto; border: 0; background: var(--g-scene); pointer-events: none; z-index: 2; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Brand mockups</h1>
-    <p class="intro">Brand standard area 11. Six scenes show the templates of areas 9, 10 and 12 to 15 in context. Every scene frames the template page and draws its surroundings in SVG. No photo, no render, no external file.</p>
-
-    <ul class="scenes">
-      <li><figure class="scene" data-area="9">
-        <div class="stage">
-          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><rect x="70" y="4" width="260" height="292" rx="22" fill="none" stroke="currentColor" stroke-width="3"/><rect x="170" y="10" width="60" height="6" rx="3" fill="currentColor"/></svg>
-          <iframe src="social.html" title="Social creative in a phone"></iframe>
-        </div>
-        <figcaption><h2>Social creative</h2><p class="meta">Area 9, in a phone feed. Template: social.html.</p></figcaption>
-      </figure></li>
-      <li><figure class="scene" data-area="10">
-        <div class="stage">
-          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><rect x="8" y="20" width="384" height="260" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="210" r="26" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <iframe src="social.html" title="Page banner on a profile"></iframe>
-        </div>
-        <figcaption><h2>Page banner</h2><p class="meta">Area 10, on a profile page. Template: social.html.</p></figcaption>
-      </figure></li>
-      <li><figure class="scene" data-area="12">
-        <div class="stage">
-          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><path d="M0 250 L400 210 L400 300 L0 300 Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <iframe src="business-card.html" title="Business card on a desk"></iframe>
-        </div>
-        <figcaption><h2>Business card</h2><p class="meta">Area 12, on a desk. Template: business-card.html.</p></figcaption>
-      </figure></li>
-      <li><figure class="scene" data-area="13">
-        <div class="stage">
-          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><rect x="20" y="20" width="360" height="180" fill="none" stroke="currentColor" stroke-width="4"/><path d="M130 200 V290 M270 200 V290" stroke="currentColor" stroke-width="6"/></svg>
-          <iframe src="billboard.html" title="Billboard on posts"></iframe>
-        </div>
-        <figcaption><h2>Billboard</h2><p class="meta">Area 13, on two posts. Template: billboard.html.</p></figcaption>
-      </figure></li>
-      <li><figure class="scene" data-area="14">
-        <div class="stage">
-          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><path d="M60 40 L140 20 Q200 50 260 20 L340 40 L310 100 L290 90 V280 H110 V90 L90 100 Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <iframe src="merch.html" title="Merch on a shirt outline"></iframe>
-        </div>
-        <figcaption><h2>Merch</h2><p class="meta">Area 14, on a shirt outline. Template: merch.html.</p></figcaption>
-      </figure></li>
-      <li><figure class="scene" data-area="15">
-        <div class="stage">
-          <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false"><rect x="30" y="20" width="340" height="190" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M80 290 H320 L300 250 H100 Z" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <iframe src="conference.html" title="Conference display on a stage"></iframe>
-        </div>
-        <figcaption><h2>Conference</h2><p class="meta">Area 15, on a stage screen. Template: conference.html.</p></figcaption>
-      </figure></li>
-    </ul>
+    <header>
+      <span class="label">Brand standard · Area 11</span>
+      <h1>Brand mockups</h1>
+      <p class="lead">Six scenes show the applications of areas 9, 10 and 12 to 15 in context. Every scene frames the piece from its template page, so a change in the template shows here at once.</p>
+    </header>
+    <section>
+      <span class="label">Scenes</span>
+      <h2>In context</h2>
+      <p>The surroundings are line drawings. No photo, no render, no external file. Fallback: the framed piece alone on the dark ground.</p>
+      <div class="scenes">
+      <figure class="scene" data-area="9">
+        <div class="stage"><svg viewBox="0 0 400 300" aria-hidden="true"><rect x="132" y="12" width="136" height="276" rx="16" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="182" y="20" width="36" height="5" rx="2.5" fill="rgba(245,247,255,0.12)"/><circle cx="150" cy="50" r="7" fill="rgba(245,247,255,0.12)"/><rect x="162" y="46" width="48" height="4" fill="rgba(245,247,255,0.12)"/><rect x="162" y="53" width="30" height="3" fill="rgba(245,247,255,0.12)"/><rect x="142" y="226" width="70" height="4" fill="rgba(245,247,255,0.12)"/><rect x="142" y="236" width="104" height="3" fill="rgba(245,247,255,0.12)"/><rect x="142" y="243" width="84" height="3" fill="rgba(245,247,255,0.12)"/><rect x="176" y="276" width="48" height="3" rx="1.5" fill="rgba(245,247,255,0.12)"/></svg><iframe src="social.html#post-card" title="Card post from the social template" tabindex="-1" scrolling="no" style="left:34.5%;top:21.3%;width:31%;aspect-ratio:1080/1350"></iframe></div>
+        <figcaption><strong>Social creative</strong>Area 9, in a phone feed. Template: social.html.</figcaption>
+      </figure>
+      <figure class="scene" data-area="10">
+        <div class="stage"><svg viewBox="0 0 400 300" aria-hidden="true"><rect x="24" y="24" width="352" height="252" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><line x1="24" y1="44" x2="376" y2="44" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><circle cx="36" cy="34" r="3" fill="rgba(245,247,255,0.12)"/><circle cx="47" cy="34" r="3" fill="rgba(245,247,255,0.12)"/><circle cx="58" cy="34" r="3" fill="rgba(245,247,255,0.12)"/><circle cx="86" cy="150" r="30" fill="#111522" stroke="rgba(245,247,255,0.56)" stroke-width="1.5"/><rect x="48" y="196" width="120" height="8" fill="rgba(245,247,255,0.12)"/><rect x="48" y="212" width="190" height="4" fill="rgba(245,247,255,0.12)"/><rect x="48" y="222" width="150" height="4" fill="rgba(245,247,255,0.12)"/><rect x="48" y="244" width="54" height="16" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="110" y="244" width="54" height="16" fill="rgba(245,247,255,0.12)"/></svg><iframe src="social.html#banner-dark" title="Page banner from the social template" tabindex="-1" scrolling="no" style="left:8%;top:19%;width:84%;aspect-ratio:4/1;z-index:0"></iframe></div>
+        <figcaption><strong>Page banner</strong>Area 10, on a profile page. Template: social.html.</figcaption>
+      </figure>
+      <figure class="scene" data-area="12">
+        <div class="stage"><svg viewBox="0 0 400 300" aria-hidden="true"><line x1="0" y1="236" x2="400" y2="236" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="36" y="250" width="120" height="4" fill="rgba(245,247,255,0.12)"/></svg><iframe src="business-card.html#card-dark-front" title="Front of the business card" tabindex="-1" scrolling="no" style="left:12%;top:20%;width:46%;aspect-ratio:91/61;transform:rotate(-6deg)"></iframe><iframe src="business-card.html#card-light-back" title="Back of the business card" tabindex="-1" scrolling="no" style="left:27%;top:44%;width:46%;aspect-ratio:91/61;transform:rotate(4deg)"></iframe></div>
+        <figcaption><strong>Business card</strong>Area 12, on a desk. Template: business-card.html.</figcaption>
+      </figure>
+      <figure class="scene" data-area="13">
+        <div class="stage"><svg viewBox="0 0 400 300" aria-hidden="true"><line x1="0" y1="270" x2="400" y2="270" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="126" y="148" width="8" height="122" fill="rgba(245,247,255,0.12)"/><rect x="266" y="148" width="8" height="122" fill="rgba(245,247,255,0.12)"/><rect x="14" y="214" width="36" height="56" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="50" y="234" width="24" height="36" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="336" y="204" width="44" height="66" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="310" y="240" width="26" height="30" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="186" y="262" width="28" height="8" fill="rgba(245,247,255,0.12)"/></svg><iframe src="billboard.html#billboard-dark" title="Billboard from its template" tabindex="-1" scrolling="no" style="left:7%;top:12%;width:86%;aspect-ratio:3/1;outline:1.5px solid rgba(245,247,255,0.56)"></iframe></div>
+        <figcaption><strong>Billboard</strong>Area 13, on two posts. Template: billboard.html.</figcaption>
+      </figure>
+      <figure class="scene" data-area="14">
+        <div class="stage"><svg viewBox="0 0 400 300" aria-hidden="true"><line x1="20" y1="34" x2="380" y2="34" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><line x1="110" y1="34" x2="110" y2="62" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><line x1="290" y1="34" x2="290" y2="62" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><line x1="0" y1="282" x2="400" y2="282" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/></svg><iframe src="merch.html#tote-accent" title="Tote bag from the merch template" tabindex="-1" scrolling="no" style="left:5%;top:16%;width:45%;aspect-ratio:1"></iframe><iframe src="merch.html#shirt-light" title="T-shirt from the merch template" tabindex="-1" scrolling="no" style="left:50%;top:16%;width:45%;aspect-ratio:1"></iframe></div>
+        <figcaption><strong>Merch</strong>Area 14, on a rail. Template: merch.html.</figcaption>
+      </figure>
+      <figure class="scene" data-area="15">
+        <div class="stage"><svg viewBox="0 0 400 300" aria-hidden="true"><line x1="0" y1="250" x2="400" y2="250" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><path d="M150 250l8-52h34l8 52" stroke="rgba(245,247,255,0.56)" fill="none" stroke-width="1.5"/><rect x="160" y="186" width="30" height="12" fill="rgba(245,247,255,0.12)"/><circle cx="60" cy="282" r="9" fill="rgba(245,247,255,0.12)"/><circle cx="110" cy="286" r="9" fill="rgba(245,247,255,0.12)"/><circle cx="170" cy="282" r="9" fill="rgba(245,247,255,0.12)"/><circle cx="230" cy="286" r="9" fill="rgba(245,247,255,0.12)"/><circle cx="290" cy="282" r="9" fill="rgba(245,247,255,0.12)"/><circle cx="345" cy="286" r="9" fill="rgba(245,247,255,0.12)"/></svg><iframe src="conference.html#stage" title="Stage screen from the conference template" tabindex="-1" scrolling="no" style="left:8%;top:8%;width:62%;aspect-ratio:16/9;outline:1.5px solid rgba(245,247,255,0.56)"></iframe><iframe src="conference.html#rollup-accent" title="Roll-up from the conference template" tabindex="-1" scrolling="no" style="left:78%;top:38.8%;width:14.2%;aspect-ratio:100/235"></iframe></div>
+        <figcaption><strong>Conference</strong>Area 15, on a stage. Template: conference.html.</figcaption>
+      </figure>
+      </div>
+    </section>
   </main>
 </body>
 </html>

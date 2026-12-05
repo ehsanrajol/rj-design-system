@@ -10,7 +10,8 @@ The conference display carries the brand on slides, a roll-up and the stage scre
 
 - Four templates in `examples/brand/conference.html`: title slide, section slide, roll-up and stage screen.
 - Slides and stage screen: 16:9 formats. Title slide and section slide 1920 × 1080 px. Stage screen 16:9 as well. Entscheidung von EOS: 1920 × 1080 is the smallest safe proposal.
-- Roll-up: portrait, ratio 1 : 2.35 as a stand-in. Real size: `open`.
+- Title slide: tag, title, speaker line bottom left, lockup bottom right. Section slide: number and section title on the accent. Stage screen: lockup and talk title only.
+- Roll-up: portrait, ratio 1 : 2.35 as a stand-in. Real size: `open`. The lockup stands at eye level in the upper part; the lower 18 % stay free.
 - Every template shows the lockup with the clearspace of area 3 (2 P on every side). The value is taken from `03-logo-clearspace.md` and depends on it.
 - Type sizes scale with the height of the template. Slide text stays short; the title is the largest element.
 - Allowed colours: light, dark and accent grounds from the tokens. Ink lockup on light, white lockup on dark and accent.

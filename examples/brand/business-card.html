@@ -3,57 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RJ. Business card: 85 × 55 mm</title>
-  <!-- Brand standard area 12 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
-  <!-- Entscheidung von EOS: the safety zone is 5 mm inside the trim edge, a proposal; the owner has not set a value. -->
-  <!-- Entscheidung von EOS: the clearspace value (2 P, 0.28 x lockup height) is read from docs/brand/03-logo-clearspace.md and depends on it. -->
+  <title>RJ. Business card: front and back</title>
+  <!-- Brand standard area 12 (docs/brand). Static page, no script. Nothing is printed or ordered. The contact lines are placeholders. -->
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="applications.css">
   <style>
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
-    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
-    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
-    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
-    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
-    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
-    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
-    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    /* The size is in the custom properties: trim 85 x 55 mm, bleed 3 mm, safety zone 5 mm. The box is the trim plus the bleed. */
-    .card { --trim-w: 85; --trim-h: 55; --bleed: 3; --safe: 5; container-type: inline-size; position: relative; box-sizing: border-box; aspect-ratio: calc(var(--trim-w) + 2 * var(--bleed)) / calc(var(--trim-h) + 2 * var(--bleed)); overflow: hidden; border: 1px solid var(--border-strong); }
-    /* One unit is 1 mm of the card: 100cqw is the width with bleed (91 mm). */
-    .card .trim { position: absolute; inset: calc(var(--bleed) / (var(--trim-w) + 2 * var(--bleed)) * 100cqw); border: 1px dashed currentColor; opacity: 0.5; }
-    .card .safe { position: absolute; inset: calc((var(--bleed) + var(--safe)) / (var(--trim-w) + 2 * var(--bleed)) * 100cqw); display: flex; flex-direction: column; justify-content: space-between; }
-    .card img { height: 14cqw; width: auto; align-self: flex-start; }
-    .card .line { margin: 0; font-size: 4.2cqw; line-height: 1.3; }
-    .card .name { font-weight: var(--type-weight-heading-m); font-size: 5.5cqw; }
-    [data-variant="light"] { background: var(--surface); color: var(--text); }
-    [data-variant="dark"] { background: var(--text); color: var(--bg); }
-    [data-variant="accent"] { background: var(--accent); color: var(--accent-contrast); }
+    /* The card is drawn with its bleed: 91 × 61 mm. One unit is 1 mm. Trim is 3 mm inside, the safety zone 5 mm inside the trim. */
+    .card { --mm: calc(100cqw / 91); aspect-ratio: 91 / 61; }
+    .card .lockup { left: calc(8 * var(--mm)); top: calc(8 * var(--mm)); height: calc(12 * var(--mm)); }
+    .card .period { right: calc(8 * var(--mm)); bottom: calc(8 * var(--mm)); width: calc(2.6 * var(--mm)); height: calc(2.6 * var(--mm)); border-radius: 50%; background: var(--g-accent); }
+    .card[data-ground="accent"] .period, .card[data-ground="dark"] .period { background: currentColor; }
+    .card .bar { left: calc(8 * var(--mm)); top: calc(9 * var(--mm)); width: calc(6 * var(--mm)); height: calc(0.75 * var(--mm)); background: var(--g-accent); }
+    .card[data-ground="accent"] .bar, .card[data-ground="dark"] .bar { background: currentColor; }
+    .card .who { left: calc(8 * var(--mm)); top: calc(12.5 * var(--mm)); display: grid; gap: calc(1 * var(--mm)); }
+    .card .name { margin: 0; font-size: calc(5 * var(--mm)); line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; }
+    .card .role { margin: 0; font-size: calc(2.9 * var(--mm)); line-height: 1.2; color: var(--muted); }
+    .card .contact { left: calc(8 * var(--mm)); bottom: calc(8 * var(--mm)); display: grid; gap: calc(0.6 * var(--mm)); font-size: calc(2.9 * var(--mm)); line-height: 1.25; }
+    .card .contact p { margin: 0; }
+    .card .trim { inset: calc(3 * var(--mm)); border: 1px dashed currentColor; opacity: 0.75; }
+    .card .safe { inset: calc(8 * var(--mm)); border: 1px dotted currentColor; opacity: 0.75; }
+    .card .clear { left: calc(8 * var(--mm) - 12 * 0.28 * var(--mm)); top: calc(8 * var(--mm) - 12 * 0.28 * var(--mm)); height: calc(12 * 1.56 * var(--mm)); width: calc(12 * 2.374 * var(--mm) + 12 * 0.56 * var(--mm)); background: rgba(25, 43, 194, 0.14); outline: 1px solid var(--g-accent); }
+    .pair { display: grid; gap: var(--space-3); }
+    .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-4); font-size: var(--type-size-small); color: var(--text-secondary); }
+    .legend i { display: inline-block; width: 28px; margin-right: var(--space-2); vertical-align: middle; border-top: 1px dashed currentColor; }
+    .legend i.dot { border-top-style: dotted; }
+    .legend i.fill { height: 10px; border: 1px solid var(--g-accent); background: rgba(25, 43, 194, 0.3); }
   </style>
 </head>
 <body>
   <main>
-    <h1>Business card</h1>
-    <p class="intro">Brand standard area 12. Size 85 × 55 mm with a 3 mm bleed. The dashed line is the trim edge, the safety zone is 5 mm inside it. Front and back in three variants: light, dark and accent.</p>
+    <header>
+      <span class="label">Brand standard · Area 12</span>
+      <h1>Business card</h1>
+      <p class="lead">Size 85 × 55 mm with a 3 mm bleed. The front holds the lockup, the back the name and the contact lines. Three variants: light, dark and accent.</p>
+    </header>
 
-    <h2>Front</h2>
-    <ul class="grid" id="front">
-      <li><div class="card" data-variant="light" data-side="front"><div class="trim"></div><div class="safe"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div></div></li>
-      <li><div class="card" data-variant="dark" data-side="front"><div class="trim"></div><div class="safe"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div></div></li>
-      <li><div class="card" data-variant="accent" data-side="front"><div class="trim"></div><div class="safe"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div></div></li>
-    </ul>
-    <p class="meta">Clearspace of area 3 around the lockup. Lockup at least 8 mm high.</p>
+    <section>
+      <span class="label">Variants</span>
+      <h2>Front and back</h2>
+      <p>Each card is shown with its bleed. The contact lines are placeholders, no real person is named.</p>
+      <ul class="grid three">
+        <li class="pair">
+          <div class="piece card" data-ground="light" data-variant="light" data-side="front" id="card-light-front"><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><i class="period"></i></div>
+          <div class="piece card" data-ground="light" data-variant="light" data-side="back" id="card-light-back"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div></div>
+          <p class="cap"><strong>Light</strong>The standard and the fallback. Ink lockup.</p>
+        </li>
+        <li class="pair">
+          <div class="piece card" data-ground="dark" data-variant="dark" data-side="front" id="card-dark-front"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><i class="period"></i></div>
+          <div class="piece card" data-ground="dark" data-variant="dark" data-side="back"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div></div>
+          <p class="cap"><strong>Dark</strong>White lockup.</p>
+        </li>
+        <li class="pair">
+          <div class="piece card" data-ground="accent" data-variant="accent" data-side="front"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><i class="period"></i></div>
+          <div class="piece card" data-ground="accent" data-variant="accent" data-side="back"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div></div>
+          <p class="cap"><strong>Accent</strong>White lockup.</p>
+        </li>
+      </ul>
+      <p>A mixed card is allowed: accent front with a light back.</p>
+    </section>
 
-    <h2>Back</h2>
-    <ul class="grid" id="back">
-      <li><div class="card" data-variant="light" data-side="back"><div class="trim"></div><div class="safe"><p class="line name">Name</p><p class="line">Role<br>name@example.com<br>+00 000 000 000</p></div></div></li>
-      <li><div class="card" data-variant="dark" data-side="back"><div class="trim"></div><div class="safe"><p class="line name">Name</p><p class="line">Role<br>name@example.com<br>+00 000 000 000</p></div></div></li>
-      <li><div class="card" data-variant="accent" data-side="back"><div class="trim"></div><div class="safe"><p class="line name">Name</p><p class="line">Role<br>name@example.com<br>+00 000 000 000</p></div></div></li>
-    </ul>
-    <p class="meta">The contact lines are placeholders, no real person is named.</p>
-
-    <h2>Print values</h2>
-    <p class="meta" data-axis="print">CMYK and Pantone: open. Fallback: a card without a decided variant uses the light ground. Order of realisation: open.</p>
+    <section>
+      <span class="label">Template</span>
+      <h2>Construction</h2>
+      <p>The ground runs to the bleed edge. No type and no mark sits outside the safety zone. The lockup is 12 mm high and keeps the clearspace of area 3.</p>
+      <ul class="grid two">
+        <li><div class="piece card" data-ground="light"><i class="clear"></i><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><i class="period"></i><i class="trim"></i><i class="safe"></i></div><p class="cap"><strong>Front</strong>Lockup top left on the safety zone, the brand period bottom right.</p></li>
+        <li><div class="piece card" data-ground="light"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div><i class="trim"></i><i class="safe"></i></div><p class="cap"><strong>Back</strong>Name 14 pt, role and contact 8 pt, all left on the safety zone.</p></li>
+      </ul>
+      <p class="legend"><span><i></i>Trim edge, 85 × 55 mm</span><span><i class="dot"></i>Safety zone, 5 mm inside the trim</span><span><i class="fill"></i>Clearspace of the lockup</span></p>
+      <dl class="spec">
+        <dt>Size</dt><dd>85 × 55 mm, 91 × 61 mm with the 3 mm bleed.</dd>
+        <dt>Lockup</dt><dd>12 mm high. Never below 8 mm.</dd>
+        <dt>Type</dt><dd>Jost. Name in weight 500, the other lines in 400.</dd>
+        <dt>Print values</dt><dd>CMYK and Pantone: open.</dd>
+        <dt>Fallback</dt><dd>A card without a decided variant uses the light ground.</dd>
+        <dt>Order</dt><dd>Order of realisation: open.</dd>
+      </dl>
+    </section>
   </main>
 </body>
 </html>

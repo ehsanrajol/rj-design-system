@@ -9,8 +9,8 @@ Brand mockups show the identity in context, for presentations and case material.
 ## Rules
 
 - One page holds all scenes: `examples/brand/mockups.html`. One scene per area 9, 10, 12, 13, 14 and 15, marked `data-area`.
-- A scene frames the template page of its area. The template stays the single source; the mockup does not copy its values.
-- The context (phone, profile, desk, posts, shirt outline, stage screen) is drawn in SVG.
+- A scene frames one piece of the template page of its area. The address after `#` names the piece, and the template page shows that piece alone. The template stays the single source; the mockup does not copy its values.
+- The context (phone, profile page, desk, posts, rail, stage) is drawn in SVG as line drawings on one fixed dark ground.
 - Only HTML and SVG. No raster image, no external image URL.
 - Scene sizes: the frame of each scene is 4 : 3. The size of the piece inside is the one of its own area.
 - Entscheidung von EOS: areas 9 and 10 share `social.html`, because that page holds both templates.
@@ -35,7 +35,7 @@ Brand mockups show the identity in context, for presentations and case material.
 
 Do:
 
-- Frame the template page and draw the context in SVG.
+- Frame the piece of the template page and draw the context in SVG.
 - Keep every scene tied to one area.
 
 Don't:

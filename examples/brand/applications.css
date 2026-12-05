@@ -1,0 +1,56 @@
+/* Shared styles of the application pages (brand standard areas 9 to 15). Colours of the pieces are the fixed grounds of the brand (tokens.json), so a piece looks the same in the light and the dark theme of the page. */
+:root { --g-light: #f7f7f5; --g-paper: #ffffff; --g-dark: #0a0d16; --g-accent: #192bc2; --g-ink: #17191c; --g-muted: #646970; --g-on-dark: #f5f7ff; --g-white: #ffffff; --g-photo: #4f545b; --g-cover: #06091d; --g-highlight: #c5d1ff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+main { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-4); }
+@media (min-width: 768px) { main { padding: 96px var(--space-6); } }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--type-size-display-l); line-height: var(--type-leading-display-l); font-weight: var(--type-weight-display-l); letter-spacing: var(--type-tracking-display-l); overflow-wrap: anywhere; }
+h2 { font-size: var(--type-size-heading-m); line-height: var(--type-leading-heading-m); font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); }
+h3 { font-size: var(--font-size-xl); line-height: var(--line-height-tight); font-weight: var(--font-weight-headline); letter-spacing: -0.02em; }
+.label { display: block; font-size: var(--type-size-label); letter-spacing: var(--type-tracking-label); line-height: var(--type-leading-label); text-transform: uppercase; color: var(--text-tertiary); }
+header .label { margin-bottom: var(--space-4); }
+.lead { max-width: 580px; margin-top: var(--space-5); font-size: var(--type-size-lead); color: var(--text-secondary); }
+main > section { margin-top: 96px; padding-top: var(--space-5); border-top: 1px solid var(--border-strong); }
+main > section > .label { margin-bottom: var(--space-3); }
+main > section > p, .sub > p { max-width: 580px; margin-top: var(--space-4); color: var(--text-secondary); }
+.sub { margin-top: var(--space-7); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: var(--space-6) var(--space-4); margin-top: var(--space-6); align-items: start; }
+.grid.one { grid-template-columns: minmax(0, 1fr); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid.end { align-items: end; }
+figcaption, .cap { display: grid; gap: 2px; margin-top: var(--space-3); font-size: var(--type-size-small); line-height: var(--type-leading-small); color: var(--text-secondary); }
+figcaption strong, .cap strong { font-weight: var(--font-weight-headline); color: var(--text); font-size: var(--font-size-md); }
+.open { margin-top: var(--space-5); max-width: 580px; border: 1px dashed var(--border-strong); padding: var(--space-4); color: var(--text-secondary); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-6); }
+.rules ul { margin-top: var(--space-3); border-top: 1px solid var(--border-strong); }
+.rules li { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+.yes { color: var(--success); } .no { color: var(--danger); }
+.yes::before, .no::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); background: currentColor; }
+dl.spec { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 var(--space-4); margin-top: var(--space-4); border-top: 1px solid var(--border-strong); font-size: var(--type-size-small); line-height: var(--type-leading-small); }
+dl.spec dt, dl.spec dd { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+dl.spec dt { color: var(--text); font-weight: var(--font-weight-headline); }
+dl.spec dd { color: var(--text-secondary); }
+
+/* A piece is one rendered application. It is a size container: children measure in cqw and cqh, so the piece scales as a whole. */
+.piece { position: relative; display: block; width: 100%; container-type: size; overflow: hidden; background: var(--g-light); color: var(--g-ink); --muted: var(--g-muted); --rule: rgba(23, 25, 28, 0.18); font-family: var(--font-sans); }
+.piece > * { position: absolute; margin: 0; }
+.piece[data-ground="paper"] { background: var(--g-paper); }
+.piece[data-ground="dark"] { background: var(--g-dark); color: var(--g-on-dark); --muted: rgba(245, 247, 255, 0.74); --rule: rgba(255, 255, 255, 0.24); }
+.piece[data-ground="accent"] { background: var(--g-accent); color: var(--g-white); --muted: rgba(255, 255, 255, 0.86); --rule: rgba(255, 255, 255, 0.4); }
+.piece[data-ground="photo"] { background: var(--g-photo); color: var(--g-white); --muted: rgba(255, 255, 255, 0.9); --rule: rgba(255, 255, 255, 0.5); }
+.piece[data-ground="cover"] { background: var(--g-cover); color: var(--g-white); --muted: rgba(255, 255, 255, 0.86); --rule: rgba(255, 255, 255, 0.4); }
+.piece[data-ground="light"], .piece[data-ground="paper"] { outline: 1px solid var(--border); outline-offset: -1px; }
+.piece[data-ground="dark"], .piece[data-ground="cover"] { outline: 1px solid var(--border-strong); outline-offset: -1px; }
+.piece .scrim { inset: 0; background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.3)); }
+.piece .subject { display: grid; place-items: center; text-align: center; border: 1px dashed rgba(255, 255, 255, 0.7); color: var(--g-white); font-size: max(2.2cqw, 10px); letter-spacing: 0.04em; line-height: 1.2; padding: 4px; }
+.piece img.lockup { display: block; width: auto; }
+
+/* A piece that is the target of the URL fills the window. The mockup scenes frame the pieces this way, so the template stays the single source. */
+html:has(.piece:target) { overflow: hidden; }
+.piece:target { position: fixed; inset: 0; width: 100vw; height: 100vh; aspect-ratio: auto; z-index: 10; outline: 0; }
+
+/* Scenes and goods stand on one fixed backdrop, so a framed piece and its scene match in both themes. */
+:root { --g-scene: #111522; --g-scene-line: rgba(245, 247, 255, 0.56); }
