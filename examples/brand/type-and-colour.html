@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Type &amp; Colour: nine roles and the palette</title>
+  <!-- Brand standard areas 4 to 6 (docs/brand). Static page: every role and every palette token is listed, so the page works without script. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
+    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
+    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
+    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
+    .intro { color: var(--text-secondary); max-width: 580px; }
+    .roles, .swatches { list-style: none; margin: 0; padding: 0; }
+    .role { padding: var(--space-3) 0; border-bottom: 1px solid var(--border-strong); }
+    .role .sample { margin: 0; overflow-wrap: anywhere; }
+    .meta { margin: 0; color: var(--text-secondary); font-size: var(--type-size-small); line-height: var(--type-leading-small); }
+    .role-display-xl { font-size: var(--type-size-display-xl); line-height: var(--type-leading-display-xl); font-weight: var(--type-weight-display-xl); letter-spacing: var(--type-tracking-display-xl); }
+    .role-display-l { font-size: var(--type-size-display-l); line-height: var(--type-leading-display-l); font-weight: var(--type-weight-display-l); letter-spacing: var(--type-tracking-display-l); }
+    .role-heading-xl { font-size: var(--type-size-heading-xl); line-height: var(--type-leading-heading-xl); font-weight: var(--type-weight-heading-xl); letter-spacing: var(--type-tracking-heading-xl); }
+    .role-heading-l { font-size: var(--type-size-heading-l); line-height: var(--type-leading-heading-l); font-weight: var(--type-weight-heading-l); letter-spacing: var(--type-tracking-heading-l); }
+    .role-heading-m { font-size: var(--type-size-heading-m); line-height: var(--type-leading-heading-m); font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); }
+    .role-lead { font-size: var(--type-size-lead); line-height: var(--type-leading-lead); font-weight: var(--type-weight-lead); letter-spacing: var(--type-tracking-lead); max-width: 580px; }
+    .role-body { font-size: var(--type-size-body); line-height: var(--type-leading-body); font-weight: var(--type-weight-body); letter-spacing: var(--type-tracking-body); }
+    .role-small { font-size: var(--type-size-small); line-height: var(--type-leading-small); font-weight: var(--type-weight-small); letter-spacing: var(--type-tracking-small); }
+    .role-label { font-size: var(--type-size-label); line-height: var(--type-leading-label); font-weight: var(--type-weight-label); letter-spacing: var(--type-tracking-label); text-transform: uppercase; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-4); }
+    .swatch { display: block; height: var(--space-7); border: 1px solid var(--border-strong); }
+    .swatches code { display: block; margin-top: var(--space-1); color: var(--text-secondary); font-size: var(--type-size-small); overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Type &amp; Colour</h1>
+    <p class="intro">Brand standard areas 4 to 6. Nine type roles from <code>tokens.css</code>, then every palette token of the current theme. Values of <code>display-xl</code> to <code>lead</code> are proposed.</p>
+
+    <h2>Type roles</h2>
+    <ul class="roles">
+      <li class="role" data-role="display-xl"><p class="sample role-display-xl">Display XL.</p><p class="meta">display-xl</p></li>
+      <li class="role" data-role="display-l"><p class="sample role-display-l">Display L.</p><p class="meta">display-l</p></li>
+      <li class="role" data-role="heading-xl"><p class="sample role-heading-xl">Heading XL.</p><p class="meta">heading-xl</p></li>
+      <li class="role" data-role="heading-l"><p class="sample role-heading-l">Heading L.</p><p class="meta">heading-l</p></li>
+      <li class="role" data-role="heading-m"><p class="sample role-heading-m">Heading M.</p><p class="meta">heading-m</p></li>
+      <li class="role" data-role="lead"><p class="sample role-lead">Lead sets an introduction, at most 580 px wide.</p><p class="meta">lead</p></li>
+      <li class="role" data-role="body"><p class="sample role-body">Body is running text in 17 px.</p><p class="meta">body</p></li>
+      <li class="role" data-role="small"><p class="sample role-small">Small is a note in 14 px.</p><p class="meta">small</p></li>
+      <li class="role" data-role="label"><p class="sample role-label">Label in 12 px</p><p class="meta">label</p></li>
+    </ul>
+
+    <h2>Palette</h2>
+    <ul class="swatches">
+      <li data-token="bg"><span class="swatch" style="background: var(--bg)"></span><code>bg</code></li>
+      <li data-token="surface"><span class="swatch" style="background: var(--surface)"></span><code>surface</code></li>
+      <li data-token="surface-2"><span class="swatch" style="background: var(--surface-2)"></span><code>surface-2</code></li>
+      <li data-token="surface-3"><span class="swatch" style="background: var(--surface-3)"></span><code>surface-3</code></li>
+      <li data-token="text"><span class="swatch" style="background: var(--text)"></span><code>text</code></li>
+      <li data-token="text-secondary"><span class="swatch" style="background: var(--text-secondary)"></span><code>text-secondary</code></li>
+      <li data-token="text-tertiary"><span class="swatch" style="background: var(--text-tertiary)"></span><code>text-tertiary</code></li>
+      <li data-token="border"><span class="swatch" style="background: var(--border)"></span><code>border</code></li>
+      <li data-token="border-strong"><span class="swatch" style="background: var(--border-strong)"></span><code>border-strong</code></li>
+      <li data-token="overlay"><span class="swatch" style="background: var(--overlay)"></span><code>overlay</code></li>
+      <li data-token="accent"><span class="swatch" style="background: var(--accent)"></span><code>accent</code></li>
+      <li data-token="accent-ink"><span class="swatch" style="background: var(--accent-ink)"></span><code>accent-ink</code></li>
+      <li data-token="accent-soft"><span class="swatch" style="background: var(--accent-soft)"></span><code>accent-soft</code></li>
+      <li data-token="accent-contrast"><span class="swatch" style="background: var(--accent-contrast)"></span><code>accent-contrast</code></li>
+      <li data-token="success"><span class="swatch" style="background: var(--success)"></span><code>success</code></li>
+      <li data-token="danger"><span class="swatch" style="background: var(--danger)"></span><code>danger</code></li>
+      <li data-token="warning"><span class="swatch" style="background: var(--warning)"></span><code>warning</code></li>
+      <li data-token="chart-1"><span class="swatch" style="background: var(--chart-1)"></span><code>chart-1</code></li>
+      <li data-token="chart-2"><span class="swatch" style="background: var(--chart-2)"></span><code>chart-2</code></li>
+      <li data-token="chart-3"><span class="swatch" style="background: var(--chart-3)"></span><code>chart-3</code></li>
+      <li data-token="chart-4"><span class="swatch" style="background: var(--chart-4)"></span><code>chart-4</code></li>
+      <li data-token="chart-5"><span class="swatch" style="background: var(--chart-5)"></span><code>chart-5</code></li>
+      <li data-token="chart-6"><span class="swatch" style="background: var(--chart-6)"></span><code>chart-6</code></li>
+      <li data-token="chart-grid"><span class="swatch" style="background: var(--chart-grid)"></span><code>chart-grid</code></li>
+      <li data-token="topic-shadow"><span class="swatch" style="box-shadow: var(--topic-shadow)"></span><code>topic-shadow</code></li>
+      <li data-token="dialog-shadow"><span class="swatch" style="box-shadow: var(--dialog-shadow)"></span><code>dialog-shadow</code></li>
+      <li data-token="glass-bg"><span class="swatch" style="background: var(--glass-bg)"></span><code>glass-bg</code></li>
+    </ul>
+  </main>
+</body>
+</html>
