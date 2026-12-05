@@ -1,0 +1,77 @@
+# RJ. Brand Standard
+
+The brand standard of RJ. in 15 areas. Every area has one file with the same headings. This folder is the documented source of the standard. Tokens, fonts and components stay where they are in this package.
+
+Every value in these files comes from a source that the file names. No value is invented. A value that no source holds reads `open`.
+
+## The 15 areas
+
+| # | Area | File | Status |
+| --- | --- | --- | --- |
+| 1 | Primary Logo | [01-primary-logo.md](01-primary-logo.md) | `proposed` |
+| 2 | Logomark | [02-logomark.md](02-logomark.md) | `proposed` |
+| 3 | Logo Clearspace | [03-logo-clearspace.md](03-logo-clearspace.md) | `open` |
+| 4 | Primary Typeface | [04-primary-typeface.md](04-primary-typeface.md) | `proposed` |
+| 5 | Typeface Hierarchy | [05-typeface-hierarchy.md](05-typeface-hierarchy.md) | `proposed` |
+| 6 | Color Palette | [06-color-palette.md](06-color-palette.md) | `proposed` |
+| 7 | Brand Imagery | [07-brand-imagery.md](07-brand-imagery.md) | `open` |
+| 8 | Graphic Patterns | [08-graphic-patterns.md](08-graphic-patterns.md) | `open` |
+| 9 | Social Media Creatives | [09-social-media-creatives.md](09-social-media-creatives.md) | `proposed` |
+| 10 | Social Media Page Banners | [10-social-media-page-banners.md](10-social-media-page-banners.md) | `open` |
+| 11 | Brand Mockups | [11-brand-mockups.md](11-brand-mockups.md) | `open` |
+| 12 | Business Card | [12-business-card.md](12-business-card.md) | `open` |
+| 13 | Brand Billboard | [13-brand-billboard.md](13-brand-billboard.md) | `open` |
+| 14 | Brand Merch | [14-brand-merch.md](14-brand-merch.md) | `open` |
+| 15 | Conference Display | [15-conference-display.md](15-conference-display.md) | `open` |
+
+## Status
+
+| Status | Meaning |
+| --- | --- |
+| `open` | No rule yet. The file records only what exists. |
+| `proposed` | The rule is written down with its sources and waits for the owner's approval. This includes rules that products already use. |
+| `approved` | The owner has approved the area with its variants and its fallback. |
+| `defined, not produced` | The standard of the area is approved. No piece has been produced or published yet. |
+
+How a rule moves:
+
+1. `open` to `proposed`: the rule, its assets, its variants and its fallback are written down, each value with a source, and examples exist.
+2. `proposed` to `approved`: the owner decides. The decision is noted with its date under Status in the area file.
+3. An approved application that has not been produced yet reads `defined, not produced`.
+4. A change to an approved rule starts again at `proposed`.
+
+Only the owner approves.
+
+## Variant model
+
+Every area names its allowed variants along five axes. An axis without a rule reads `open`.
+
+| Axis | Question |
+| --- | --- |
+| Ground and colour | On which grounds of the palette does it stand, and in which colours? |
+| Topic | Does it change with the topic or the product? |
+| Audience | Does it change with the audience? |
+| Format and size | Which formats and sizes are allowed, from the smallest to the largest use? |
+| Language and direction | What happens in EN, DE, AR and FA, left to right and right to left? |
+
+## Template
+
+Every area file has these headings, in this order:
+
+1. Purpose
+2. Rules
+3. Assets
+4. Variants
+5. Do and don't
+6. Fallback
+7. Status
+8. Sources
+
+A finding names a difference between two sources. Where code and the brand book differ, the code wins and the finding stays in the file.
+
+## Sources
+
+- "brand book 01.12.2026": the RJ. Design System brand book, state of 1 December 2026.
+- File paths name the repository first: rj-design-system (this package), ehsanrajol.com, content-studio.
+
+`test/brand-docs.test.mjs` fails when an area file or a heading is missing, when a variant axis is missing, or when a status is not one of the four above.
