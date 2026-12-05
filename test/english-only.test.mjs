@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { germanLines } from "./german-lines.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -11,25 +12,6 @@ const SCAN = ["README.md", "scripts/build.mjs", "tokens.css", "package.json"];
 
 // Never scanned: the German translation content, the old names in the migration guide, the changelog, CI and the lockfile.
 const EXEMPT = ["src/i18n.js", "docs/migration-2.0.md", "CHANGELOG.md", ".github/", "package-lock.json"];
-
-const WORDS = [
-  "und", "oder", "nicht", "kein", "keine", "eine", "einer", "wird", "werden", "sind", "ohne", "auch", "nur", "dass", "wenn", "dann", "aber",
-  "dem", "den", "des", "der", "das", "vom", "zum", "zur", "von", "für", "bei", "nach", "unter", "durch", "über",
-  "Seite", "Schrift", "Baustein", "Bausteine", "Beispiel", "Hinweis", "Fehler", "Wert", "Werte", "Pflicht", "Titel", "Ansicht", "Zustand",
-  "Aufgabe", "Freigabe", "Einstellungen", "Abmelden", "Konto", "Speichern", "Datenschutz", "Impressum", "Dunkel", "Gerät", "generiert", "veraltet",
-];
-const WORD = new RegExp(`(?<![\\p{L}])(?:${WORDS.join("|")})(?![\\p{L}])`, "iu");
-const UMLAUT = /[äöüßÄÖÜ]/u;
-// The mandated decision marker is a fixed phrase, not German prose.
-const MARKER = /Entscheidung von EOS/g;
-
-// Returns the lines (1-based) of a text that hold a German word or an umlaut.
-export function germanLines(text) {
-  return text.split("\n").flatMap((line, index) => {
-    const plain = line.replace(MARKER, "");
-    return WORD.test(plain) || UMLAUT.test(plain) ? [index + 1] : [];
-  });
-}
 
 const exempt = (path) => EXEMPT.some((entry) => path === entry || (entry.endsWith("/") && path.startsWith(entry)));
 

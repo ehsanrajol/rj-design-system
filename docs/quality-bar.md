@@ -30,6 +30,7 @@ Status: **open**. No baselines exist yet. They are created by the first real bro
 | Date | Page | Result |
 | --- | --- | --- |
 | 05.12.2026 | `examples/brand/identity.html` | 20 of 20 pass in `a11y`, `keyboard` and `responsive` (Chromium build 1243, light and dark, 320 to 1440 px). Visual baselines: open, as for every page. |
+| open | `examples/brand/social.html` | Harness run: open until the run. No Playwright spec is added; the check is `test/brand-applications.test.mjs`. |
 
 ## Findings
 
