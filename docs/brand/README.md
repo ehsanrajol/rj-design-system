@@ -14,8 +14,8 @@ Every value in these files comes from a source that the file names. No value is 
 | 4 | Primary Typeface | [04-primary-typeface.md](04-primary-typeface.md) | `proposed` |
 | 5 | Typeface Hierarchy | [05-typeface-hierarchy.md](05-typeface-hierarchy.md) | `proposed` |
 | 6 | Color Palette | [06-color-palette.md](06-color-palette.md) | `proposed` |
-| 7 | Brand Imagery | [07-brand-imagery.md](07-brand-imagery.md) | `open` |
-| 8 | Graphic Patterns | [08-graphic-patterns.md](08-graphic-patterns.md) | `open` |
+| 7 | Brand Imagery | [07-brand-imagery.md](07-brand-imagery.md) | `proposed` |
+| 8 | Graphic Patterns | [08-graphic-patterns.md](08-graphic-patterns.md) | `proposed` |
 | 9 | Social Media Creatives | [09-social-media-creatives.md](09-social-media-creatives.md) | `proposed` |
 | 10 | Social Media Page Banners | [10-social-media-page-banners.md](10-social-media-page-banners.md) | `open` |
 | 11 | Brand Mockups | [11-brand-mockups.md](11-brand-mockups.md) | `open` |
@@ -75,5 +75,7 @@ A finding names a difference between two sources. Where code and the brand book 
 - File paths name the repository first: rj-design-system (this package), ehsanrajol.com, content-studio.
 
 Rendered examples of areas 1 to 3: `examples/brand/identity.html`. The logo files are in `brand/`.
+
+Rendered examples of areas 7 and 8: `examples/brand/imagery-and-patterns.html`. The pattern generators are in `src/patterns.js`.
 
 `test/brand-docs.test.mjs` fails when an area file or a heading is missing, when a variant axis is missing, or when a status is not one of the four above.

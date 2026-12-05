@@ -18,6 +18,7 @@ Package `@ehsanrajol/rj-design-system`, subpath after the package name.
 - `fonts/*` → unchanged
 - `i18n.js` → unchanged
 - `icons.js` → unchanged
+- `patterns.js` → unchanged
 - `fonts.css` → unchanged
 - `format.js` → unchanged
 - `layout.js` → unchanged
@@ -167,6 +168,18 @@ Package `@ehsanrajol/rj-design-system`, subpath after the package name.
 - `createThemeToggle` → unchanged
 - `createLanguageSwitch` → unchanged
 - `createSettingsPage` → unchanged
+
+#### src/patterns.js
+
+- `PATTERN_NAMES` → unchanged
+- `PATTERN_GROUNDS` → unchanged
+- `PATTERN_DENSITIES` → unchanged
+- `PATTERN_CROPS` → unchanged
+- `PATTERN_LIMITS` → unchanged
+- `MONOGRAM_LETTERS` → unchanged
+- `MONOGRAM_PERIOD` → unchanged
+- `patternOptions` → unchanged
+- `patternSvg` → unchanged
 
 #### src/react.js
 

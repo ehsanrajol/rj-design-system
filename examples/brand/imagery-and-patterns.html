@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Imagery &amp; Patterns: photo frames and three pattern proposals</title>
+  <!-- Brand standard areas 7 and 8 (docs/brand). The frames are drawn to scale from the content grammar; the patterns come from src/patterns.js. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    /* Fixed grounds of the brand (tokens.json). --g-photo stands in for a photo: this package ships no picture. */
+    :root { --g-light: #f7f7f5; --g-dark: #0a0d16; --g-accent: #192bc2; --g-ink: #17191c; --g-on-dark: #f5f7ff; --g-white: #ffffff; --g-photo: #646970; --g-cover: #06091d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+    main { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-4); }
+    @media (min-width: 768px) { main { padding: 96px var(--space-6); } }
+    h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+    h1 { font-size: var(--type-size-display-l); line-height: var(--type-leading-display-l); font-weight: var(--type-weight-display-l); letter-spacing: var(--type-tracking-display-l); overflow-wrap: anywhere; }
+    h2 { font-size: var(--type-size-heading-m); line-height: var(--type-leading-heading-m); font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); }
+    h3 { font-size: var(--font-size-xl); line-height: var(--line-height-tight); font-weight: var(--font-weight-headline); letter-spacing: -0.02em; }
+    .label { display: block; font-size: var(--type-size-label); letter-spacing: var(--type-tracking-label); line-height: var(--type-leading-label); text-transform: uppercase; color: var(--text-tertiary); }
+    header .label { margin-bottom: var(--space-4); }
+    .lead { max-width: 580px; margin-top: var(--space-5); font-size: var(--type-size-lead); color: var(--text-secondary); }
+    section { margin-top: 96px; padding-top: var(--space-5); border-top: 1px solid var(--border-strong); }
+    section > .label { margin-bottom: var(--space-3); }
+    section > p, .sub > p { max-width: 580px; margin-top: var(--space-4); color: var(--text-secondary); }
+    .sub { margin-top: var(--space-7); }
+    .status { display: inline-block; margin-left: var(--space-2); padding: 2px var(--space-2); border: 1px solid var(--border-strong); color: var(--text-secondary); font-size: var(--type-size-label); letter-spacing: var(--type-tracking-label); text-transform: uppercase; vertical-align: middle; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: var(--space-6) var(--space-4); margin-top: var(--space-6); align-items: start; }
+    .grid.three { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 768px) { .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+    .grid.crops { align-items: end; }
+    .span { grid-column: 1 / -1; }
+    figcaption { display: grid; gap: 2px; margin-top: var(--space-3); font-size: var(--type-size-small); line-height: var(--type-leading-small); color: var(--text-secondary); }
+    figcaption strong { font-weight: var(--font-weight-headline); color: var(--text); font-size: var(--font-size-md); }
+    code { font: inherit; color: var(--text); overflow-wrap: anywhere; }
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-6); }
+    .rules ul { list-style: none; padding: 0; margin-top: var(--space-3); border-top: 1px solid var(--border-strong); }
+    .rules li { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+    .yes { color: var(--success); } .no { color: var(--danger); }
+    .yes::before, .no::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); background: currentColor; }
+
+    /* Frames: one unit is 1 px of the content grammar; --u turns it into a share of the frame width. */
+    .frame { position: relative; container-type: inline-size; width: 100%; background: var(--g-photo); color: var(--g-white); border: 1px solid var(--border); }
+    .frame > * { position: absolute; margin: 0; }
+    .f45 { aspect-ratio: 1080 / 1350; --u: calc(100cqw / 1080); }
+    .f916 { aspect-ratio: 1080 / 1920; --u: calc(100cqw / 1080); }
+    .f11 { aspect-ratio: 1; --u: calc(100cqw / 1080); }
+    .fcover { aspect-ratio: 2000 / 667; --u: calc(100cqw / 2000); background: var(--g-cover); }
+    .scrim { inset: 0; }
+    .scrim.natur { background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.15)); }
+    .scrim.blau { background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.3)), linear-gradient(rgba(25, 43, 194, 0.3), rgba(25, 43, 194, 0.15) 50%, rgba(25, 43, 194, 0)); }
+    .scrim.reel { background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) calc(380 * var(--u)), rgba(0, 0, 0, 0) calc(100% - 670 * var(--u)), rgba(0, 0, 0, 0.55)); }
+    .safe { inset: calc(160 * var(--u)); border: 1px dashed rgba(255, 255, 255, 0.7); }
+    .f916 .safe { inset: calc(230 * var(--u)) calc(100 * var(--u)) calc(470 * var(--u)); }
+    .headline { left: calc(160 * var(--u)); right: calc(160 * var(--u)); top: calc(160 * var(--u)); font-size: calc(88 * var(--u)); line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; }
+    .tag { left: calc(160 * var(--u)); top: calc(470 * var(--u)); height: calc(58 * var(--u)); padding: 0 calc(24 * var(--u)); display: grid; align-items: center; background: var(--g-accent); font-size: calc(26 * var(--u)); line-height: 1; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .lockup { left: calc(160 * var(--u)); bottom: calc(160 * var(--u)); width: calc(161 * var(--u)); height: auto; display: block; }
+    .zone { display: grid; place-items: center; text-align: center; padding: var(--space-1); font-size: var(--type-size-label); line-height: var(--type-leading-label); letter-spacing: 0.04em; }
+    .zone.subject { left: 22%; right: 22%; top: 44%; height: 26%; border: 1px solid rgba(255, 255, 255, 0.7); }
+    .f916 .zone.subject { top: 26%; height: 28%; }
+    .zone.app { left: 0; right: 0; background: var(--g-ink); }
+    .zone.app.top { top: 0; height: calc(230 * var(--u)); }
+    .zone.app.bottom { bottom: 0; height: calc(470 * var(--u)); }
+    .caption { left: calc(100 * var(--u)); right: calc(100 * var(--u)); top: calc(1180 * var(--u)); transform: translateY(-50%); text-align: center; font-size: calc(140 * var(--u)); line-height: 0.95; font-weight: 600; }
+    .fcover .headline { left: calc(72 * var(--u)); right: 38%; top: auto; bottom: calc(190 * var(--u)); font-size: calc(104 * var(--u)); }
+    .fcover .lockup { left: calc(72 * var(--u)); top: calc(72 * var(--u)); bottom: auto; width: calc(190 * var(--u)); }
+    .fcover .zone.subject { left: 64%; right: calc(72 * var(--u)); top: calc(72 * var(--u)); bottom: calc(72 * var(--u)); height: auto; }
+    .fcover .domain { left: calc(72 * var(--u)); bottom: calc(72 * var(--u)); font-size: max(calc(24 * var(--u)), 9px); line-height: 1; }
+
+    /* Patterns: the script places the SVG of src/patterns.js into each .pattern. */
+    .pattern { position: relative; width: 100%; border: 1px solid var(--border); background: var(--g-light); }
+    .pattern[data-ground="dark"] { background: var(--g-dark); }
+    .pattern[data-ground="accent"] { background: var(--g-accent); }
+    .pattern[data-crop="4:5"] { aspect-ratio: 1080 / 1350; }
+    .pattern[data-crop="1:1"] { aspect-ratio: 1; }
+    .pattern[data-crop="9:16"] { aspect-ratio: 1080 / 1920; }
+    .pattern[data-crop="cover"] { aspect-ratio: 2000 / 667; }
+    .pattern svg { display: block; width: 100%; height: 100%; }
+    .plain { background: var(--g-light); }
+    /* Use cases: type never stands on the pattern. It stands on a plain panel of the ground. */
+    .use { container-type: inline-size; }
+    .use > .panel { position: absolute; margin: 0; }
+    .use[data-crop="cover"] { --u: calc(100cqw / 2000); }
+    .use[data-crop="4:5"] { --u: calc(100cqw / 1080); }
+    .panel { background: var(--g-light); color: var(--g-ink); }
+    [data-ground="dark"] > .panel { background: var(--g-dark); color: var(--g-on-dark); }
+    [data-ground="accent"] > .panel { background: var(--g-accent); color: var(--g-white); }
+    .panel p { font-weight: 500; letter-spacing: -0.035em; line-height: 1.06; }
+    .panel img { display: block; height: auto; }
+    .use[data-crop="cover"] > .panel { left: 0; top: 0; bottom: 0; width: calc(1040 * var(--u)); padding: calc(72 * var(--u)); display: grid; align-content: space-between; }
+    .use[data-crop="cover"] > .panel p { font-size: max(calc(88 * var(--u)), 14px); }
+    .use[data-crop="cover"] > .panel img { width: max(calc(190 * var(--u)), 56px); }
+    .use[data-crop="4:5"] > .panel { left: 0; right: 0; top: calc(240 * var(--u)); height: calc(400 * var(--u)); padding: 0 calc(160 * var(--u)); display: grid; align-content: center; }
+    .use[data-crop="4:5"] > .panel.head { top: 0; height: calc(560 * var(--u)); align-content: end; padding-bottom: calc(80 * var(--u)); }
+    .use[data-crop="4:5"] > .panel p { font-size: calc(88 * var(--u)); }
+    .use[data-crop="4:5"] > .panel.foot { top: calc(990 * var(--u)); height: calc(360 * var(--u)); align-content: end; padding-bottom: calc(160 * var(--u)); }
+    .use[data-crop="4:5"] > .panel.foot img { width: calc(161 * var(--u)); }
+    .use.bad > .running { position: absolute; inset: 0; margin: 0; padding: calc(120 * var(--u)); font-size: calc(40 * var(--u)); line-height: 1.5; color: var(--g-ink); background-color: var(--g-light); background-image: none; }
+    .use.bad > svg { position: relative; z-index: 1; mix-blend-mode: multiply; }
+    footer { margin-top: 96px; padding-top: var(--space-5); border-top: 1px solid var(--border-strong); font-size: var(--type-size-small); color: var(--text-secondary); }
+    footer p + p { margin-top: var(--space-2); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="label">RJ. Brand Standard · Areas 7 and 8</span>
+      <h1>Imagery &amp; Patterns.</h1>
+      <p class="lead">A real photo with a quiet overlay, and three pattern proposals built from what the brand already has: the period, the monogram, the hairline and the square. Everything on this page is <code>proposed</code> until the owner decides.</p>
+    </header>
+
+    <section id="imagery" aria-labelledby="imagery-title">
+      <span class="label">01 · Brand Imagery</span>
+      <h2 id="imagery-title">A real moment, framed the same way every time.</h2>
+      <p>The grey ground stands in for the owner's own photo. This package ships no picture. Every measure is drawn to scale from the content grammar: margin 160, tag 58 high, lockup 161 wide, headline one step below the card.</p>
+
+      <div class="grid three">
+        <figure>
+          <div class="frame f45" data-frame="photo-natur">
+            <div class="scrim natur"></div>
+            <div class="safe"></div>
+            <p class="zone subject">Subject: keep it out of the headline zone</p>
+            <p class="headline">Is there no simpler way?</p>
+            <p class="tag">AI &amp; UX</p>
+            <img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol.">
+          </div>
+          <figcaption><strong>Photo 4:5, style natur</strong><span>1080 × 1350. Black scrim 30, 15, 15 % from top to bottom. No blue.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame f45" data-frame="photo-blau">
+            <div class="scrim blau"></div>
+            <div class="safe"></div>
+            <p class="zone subject">Subject: keep it out of the headline zone</p>
+            <p class="headline">Is there no simpler way?</p>
+            <p class="tag">AI &amp; UX</p>
+          </div>
+          <figcaption><strong>Photo 4:5, style blau, no lockup</strong><span>Accent 30, 15, 0 % and black 0, 15, 30 %. The lockup is optional per post.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame f916" data-frame="own-video">
+            <div class="scrim reel"></div>
+            <p class="zone app top">App controls: 230 stay free</p>
+            <p class="zone app bottom">App controls: 470 stay free</p>
+            <div class="safe"></div>
+            <p class="zone subject">Face in the upper third</p>
+            <p class="caption">simpler.</p>
+          </div>
+          <figcaption><strong>Own video 9:16</strong><span>1080 × 1920. Margin 100. Subtitles at 1180, white, at most three words. No logo, no tag and no hook text when the owner is on screen.</span></figcaption>
+        </figure>
+        <figure class="span">
+          <div class="frame fcover" data-frame="cover">
+            <img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol.">
+            <p class="headline">Design, Engineering &amp; Systems.</p>
+            <p class="domain">ehsanrajol.com</p>
+            <p class="zone subject">Own photo on the right, softened into the ground</p>
+          </div>
+          <figcaption><strong>Cover</strong><span>2000 × 667. Padding 72, lockup 80 high, headline 104, ground <code>#06091D</code> behind the photo.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="rules">
+        <div>
+          <h3>Do</h3>
+          <ul>
+            <li>Show a simple, real, human moment the reader recognises.</li>
+            <li>Few props, natural light, a real place. Portrait 4:5 with room for the headline at the top.</li>
+            <li>Hand and screen sharp, background soft, a calm cool mood.</li>
+            <li>Let the photo carry the feeling; the text explains.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Don't</h3>
+          <ul>
+            <li>No stock photo, no clipart, no fully AI-generated scene or person.</li>
+            <li>No diagram or infographic as the normal image of a post.</li>
+            <li>No retouch that invents something or changes a screen, a hand or an object.</li>
+            <li>No real person without consent. No picture without a licence.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Fallback</h3>
+          <ul>
+            <li>No suitable real photo: the image stays open, or the post is text only.</li>
+            <li>Better no image than an interchangeable one.</li>
+            <li>Formats without a source, such as 16:9, are <code>open</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="patterns" aria-labelledby="patterns-title">
+      <span class="label">02 · Graphic Patterns</span>
+      <h2 id="patterns-title">Three proposals. Pick one, several or none.</h2>
+      <p>Each proposal is a generator in <code>src/patterns.js</code>: same input, same picture. Each surface carries one stressed period in the blue of the brand. No radii, except the period.</p>
+
+      <div class="sub" id="pattern-period">
+        <h3>A · Period <span class="status">proposed</span></h3>
+        <p>The brand period, repeated on a square grid. The quietest of the three.</p>
+        <div class="grid three">
+          <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Light</strong><span><code>period</code>, medium, 4:5</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Dark</strong><span><code>period</code>, medium, 4:5</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Accent</strong><span><code>period</code>, medium, 4:5</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sub" id="pattern-monogram">
+        <h3>B · Monogram <span class="status">proposed</span></h3>
+        <p>The letters of the app icon, in rows that shift by half a step. Only whole monograms: the edge never cuts a letter.</p>
+        <div class="grid three">
+          <figure><div class="pattern" data-pattern="monogram" data-ground="light" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Light</strong><span><code>monogram</code>, medium, 4:5</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="monogram" data-ground="dark" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Dark</strong><span><code>monogram</code>, medium, 4:5</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Accent</strong><span><code>monogram</code>, medium, 4:5</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sub" id="pattern-grid">
+        <h3>C · Grid <span class="status">proposed</span></h3>
+        <p>A hairline grid with a few filled squares, like the hairlines and square corners of the interface.</p>
+        <div class="grid three">
+          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Light</strong><span><code>grid</code>, medium, 4:5</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="grid" data-ground="dark" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Dark</strong><span><code>grid</code>, medium, 4:5</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="grid" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Accent</strong><span><code>grid</code>, medium, 4:5</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sub" id="density">
+        <h3>Density</h3>
+        <p>Three steps: a cell of 120, 80 or 48. Low for large formats, high for small ones.</p>
+        <div class="grid three">
+          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sub" id="crops">
+        <h3>Crop</h3>
+        <p>The grid is centred, so both edges cut it the same way. Four named crops, or any width and height.</p>
+        <div class="grid three crops">
+          <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="9:16" data-seed="11"></div><figcaption><strong>9:16</strong><span>1080 × 1920</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="monogram" data-ground="light" data-density="medium" data-crop="4:5" data-seed="11"></div><figcaption><strong>4:5</strong><span>1080 × 1350</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="1:1" data-seed="11"></div><figcaption><strong>1:1</strong><span>1080 × 1080</span></figcaption></figure>
+          <figure class="span"><div class="pattern" data-pattern="grid" data-ground="dark" data-density="medium" data-crop="cover" data-seed="11"></div><figcaption><strong>Cover</strong><span>2000 × 667</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sub" id="use">
+        <h3>In use</h3>
+        <p>Type never stands on the pattern. It stands in a clear zone of plain ground. The pattern leaves whole cells free and never ends in a cut mark.</p>
+        <div class="grid wide">
+          <figure class="span">
+            <div class="pattern use" data-pattern="period" data-ground="dark" data-density="medium" data-crop="cover" data-seed="5" data-clear="0,0,1040,667">
+              <div class="panel"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p>Design, Engineering &amp; Systems.</p></div>
+            </div>
+            <figcaption><strong>Cover or banner</strong><span>Clear zone on the left for lockup and headline, pattern on the right.</span></figcaption>
+          </figure>
+          <figure>
+            <div class="pattern use" data-pattern="grid" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="5" data-clear="0,240,1080,400 0,990,1080,360">
+              <div class="panel"><p>A design system is a set of decisions.</p></div>
+              <div class="panel foot"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div>
+            </div>
+            <figcaption><strong>Closing page of a slide or carousel</strong><span>Accent ground. Statement and lockup in two clear zones.</span></figcaption>
+          </figure>
+          <figure>
+            <div class="pattern use" data-pattern="monogram" data-ground="light" data-density="high" data-crop="4:5" data-seed="5" data-clear="0,0,1080,560">
+              <div class="panel head"><p>Print: the back of a card or a sleeve.</p></div>
+            </div>
+            <figcaption><strong>Print</strong><span>Light ground, high density. Print values are <code>open</code>.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="sub" id="not">
+        <h3>Not like this</h3>
+        <p>Each example breaks exactly one rule.</p>
+        <div class="grid three">
+          <figure>
+            <div class="pattern use bad" data-pattern="monogram" data-ground="light" data-density="medium" data-crop="4:5" data-seed="2">
+              <p class="running">Running text on a pattern is hard to read. The letters of the pattern and the letters of the text fight for the same space, and the reader loses.</p>
+            </div>
+            <figcaption><strong class="no">Behind running text</strong><span>Text stands in a clear zone, never on the pattern.</span></figcaption>
+          </figure>
+          <figure>
+            <div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="4:5" data-seed="2" data-over="period"></div>
+            <figcaption><strong class="no">Two patterns on one surface</strong><span>One pattern and one stressed period per surface.</span></figcaption>
+          </figure>
+          <figure>
+            <div class="pattern plain" data-crop="4:5" data-fallback="plain"></div>
+            <figcaption><strong class="yes">Fallback: the plain ground</strong><span>When in doubt, no pattern.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Rules and sources: <code>docs/brand/07-brand-imagery.md</code> and <code>docs/brand/08-graphic-patterns.md</code>.</p>
+      <p>Patterns: <code>patternSvg(name, { ground, density, crop, seed })</code> from <code>src/patterns.js</code>. Marks: <code>brand/</code>, unchanged.</p>
+    </footer>
+  </main>
+  <script type="module">
+    import { patternSvg } from "../../src/patterns.js";
+    for (const el of document.querySelectorAll("[data-pattern]")) {
+      const { pattern, ground, density, crop, seed, over, clear = "" } = el.dataset;
+      const zones = clear.split(" ").filter(Boolean).map((zone) => zone.split(",").map(Number)).map(([x, y, width, height]) => ({ x, y, width, height }));
+      const options = { ground, density, crop, seed: Number(seed), clear: zones };
+      el.insertAdjacentHTML("afterbegin", patternSvg(pattern, options));
+      // Misuse example only: a second pattern on the same surface.
+      if (over) el.firstElementChild.insertAdjacentHTML("beforeend", patternSvg(over, options).replace(/<rect[^>]*\/>/, ""));
+    }
+  </script>
+</body>
+</html>
