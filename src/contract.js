@@ -5,8 +5,8 @@
 
 export const CONTRACT_SCHEMA = 1;
 // Muss der package.json-Version entsprechen; der Test schlägt bei Abweichung fehl.
-// Entscheidung von EOS: Keine Versionserhöhung hier, weil vier bestehende Tests 1.6.1 festschreiben; der Release-Bump folgt mit der Veröffentlichung.
-export const CONTRACT_VERSION = "1.6.1";
+// Entscheidung von EOS: Auf 2.0.0 angehoben, weil package.json bereits 2.0.0 trägt und der Test beide gleichsetzt.
+export const CONTRACT_VERSION = "2.0.0";
 
 export const AREAS = Object.freeze(["tokens", "component-api", "pattern", "state", "accessibility", "ux-writing"]);
 export const SEVERITIES = Object.freeze(["error", "warning"]);
