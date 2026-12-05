@@ -17,7 +17,7 @@ Every value in these files comes from a source that the file names. No value is 
 | 7 | Brand Imagery | [07-brand-imagery.md](07-brand-imagery.md) | `open` |
 | 8 | Graphic Patterns | [08-graphic-patterns.md](08-graphic-patterns.md) | `open` |
 | 9 | Social Media Creatives | [09-social-media-creatives.md](09-social-media-creatives.md) | `proposed` |
-| 10 | Social Media Page Banners | [10-social-media-page-banners.md](10-social-media-page-banners.md) | `open` |
+| 10 | Social Media Page Banners | [10-social-media-page-banners.md](10-social-media-page-banners.md) | `proposed` |
 | 11 | Brand Mockups | [11-brand-mockups.md](11-brand-mockups.md) | `open` |
 | 12 | Business Card | [12-business-card.md](12-business-card.md) | `open` |
 | 13 | Brand Billboard | [13-brand-billboard.md](13-brand-billboard.md) | `open` |
@@ -74,6 +74,6 @@ A finding names a difference between two sources. Where code and the brand book 
 - "brand book 01.12.2026": the RJ. Design System brand book, state of 1 December 2026.
 - File paths name the repository first: rj-design-system (this package), ehsanrajol.com, content-studio.
 
-Rendered examples of areas 1 to 3: `examples/brand/identity.html`. The logo files are in `brand/`.
+Rendered examples of areas 1 to 3: `examples/brand/identity.html`. Areas 9 and 10: [examples/brand/social.html](../../examples/brand/social.html). The logo files are in `brand/`.
 
 `test/brand-docs.test.mjs` fails when an area file or a heading is missing, when a variant axis is missing, or when a status is not one of the four above.
