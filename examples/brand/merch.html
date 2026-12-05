@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Merch: tote bag, T-shirt, sticker</title>
+  <!-- Brand standard area 14 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
+  <!-- Entscheidung von EOS: placements and widths are the smallest safe proposal; the owner has not set values. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
+    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
+    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
+    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
+    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
+    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .good { container-type: inline-size; box-sizing: border-box; border: 1px solid var(--border-strong); aspect-ratio: 4 / 5; display: flex; justify-content: center; padding: 8cqw; }
+    .good img { width: 50cqw; height: auto; align-self: flex-start; }
+    .good[data-good="t-shirt"] img { margin-top: 18cqw; width: 42cqw; }
+    .good[data-good="sticker"] { align-items: center; border-radius: 50%; aspect-ratio: 1; }
+    .good[data-good="sticker"] img { width: 50cqw; align-self: center; }
+    [data-ground="light"] { background: var(--surface); color: var(--text); }
+    [data-ground="dark"] { background: var(--text); color: var(--bg); }
+    [data-ground="accent"] { background: var(--accent); color: var(--accent-contrast); }
+    dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); font-size: var(--type-size-small); }
+    dt { font-weight: var(--type-weight-label); }
+    dd { margin: 0; color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Merch</h1>
+    <p class="intro">Brand standard area 14. Flat templates for a tote bag, a T-shirt and a sticker. Each one names placement, size, allowed colours and a fallback.</p>
+
+    <h2>Tote bag</h2>
+    <div class="grid" id="tote-bag">
+      <div class="good" data-good="tote-bag" data-ground="light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div>
+      <dl>
+        <dt>Placement</dt><dd>Centred on the front, upper half.</dd>
+        <dt>Size</dt><dd>Lockup 120 mm wide, at least 8 mm high.</dd>
+        <dt>Colours</dt><dd>Ink lockup on light. White lockup on dark and accent.</dd>
+        <dt>Fallback</dt><dd>Light good with the ink lockup.</dd>
+      </dl>
+    </div>
+
+    <h2>T-shirt</h2>
+    <div class="grid" id="t-shirt">
+      <div class="good" data-good="t-shirt" data-ground="dark"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div>
+      <dl>
+        <dt>Placement</dt><dd>Centred on the chest.</dd>
+        <dt>Size</dt><dd>Lockup 100 mm wide, at least 8 mm high.</dd>
+        <dt>Colours</dt><dd>White lockup on dark and accent. Ink lockup on light.</dd>
+        <dt>Fallback</dt><dd>Light good with the ink lockup.</dd>
+      </dl>
+    </div>
+
+    <h2>Sticker</h2>
+    <div class="grid" id="sticker">
+      <div class="good" data-good="sticker" data-ground="accent"><img src="../../brand/rj-icon.svg" alt="RJ."></div>
+      <dl>
+        <dt>Placement</dt><dd>The app icon fills the sticker, with the clearspace of area 3.</dd>
+        <dt>Size</dt><dd>App icon 50 mm wide, at least 5 mm.</dd>
+        <dt>Colours</dt><dd>The app icon as supplied, on the accent, light or dark.</dd>
+        <dt>Fallback</dt><dd>The app icon as supplied on a light sticker.</dd>
+      </dl>
+    </div>
+    <p class="meta">CMYK and Pantone: open. Order of realisation: open.</p>
+  </main>
+</body>
+</html>

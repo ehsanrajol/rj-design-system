@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Conference display: slides, roll-up, stage screen</title>
+  <!-- Brand standard area 15 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
+  <!-- Entscheidung von EOS: 1920 x 1080 is the smallest safe 16:9 size; the roll-up ratio 1 : 2.35 is a stand-in, the real size is open. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
+    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
+    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
+    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
+    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
+    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .slide { container-type: inline-size; box-sizing: border-box; border: 1px solid var(--border-strong); aspect-ratio: var(--ratio); padding: 6cqw; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .slide img { height: 7cqw; width: auto; align-self: flex-start; }
+    .slide .title { margin: 0; font-size: 7cqw; line-height: 1.1; font-weight: var(--type-weight-heading-m); overflow-wrap: anywhere; }
+    .slide.rollup { padding: 10cqw; }
+    .slide.rollup img { height: 18cqw; }
+    .slide.rollup .title { font-size: 12cqw; }
+    [data-ground="light"] { background: var(--surface); color: var(--text); }
+    [data-ground="dark"] { background: var(--text); color: var(--bg); }
+    [data-ground="accent"] { background: var(--accent); color: var(--accent-contrast); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Conference display</h1>
+    <p class="intro">Brand standard area 15. Title slide, section slide and stage screen in 16:9, and the roll-up in portrait.</p>
+
+    <h2>16:9</h2>
+    <ul class="grid" id="slides">
+      <li><div class="slide" style="--ratio: 16 / 9" data-format="16:9" data-template="title" data-ground="dark"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="title">Title slide.</p></div></li>
+      <li><div class="slide" style="--ratio: 16 / 9" data-format="16:9" data-template="section" data-ground="accent"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="title">Section slide.</p></div></li>
+      <li><div class="slide" style="--ratio: 16 / 9" data-format="16:9" data-template="stage" data-ground="light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><p class="title">Stage screen.</p></div></li>
+    </ul>
+    <p class="meta">Fallback: a slide without a decided ground uses the dark ground. A format other than 16:9 is not produced.</p>
+
+    <h2>Roll-up</h2>
+    <ul class="grid" id="rollup">
+      <li><div class="slide rollup" style="--ratio: 1 / 2.35" data-format="roll-up" data-template="roll-up" data-ground="dark"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="title">Roll-up.</p></div></li>
+    </ul>
+    <p class="meta">Fallback: the roll-up uses the dark ground with the white lockup. Real size, CMYK and Pantone: open. Order of realisation: open.</p>
+  </main>
+</body>
+</html>

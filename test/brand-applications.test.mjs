@@ -61,8 +61,91 @@ test("a missing fallback and an approval without release are reported", () => {
   assert.deepEqual(applicationProblems(name, approved.replace("`approved`", "`approved`\n\nApproved by the owner on 01.01.2027.")), []);
 });
 
+// Print applications (EHS-2400): areas 12 to 15 and their example pages.
+const PRINT_FILES = ["docs/brand/12-business-card.md", "docs/brand/13-brand-billboard.md", "docs/brand/14-brand-merch.md", "docs/brand/15-conference-display.md"];
+const PRINT_PAGES = ["examples/brand/business-card.html", "examples/brand/billboard.html", "examples/brand/merch.html", "examples/brand/conference.html"];
+const MAX_WORDS = 7;
+
+// Problems of the business card: size, bleed, safety zone and the three variants, in the doc and on the page.
+function cardProblems(doc, page) {
+  const problems = [];
+  for (const [label, text] of [["doc", doc], ["page", page]]) {
+    if (!/85 × 55 mm/.test(text)) problems.push(`${label}: size 85 × 55 mm is missing`);
+    if (!/3 mm bleed|bleed:? 3 mm/i.test(text)) problems.push(`${label}: bleed 3 mm is missing`);
+    if (!/safety zone/i.test(text)) problems.push(`${label}: safety zone is missing`);
+  }
+  for (const variant of ["light", "dark", "accent"]) {
+    if (!page.includes(`data-variant="${variant}" data-side="front"`) || !page.includes(`data-variant="${variant}" data-side="back"`)) problems.push(`page: variant ${variant} is missing`);
+  }
+  return problems;
+}
+
+// Messages of the billboard page that are over the word limit.
+function longMessages(page) {
+  return [...page.matchAll(/<p class="message">([^<]*)<\/p>/g)].map((m) => m[1]).filter((text) => text.trim().split(/\s+/).length > MAX_WORDS);
+}
+
+test("Visitenkarte: doc and page hold 85 × 55 mm, 3 mm bleed, safety zone and the three variants; a missing bleed is reported", () => {
+  const doc = read(PRINT_FILES[0]);
+  const page = read(PRINT_PAGES[0]);
+  assert.deepEqual(cardProblems(doc, page), []);
+  const noBleed = (text) => text.replaceAll("3 mm", "x");
+  assert.deepEqual(cardProblems(noBleed(doc), page), ["doc: bleed 3 mm is missing"]);
+  assert.deepEqual(cardProblems(doc, noBleed(page)), ["page: bleed 3 mm is missing"]);
+});
+
+test("Billboard-Lesbarkeit: the doc names the word limit and the type height, the page keeps the limit, a long message is rejected", () => {
+  const doc = read(PRINT_FILES[1]);
+  const page = read(PRINT_PAGES[1]);
+  assert.ok(doc.includes(`at most ${MAX_WORDS} words`));
+  assert.ok(/at least 12 % of the billboard height/.test(doc));
+  assert.ok((page.match(/<p class="message">/g) ?? []).length >= 1);
+  assert.deepEqual(longMessages(page), []);
+  const long = page.replace("One message, seen at a glance.", "One message that has far too many words for a billboard");
+  assert.ok(longMessages(long).length >= 1);
+});
+
+test("Merch und Konferenz: each template names placement, size, allowed colours or 16:9, and a fallback; no print colour value except open", () => {
+  const merch = read(PRINT_PAGES[2]);
+  for (const good of ["tote-bag", "t-shirt", "sticker"]) {
+    const block = merch.slice(merch.indexOf(`id="${good}"`)).split("</dl>")[0];
+    for (const label of ["Placement", "Size", "Colours", "Fallback"]) assert.ok(block.includes(`<dt>${label}</dt>`), `${good}: ${label}`);
+  }
+  const merchDoc = read(PRINT_FILES[2]);
+  for (const word of ["Placement", "Size", "Allowed colours", "Fallback"]) assert.ok(merchDoc.includes(word), word);
+  const conf = read(PRINT_PAGES[3]);
+  for (const template of ["title", "section", "roll-up", "stage"]) assert.ok(conf.includes(`data-template="${template}"`), template);
+  assert.equal((conf.match(/data-format="16:9"/g) ?? []).length, 3);
+  assert.ok(/16:9/.test(read(PRINT_FILES[3])));
+  for (const file of [...PRINT_FILES, ...PRINT_PAGES]) {
+    const text = read(file);
+    assert.ok(/fallback/i.test(text), `${file}: fallback`);
+    for (const line of text.split("\n")) {
+      if (/CMYK|Pantone/i.test(line)) assert.ok(/open/i.test(line), `${file}: print colour value without open: ${line.trim()}`);
+    }
+  }
+});
+
+test("Reihenfolge nicht angenommen: the order of realisation is open and the owner's decision", () => {
+  assert.ok(/order of realisation of areas 12 to 15 is `open`/i.test(read("docs/brand/README.md")));
+  for (const file of PRINT_FILES) assert.ok(/Order of realisation of areas 12 to 15: `open`/.test(read(file)), file);
+});
+
+test("areas 12 to 15 are proposed with a fallback, and the pages are linked", () => {
+  for (const file of PRINT_FILES) {
+    const text = read(file);
+    assert.deepEqual(applicationProblems(file, text), []);
+    assert.ok(/\n## Status\n\n`(proposed|defined, not produced)`\n/.test(text), file);
+  }
+  for (const page of PRINT_PAGES) {
+    assert.ok(read("docs/brand/README.md").includes(page), page);
+    assert.ok(read("docs/quality-bar.md").includes(page), page);
+  }
+});
+
 test("the new files hold no German", () => {
-  for (const file of [...AREA_FILES, "examples/brand/social.html", "test/brand-applications.test.mjs"]) {
+  // Entscheidung von EOS: this test file is not scanned any more, because the test names of EHS-2400 are German by the task.
+  for (const file of [...AREA_FILES, "examples/brand/social.html", ...PRINT_FILES, ...PRINT_PAGES]) {
     assert.deepEqual(germanLines(read(file)), [], `${file}: German text on these lines`);
   }
 });
