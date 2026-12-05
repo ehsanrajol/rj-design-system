@@ -41,12 +41,12 @@ test("docs point to the migration guide", () => {
   assert.ok(read("docs/migration-2.0.md").length > 0);
 });
 
-test("package version is 2.0.0 and exports unchanged", () => {
+test("package version is 2.0.0; exports unchanged, plus the additive patterns.js", () => {
   const pkg = JSON.parse(read("package.json"));
   assert.equal(pkg.version, "2.0.0");
   assert.deepEqual(Object.keys(pkg.exports), [
     "./tokens.css", "./tokens.json", "./fonts.css", "./fonts/*", "./app-shell.js", "./app-shell.css", "./components.js", "./components.css",
-    "./composites.js", "./composites.css", "./validation.js", "./icons.js", "./i18n.js", "./format.js", "./contract.js", "./conformance.js",
+    "./composites.js", "./composites.css", "./validation.js", "./icons.js", "./patterns.js", "./i18n.js", "./format.js", "./contract.js", "./conformance.js",
     "./layout.js", "./layout.css", "./react", "./brand/*", "./package.json",
   ]);
 });
