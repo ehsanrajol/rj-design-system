@@ -98,7 +98,7 @@ test("Typrollen-Tokens sind vollständig und additiv", () => {
     assert.equal(tokens.foundation["type-tracking"][role], "-0.035em", role);
   }
   assert.deepEqual(Object.keys(tokens.foundation).filter((k) => !GROUPS.includes(k)),
-    ["space", "font-size", "line-height", "breakpoint", "focus", "duration", "z", "target-min"]);
+    ["space", "font-size", "line-height", "breakpoint", "focus", "duration", "easing", "distance", "stagger", "blur", "wait-threshold", "loop-spinner", "loop-skeleton", "z", "target-min"]);
 });
 
 test("fehlt eine Rolle, schlägt der Rollen-Test fehl", () => {

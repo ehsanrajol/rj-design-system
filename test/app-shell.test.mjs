@@ -151,8 +151,8 @@ test("deprecated alias still works", () => {
 
 test("Paket", () => {
   const pkg = JSON.parse(read("package.json"));
-  // Entscheidung von EOS: Die Version ist 2.0.0 (EHS-2351), passend zu package.json und den anderen Versionstests.
-  assert.equal(pkg.version, "2.0.0");
+  // Entscheidung von EOS: Die Version ist 2.1.0 (EHS-2414), passend zu package.json und den anderen Versionstests.
+  assert.equal(pkg.version, "2.1.0");
   // 1.1.1: React wird injiziert (createAppShellComponent(React)); React 18 und 19 sind erlaubt, damit eine App mit
   // React 19 das Paket ohne overrides installieren kann (EOS scheiterte am exakten Peer 18.3.1 mit ERESOLVE).
   assert.equal(pkg.peerDependencies.react, "^18.3.1 || ^19.0.0");

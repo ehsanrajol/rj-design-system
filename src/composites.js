@@ -154,6 +154,28 @@ export function createForm(config, options = {}) {
 
 // ---- Dialog ---------------------------------------------------------------------------------------------------------------------
 
+// Leave motion of a surface (pattern P2). Entscheidung von EOS: The duration and the curve live in composites.css under [data-leaving], so no millisecond value is written here;
+// without a running animation (reduced motion, no stylesheet, no browser) done() runs at once. Returns a function that cancels the leave.
+function leave(node, done) {
+  node.setAttribute("data-leaving", "");
+  const running = typeof node.getAnimations === "function" ? node.getAnimations() : [];
+  if (running.length === 0) {
+    node.removeAttribute("data-leaving");
+    done();
+    return () => {};
+  }
+  let live = true;
+  Promise.allSettled(running.map((a) => a.finished)).then(() => {
+    if (!live) return;
+    node.removeAttribute("data-leaving");
+    done();
+  });
+  return () => {
+    live = false;
+    node.removeAttribute("data-leaving");
+  };
+}
+
 // Modal dialog: focus trap; Escape, a click on the backdrop and the close button close it, and focus returns.
 // Entscheidung von EOS: The background is not made inert and the page is not locked (the module does not know the page layout); aria-modal and the focus trap suffice.
 export function createDialog(config, options = {}) {
@@ -177,6 +199,7 @@ export function createDialog(config, options = {}) {
   const element = d.el("div", { class: "rj-overlay", hidden: true }, [panel]);
   let previous = null;
   let isOpen = false;
+  let cancelLeave = () => {};
   const onKey = (event) => {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -209,6 +232,7 @@ export function createDialog(config, options = {}) {
       if (isOpen) return;
       isOpen = true;
       previous = doc.activeElement || null;
+      cancelLeave();
       element.removeAttribute("hidden");
       doc.addEventListener("keydown", onKey);
       const items = focusables(panel);
@@ -217,12 +241,13 @@ export function createDialog(config, options = {}) {
     close() {
       if (!isOpen) return;
       isOpen = false;
-      element.setAttribute("hidden", "");
+      cancelLeave = leave(element, () => element.setAttribute("hidden", ""));
       doc.removeEventListener("keydown", onKey);
       focus(previous);
       if (config.onClose) config.onClose();
     },
     destroy() {
+      cancelLeave();
       if (isOpen) {
         isOpen = false;
         doc.removeEventListener("keydown", onKey);
@@ -335,7 +360,7 @@ export function createToast(config, options = {}) {
       if (closed) return;
       closed = true;
       stop();
-      element.remove();
+      leave(element, () => element.remove());
       if (config.onClose) config.onClose();
     },
     destroy() {

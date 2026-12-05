@@ -256,7 +256,7 @@ test("Contrast: status colours on ground and surface, text on danger, field bord
 });
 
 test("Exports: components, icons and style point to existing files, existing exports stay", () => {
-  assert.equal(pkg.version, "2.0.0");
+  assert.equal(pkg.version, "2.1.0");
   for (const key of ["./components.js", "./components.css", "./icons.js", "./react", "./app-shell.js", "./app-shell.css", "./tokens.css", "./tokens.json"])
     assert.ok(existsSync(new URL(`../${pkg.exports[key]}`, import.meta.url)), key);
   assert.ok(pkg.files.includes("src/") && pkg.files.includes("examples/"));

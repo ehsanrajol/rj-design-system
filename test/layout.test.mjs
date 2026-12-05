@@ -231,6 +231,6 @@ test("Beispielseite zeigt jedes Muster und die Breiten 390, 768, 1440 in hell un
   assert.ok(page.includes("layout.css") && page.includes("layout.js"));
 });
 
-test("Version: package.json version ist exakt 2.0.0", () => {
-  assert.equal(pkg.version, "2.0.0");
+test("Version: package.json version ist exakt 2.1.0", () => {
+  assert.equal(pkg.version, "2.1.0");
 });
