@@ -35,6 +35,7 @@ Status: **open**. No baselines exist yet. They are created by the first real bro
 | open | `examples/brand/billboard.html` | Harness run: open until the run. No Playwright spec is added; the check is `test/brand-applications.test.mjs`. |
 | open | `examples/brand/merch.html` | Harness run: open until the run. No Playwright spec is added; the check is `test/brand-applications.test.mjs`. |
 | open | `examples/brand/conference.html` | Harness run: open until the run. No Playwright spec is added; the check is `test/brand-applications.test.mjs`. |
+| open | `examples/brand/mockups.html` | Harness run: open until the run. No Playwright spec is added; the check is `test/brand-applications.test.mjs`. |
 
 ## Findings
 

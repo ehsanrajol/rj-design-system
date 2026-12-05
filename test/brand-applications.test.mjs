@@ -143,9 +143,59 @@ test("areas 12 to 15 are proposed with a fallback, and the pages are linked", ()
   }
 });
 
+// Mockups (EHS-2401): area 11 and its page with one scene per area 9, 10 and 12 to 15.
+const MOCKUP_PAGE = "examples/brand/mockups.html";
+const MOCKUP_DOC = "docs/brand/11-brand-mockups.md";
+const SCENE_AREAS = [9, 10, 12, 13, 14, 15];
+
+// Areas without a scene on the page; each one is named once.
+function missingScenes(page) {
+  return SCENE_AREAS.filter((area) => !page.includes(`<figure class="scene" data-area="${area}">`)).map((area) => `scene for area ${area} is missing`);
+}
+
+test("Mockups: the page references every template page, holds a scene per area and uses only HTML and SVG", () => {
+  const page = read(MOCKUP_PAGE);
+  for (const template of ["social.html", ...PRINT_PAGES.map((p) => p.split("/").pop())]) assert.ok(page.includes(`src="${template}"`), template);
+  assert.deepEqual(missingScenes(page), []);
+  assert.ok(!/(?:src|href|url\()\s*=?\s*["']?(?:https?:)?\/\//i.test(page), "no external URL");
+  assert.ok(!/\.(png|jpe?g|gif|webp|avif|bmp)\b/i.test(page), "no raster image");
+  assert.ok(!/<img\b/i.test(page), "no img element");
+  assert.ok(!/<script\b/i.test(page), "no script");
+});
+
+test("Mockups: a missing scene reports exactly its area", () => {
+  const page = read(MOCKUP_PAGE);
+  for (const area of SCENE_AREAS) {
+    assert.deepEqual(missingScenes(page.replace(`<figure class="scene" data-area="${area}">`, '<figure class="scene">')), [`scene for area ${area} is missing`]);
+  }
+});
+
+test("Doku 11 nennt keine bezahlten Quellen und keine KI-Renders als Regel (Don't-Liste).", () => {
+  const doc = read(MOCKUP_DOC);
+  const banned = /paid|photorealistic|AI render|AI-generated/i;
+  for (const heading of ["Purpose", "Rules", "Assets", "Variants", "Fallback", "Sources"]) assert.ok(!banned.test(section(doc, heading)), `${heading} must not name them`);
+  const dont = section(doc, "Do and don't");
+  const [doList, dontList] = dont.split("Don't:");
+  assert.ok(!banned.test(doList), "Do list must not name them");
+  assert.ok(/photorealistic AI renders/.test(dontList) && /paid mockup files/.test(dontList));
+});
+
+test("areas 11 is proposed with a fallback, and the page is linked and listed", () => {
+  const text = read(MOCKUP_DOC);
+  assert.deepEqual(applicationProblems(MOCKUP_DOC, text), []);
+  assert.ok(/\n## Status\n\n`proposed`\n/.test(text));
+  assert.ok(read("docs/brand/README.md").includes("examples/brand/mockups.html"));
+  assert.ok(read("docs/quality-bar.md").includes("examples/brand/mockups.html"));
+});
+
+test("README: areas 9 to 15 are listed and none but 7 and 8 stay open", () => {
+  const readme = read("docs/brand/README.md");
+  for (let area = 9; area <= 15; area++) assert.ok(new RegExp(`\\| ${area} \\| [^|]+ \\| \\[[^\\]]+\\]\\([^)]+\\) \\| \`proposed\` \\|`).test(readme), `area ${area}`);
+});
+
 test("the new files hold no German", () => {
   // Entscheidung von EOS: this test file is not scanned any more, because the test names of EHS-2400 are German by the task.
-  for (const file of [...AREA_FILES, "examples/brand/social.html", ...PRINT_FILES, ...PRINT_PAGES]) {
+  for (const file of [...AREA_FILES, "examples/brand/social.html", ...PRINT_FILES, ...PRINT_PAGES, MOCKUP_DOC, MOCKUP_PAGE]) {
     assert.deepEqual(germanLines(read(file)), [], `${file}: German text on these lines`);
   }
 });
