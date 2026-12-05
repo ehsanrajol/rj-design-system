@@ -1,6 +1,6 @@
-/* RJ. Design System – generiert aus tokens.json, nicht von Hand ändern. */
+/* RJ. Design System – generated from tokens.json, do not edit by hand. */
 
-/* Dunkel (Standard) */
+/* Dark (default) */
 :root {
   --font-sans: Jost, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
   --font-weight-text: 400;
@@ -101,7 +101,7 @@
   color-scheme: dark;
 }
 
-/* Hell */
+/* Light */
 :root[data-theme="light"] {
   --bg: #f7f7f5;
   --surface: #ffffff;
@@ -133,7 +133,7 @@
   color-scheme: light;
 }
 
-/* System: folgt dem Gerät */
+/* System: follows the device */
 @media (prefers-color-scheme: light) {
   :root[data-theme="system"] {
     --bg: #f7f7f5;

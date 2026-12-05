@@ -1,7 +1,9 @@
 # RJ. Design System
 
-Markentokens und Schrift für EOS, ehsanrajol.com, Content Studio und Style.
-Eine Quelle (`tokens.json`), daraus wird `tokens.css` erzeugt.
+Brand tokens and typeface for EOS, ehsanrajol.com, Content Studio and Style.
+One source (`tokens.json`); `tokens.css` is generated from it.
+
+Version 2.0.0 is the English-only package. No public name changed: see `docs/migration-2.0.md` for the rename table and the upgrade steps.
 
 ## Installation
 
@@ -9,9 +11,9 @@ Eine Quelle (`tokens.json`), daraus wird `tokens.css` erzeugt.
 npm install @ehsanrajol/rj-design-system
 ```
 
-## Nutzung
+## Usage
 
-CSS (ohne React, ohne Build-Werkzeug):
+CSS (no React, no build tool):
 
 ```css
 @import "@ehsanrajol/rj-design-system/fonts.css";
@@ -20,26 +22,26 @@ CSS (ohne React, ohne Build-Werkzeug):
 body { background: var(--bg); color: var(--text); font-family: var(--font-sans); }
 ```
 
-JSON (z. B. für Diagramme oder Tests):
+JSON (for example for charts or tests):
 
 ```js
 import tokens from "@ehsanrajol/rj-design-system/tokens.json" with { type: "json" };
 ```
 
-| Export | Inhalt |
+| Export | Content |
 |---|---|
-| `./tokens.css` | Variablen. Dunkel ist Standard, `data-theme="light"` schaltet auf Hell, `data-theme="system"` folgt dem Gerät. |
-| `./tokens.json` | Dieselben Werte als JSON |
-| `./fonts.css` | `@font-face` für Jost (400 Text, 500 Headlines) |
-| `./fonts/*` | Jost als WOFF2 mit Lizenz (SIL OFL 1.1) |
+| `./tokens.css` | Variables. Dark is the default, `data-theme="light"` switches to light, `data-theme="system"` follows the device. |
+| `./tokens.json` | The same values as JSON |
+| `./fonts.css` | `@font-face` for Jost (400 text, 500 headlines) |
+| `./fonts/*` | Jost as WOFF2 with licence (SIL OFL 1.1) |
 
-Regeln: Markenblau `#192BC2` für Flächen (`--accent`), blaue Schrift und Rahmen
-über `--accent-ink`. Keine Radien (`--radius: 0`), keine Verläufe, Schatten nur
-bei Dialogen.
+Rules: brand blue `#192BC2` for surfaces (`--accent`), blue type and borders
+through `--accent-ink`. No radii (`--radius: 0`), no gradients, shadows only
+on dialogs.
 
-## AppShell (ab 1.1.0, nach RJ-Navigationsstandard ab 1.2.0)
+## AppShell (since 1.1.0, following the RJ navigation standard since 1.2.0)
 
-Name: RJ. AppShell (`@ehsanrajol/rj-design-system`). Vertrag: `docs/rj-app-navigation.md`.
+Name: RJ. AppShell (`@ehsanrajol/rj-design-system`). Contract: `docs/rj-app-navigation.md`.
 
 ```js
 import { createAppShell } from "@ehsanrajol/rj-design-system/app-shell.js";
@@ -47,106 +49,106 @@ import "@ehsanrajol/rj-design-system/app-shell.css";
 
 const shell = createAppShell(
   {
-    app: "st", // os, st, sy, lr: App-Name in der Marke, aktuelle App im Wechsler
+    app: "st", // os, st, sy, lr: app name in the brand, current app in the switcher
     homeHref: "/",
-    items: [{ key: "home", label: "Start", href: "/", tab: true }],
+    items: [{ key: "home", label: "Home", href: "/", tab: true }],
     active: "home",
     navigate: (item, event) => {},
     accountHref: "https://os.ehsanrajol.com/login",
-    settingsHref: false, // ohne Einstellungsseite kein Eintrag
+    settingsHref: false, // without a settings page there is no entry
     signOutForm: { action: "https://os.ehsanrajol.com/auth/logout", fields: { next: location.origin } },
   },
   { container: document.getElementById("shell") },
 );
-shell.update({ active: "home" }); // ändert Felder, ohne neu einzuhängen
+shell.update({ active: "home" }); // changes fields without mounting again
 ```
 
-Konfigurationsfelder ab 1.2.0 (jede Config aus 1.1 bleibt gültig):
+Configuration fields since 1.2.0 (every 1.1 config stays valid):
 
-| Feld | Bedeutung |
+| Field | Meaning |
 |---|---|
-| `items` | Hauptpunkte `{ key, label, href, icon?, disabled?, tab? }`. `icon` ist ab 1.6.0 ein Name aus `icons.js` (z. B. `board`), ein SVG-Pfad bleibt gültig; Konto, Einstellungen, Abmelden und Mehr tragen feste Icons. `tab: true` wählt die Tabs unter 1024 px, sonst die ersten vier. |
-| `groups` | Statt `items`: benannte Gruppen `{ key, label, hint?, items }` (z. B. Studio: Geschäftlich und Privat). |
-| `active` | Schlüssel des aktuellen Punkts; unbekannt: nichts aktiv. |
-| `app`, `homeHref` | Marke „RJ. \| Studio“ als Link zur Startseite; die App ist im Wechsler mit `aria-current` markiert. |
-| `navigate` | `(item, event)`; ohne die Funktion folgen die Links ihrem `href`. |
-| `onAccount`, `accountHref` | „Konto“ als Schaltfläche oder Link; ohne beides entfällt der Eintrag. |
-| `settingsHref` | Standard `/settings`; `false` lässt „Einstellungen“ weg. |
-| `onSignOut`, `signOutForm` | Abmelden als Funktion oder als Formular `POST` (`{ action, fields }`). Eines von beiden ist Pflicht. |
-| `focusMode` | Nur die Marke, keine Navigation (Learning im Lernfokus). |
+| `items` | Main entries `{ key, label, href, icon?, disabled?, tab? }`. Since 1.6.0 `icon` is a name from `icons.js` (for example `board`); an SVG path stays valid. Account, settings, sign out and More carry fixed icons. `tab: true` picks the tabs below 1024 px, otherwise the first four. |
+| `groups` | Instead of `items`: named groups `{ key, label, hint?, items }` (for example Studio: business and private). |
+| `active` | Key of the current entry; unknown: nothing is active. |
+| `app`, `homeHref` | The brand "RJ. \| Studio" as a link to the start page; the app is marked with `aria-current` in the switcher. |
+| `navigate` | `(item, event)`; without the function the links follow their `href`. |
+| `onAccount`, `accountHref` | "Account" as a button or a link; without both the entry is left out. |
+| `settingsHref` | Default `/settings`; `false` leaves out "Settings". |
+| `onSignOut`, `signOutForm` | Sign out as a function or as a `POST` form (`{ action, fields }`). One of the two is required. |
+| `focusMode` | Brand only, no navigation (Learning in focus mode). |
 
-Rückgabe: `{ element, model, update(config), destroy() }`. Unter 1024 px liegen übrige Punkte, Wechsler, Konto,
-Einstellungen und Abmelden unter „Mehr“ (schließt mit Escape und Klick daneben).
+Return value: `{ element, model, update(config), destroy() }`. Below 1024 px the remaining entries, the switcher, account,
+settings and sign out sit under "More" (closes with Escape and a click outside).
 
-React (react ist optionale peerDependency, ab 1.1.1 React 18 oder 19): `createAppShellComponent(React)` aus `@ehsanrajol/rj-design-system/react`
-liefert die Komponente `<AppShell config={...} />`.
+React (react is an optional peerDependency, React 18 or 19 since 1.1.1): `createAppShellComponent(React)` from `@ehsanrajol/rj-design-system/react`
+returns the component `<AppShell config={...} />`.
 
-Ab 1.1.1 gibt es zusätzlich `mount(target, config)` aus `app-shell.js` (zeigt Mount-Fehler im Ziel an, siehe `docs/app-shell.md`).
+Since 1.1.1 there is also `mount(target, config)` from `app-shell.js` (shows mount errors in the target, see `docs/app-shell.md`).
 
-Die vier App-Ziele (EOS, Studio, Style, Learning) sind fest.
+The four app targets (EOS, Studio, Style, Learning) are fixed.
 
-### Testvertrag
+### Test contract
 
-- Marke: Link „RJ. <App-Name>“ zu `homeHref`.
-- Ab 1024 px: `navigation` „Main navigation“, 240 px breit. Reihenfolge: Marke, Hauptpunkte (mit `groups` je ein `group`), App-Wechsler, „Account“, „Settings“, Button „Sign out“.
-- Wechsler: `list` „Apps“ mit vier Links (EOS, Studio, Style, Learning); die eigene App trägt `aria-current="page"`.
-- Unter 1024 px: Leiste oben mit der Marke, `navigation` „Tabs“ mit den `tab: true`-Punkten (höchstens 5) und Button „More“ (`aria-expanded`); der Rest erscheint erst nach dem Klick.
-- Beide Leisten stehen immer im DOM, das CSS blendet eine aus.
-- React-Adapter: baut erst im Browser auf und bei jedem neuen `config`-Objekt neu; `config` mit `useMemo` stabil halten.
+- Brand: link "RJ. <app name>" to `homeHref`.
+- From 1024 px: `navigation` "Main navigation", 240 px wide. Order: brand, main entries (one `group` per entry of `groups`), app switcher, "Account", "Settings", button "Sign out".
+- Switcher: `list` "Apps" with four links (EOS, Studio, Style, Learning); the own app carries `aria-current="page"`.
+- Below 1024 px: bar on top with the brand, `navigation` "Tabs" with the `tab: true` entries (at most 5) and button "More" (`aria-expanded`); the rest appears only after the click.
+- Both bars are always in the DOM, the CSS hides one.
+- React adapter: builds only in the browser and again for every new `config` object; keep `config` stable with `useMemo`.
 
-## Foundations und Bausteine (ab 1.3.0)
+## Foundations and building blocks (since 1.3.0)
 
-Foundations stehen in `tokens.json` (`foundation`) und erscheinen in `tokens.css` themenunabhängig als Variablen:
+Foundations live in `tokens.json` (`foundation`) and appear in `tokens.css` as theme-independent variables:
 `--space-1…7` (4, 8, 12, 16, 24, 32, 48 px), `--font-size-xs…xl` (12, 13, 16, 18, 24 px), `--line-height-tight|normal`,
-`--breakpoint-xs…xl` (320, 390, 768, 1024, 1440 px; in `@media` als Zahl schreiben, Variablen gelten dort nicht),
+`--breakpoint-xs…xl` (320, 390, 768, 1024, 1440 px; write the number in `@media`, variables do not apply there),
 `--focus-ring`, `--focus-offset`, `--duration-fast|normal`, `--z-sticky|tabs|dropdown|overlay|tooltip`, `--target-min` (44 px).
-Schriftgewichte bleiben `--font-weight-text` (400) und `--font-weight-headline` (500).
+Font weights stay `--font-weight-text` (400) and `--font-weight-headline` (500).
 
 ```js
 import "@ehsanrajol/rj-design-system/components.css";
 import { createButton, createField } from "@ehsanrajol/rj-design-system/components.js";
 import { createIcon, ICONS } from "@ehsanrajol/rj-design-system/icons.js";
 
-const save = createButton({ label: "Speichern", variant: "primary", onClick: () => {} }, { document });
+const save = createButton({ label: "Save", variant: "primary", onClick: () => {} }, { document });
 container.append(save.element); // save.setLoading(true), save.setDisabled(true), save.destroy()
 ```
 
-Jede Factory aus `components.js` nimmt `(config, { document })`, wirft bei ungültiger Config einen `TypeError` („RJ Button: config.label …“)
-und liefert `{ element, destroy() }` plus Zustandsmethoden. Alle Bausteine nutzen nur Tokens (Hell und Dunkel), Radius 0, Klickziel 44 px.
+Every factory from `components.js` takes `(config, { document })`, throws a `TypeError` for an invalid config ("RJ Button: config.label …")
+and returns `{ element, destroy() }` plus state methods. All blocks use tokens only (light and dark), radius 0, click target 44 px.
 
-| Baustein | Import (`@ehsanrajol/rj-design-system/…`) | Schnittstelle |
+| Block | Import (`@ehsanrajol/rj-design-system/…`) | Interface |
 |---|---|---|
-| Button | `components.js` → `createButton` | `{ label, variant: primary\|secondary\|quiet\|danger, size: sm\|md\|lg, type, loading, disabled, onClick }`; `setLoading(bool)` (setzt `aria-busy`), `setDisabled(bool)` |
-| IconButton | `createIconButton` | `{ label (Pflicht, Screenreader-Name), icon, variant, size, disabled, onClick }` |
-| Link | `createLink` | `{ label, href, external }` (extern: `target="_blank"`, `rel`, Hinweis für Screenreader) |
-| Eingabefeld, Textbereich, Auswahl | `createField` | `{ id, label, kind: input\|textarea\|select, type, name, value, help, error, placeholder, required, disabled, options (Auswahl), onInput }`; `setError(text\|null)`, `control` |
-| Checkbox, Radio | `createChoice` | `{ id, label, kind: checkbox\|radio, name (Radio Pflicht), value, checked, help, error, disabled, onChange }`; `setError`, `control`. Radios gehören in ein `fieldset` mit `legend`. |
-| Schalter | `createSwitch` | `{ label, checked, disabled, onChange(on, event) }`; `setChecked(bool)`; `role="switch"` |
+| Button | `components.js` → `createButton` | `{ label, variant: primary\|secondary\|quiet\|danger, size: sm\|md\|lg, type, loading, disabled, onClick }`; `setLoading(bool)` (sets `aria-busy`), `setDisabled(bool)` |
+| IconButton | `createIconButton` | `{ label (required, screen reader name), icon, variant, size, disabled, onClick }` |
+| Link | `createLink` | `{ label, href, external }` (external: `target="_blank"`, `rel`, hint for screen readers) |
+| Input, textarea, select | `createField` | `{ id, label, kind: input\|textarea\|select, type, name, value, help, error, placeholder, required, disabled, options (select), onInput }`; `setError(text\|null)`, `control` |
+| Checkbox, radio | `createChoice` | `{ id, label, kind: checkbox\|radio, name (required for radio), value, checked, help, error, disabled, onChange }`; `setError`, `control`. Radios belong in a `fieldset` with a `legend`. |
+| Switch | `createSwitch` | `{ label, checked, disabled, onChange(on, event) }`; `setChecked(bool)`; `role="switch"` |
 | Badge | `createBadge` | `{ label, tone: neutral\|success\|warning\|error\|info }` |
-| Status | `createStatus` | `{ label, tone: success\|warning\|error\|info }` (Marker plus Text) |
-| Avatar | `createAvatar` | `{ name (Pflicht), src }` (ohne `src` Initialen) |
-| Trennlinie | `createDivider` | `{ orientation: horizontal\|vertical }` |
-| Spinner | `createSpinner` | `{ label }` (ohne Label dekorativ) |
-| Tooltip | `createTooltip` | `{ id, text, target (Element) }`; `show()`, `hide()`; Fokus, Hover, Escape |
-| Icons | `icons.js` → `createIcon(name, { size, className })`, `iconSvg(name, { size, className })`, `ICONS`, `ICON_NAMES`, `isIcon` | ab 1.6.0 der ganze RJ.-Icon-Satz (über 80 Icons, 24er viewBox, Stroke 1.5, eckig), siehe `docs/icons.md` |
-| Stil | `components.css` | Klassen `rj-btn`, `rj-field`, `rj-choice`, `rj-switch`, `rj-badge`, `rj-status`, `rj-avatar`, `rj-divider`, `rj-spinner`, `rj-tooltip`, `rj-link`, `rj-icon` |
+| Status | `createStatus` | `{ label, tone: success\|warning\|error\|info }` (marker plus text) |
+| Avatar | `createAvatar` | `{ name (required), src }` (without `src`: initials) |
+| Divider | `createDivider` | `{ orientation: horizontal\|vertical }` |
+| Spinner | `createSpinner` | `{ label }` (without a label it is decorative) |
+| Tooltip | `createTooltip` | `{ id, text, target (element) }`; `show()`, `hide()`; focus, hover, Escape |
+| Icons | `icons.js` → `createIcon(name, { size, className })`, `iconSvg(name, { size, className })`, `ICONS`, `ICON_NAMES`, `isIcon` | since 1.6.0 the whole RJ. icon set (over 80 icons, 24 viewBox, stroke 1.5, square), see `docs/icons.md` |
+| Style | `components.css` | Classes `rj-btn`, `rj-field`, `rj-choice`, `rj-switch`, `rj-badge`, `rj-status`, `rj-avatar`, `rj-divider`, `rj-spinner`, `rj-tooltip`, `rj-link`, `rj-icon` |
 
-React: `createComponents(React)` aus `@ehsanrajol/rj-design-system/react` liefert `{ Button, IconButton, Link, Field, Choice, Switch, Badge,
-Status, Avatar, Divider, Spinner, Tooltip }`. Props sind die Config des Bausteins plus `className` und `document`. Ein Baustein wird bei
-geänderten Props neu aufgebaut, außer bei Funktionen (`onClick`, `onInput` …): `value` und `checked` sind Startwerte, ihre Änderung baut den
-Baustein neu auf.
+React: `createComponents(React)` from `@ehsanrajol/rj-design-system/react` returns `{ Button, IconButton, Link, Field, Choice, Switch, Badge,
+Status, Avatar, Divider, Spinner, Tooltip }`. Props are the config of the block plus `className` and `document`. A block is rebuilt when
+props change, except for functions (`onClick`, `onInput` …): `value` and `checked` are start values, changing them rebuilds the
+block.
 
-Beispiel mit allen Zuständen: `examples/components/index.html` (Thema über `?theme=light|dark|system`); `examples/components/overview.html`
-zeigt Hell und Dunkel bei 390 und 1440 px nebeneinander.
+Example with all states: `examples/components/index.html` (theme through `?theme=light|dark|system`); `examples/components/overview.html`
+shows light and dark side by side at 390 and 1440 px.
 
-Offen (Owner): Abgleich mit `docs/rj-design-system-inventur.md` (iEhsanOS), das hier nicht lesbar war. Werte und Icons stammen aus
-`src/app-shell.css` und den Bausteinen selbst; ein Info-Farbtoken gibt es nicht, Info nutzt `--accent-ink`. Die 2FA-Freigabe von 1.3.0 ist
-ein eigener Schritt.
+Open (owner): comparison with `docs/rj-design-system-inventur.md` (iEhsanOS), which was not readable here. Values and icons come from
+`src/app-shell.css` and the blocks themselves; there is no info colour token, info uses `--accent-ink`. The 2FA approval of 1.3.0 is
+a separate step.
 
-## Zusammengesetzte Bausteine und Validierung (ab 1.4.0)
+## Composite blocks and validation (since 1.4.0)
 
-Bausteine aus den Grundbausteinen (1.3.0); alle bisherigen Exporte bleiben unverändert. Gleiche Regeln: nur Tokens, Radius 0, Hell und
-Dunkel, Klickziel 44 px, `TypeError` bei ungültiger Config, `{ element, destroy(), … }`.
+Blocks built from the basic blocks (1.3.0); all earlier exports stay unchanged. Same rules: tokens only, radius 0, light and
+dark, 44 px click target, `TypeError` for an invalid config, `{ element, destroy(), … }`.
 
 ```js
 import "@ehsanrajol/rj-design-system/components.css";
@@ -154,60 +156,60 @@ import "@ehsanrajol/rj-design-system/composites.css";
 import { createField } from "@ehsanrajol/rj-design-system/components.js";
 import { createForm, createDialog, rules } from "@ehsanrajol/rj-design-system/composites.js";
 
-const mail = createField({ id: "mail", label: "E-Mail", type: "email" }, { document });
+const mail = createField({ id: "mail", label: "Email", type: "email" }, { document });
 const form = createForm({
   fields: [{ name: "mail", field: mail, required: true, rules: [rules.email()] }],
-  submitLabel: "Senden",
-  onSubmit: (values) => {}, // nur bei gültigen Feldern
+  submitLabel: "Send",
+  onSubmit: (values) => {}, // only for valid fields
 }, { document });
 ```
 
-| Baustein | Import (`…/composites.js`) | Schnittstelle |
+| Block | Import (`…/composites.js`) | Interface |
 |---|---|---|
-| Pflichtmarke | `createRequiredMark` | `{}`; „ *“ sichtbar, „(Pflichtfeld)“ für Screenreader |
-| Feldgruppe | `createFieldGroup` | `{ id, legend, fields, help, required }` (`fieldset` mit `legend`, z. B. für Radios) |
-| Fehlerzusammenfassung | `createErrorSummary` | `{ title }`; `show([{ control, label, message }])`, `hide()`; `role="alert"`, Links springen zum Feld |
-| Formular | `createForm` | `{ id, fields: [{ name, field, rules, required, label }], submitLabel, summaryTitle, onSubmit(values, event) }`; `validate()`, `values()`. Fehler am Feld (`aria-invalid`, `aria-describedby`), Zusammenfassung, Fokus auf das erste fehlerhafte Feld, `aria-required` und Pflichtmarke bei `required` |
-| Dialog | `createDialog` | `{ id, title, content (Text\|Element), actions (Elemente), role: dialog\|alertdialog, closeLabel, initialFocus, open, onClose }`; `open()`, `close()`, `isOpen`. Modal, Fokusfalle, Escape, Klick auf den Hintergrund, Fokus kehrt zurück |
-| Bestätigungsdialog | `createConfirmDialog` | `{ id, title, message, tone: primary\|danger, confirmLabel, cancelLabel, onConfirm, onCancel }`; `alertdialog`, bei `danger` liegt der Fokus zuerst auf „Abbrechen“ |
-| Toast | `createToast` | `{ tone: success\|warning\|error\|info, message, title, duration (ms, 0 = bleibt), dismissLabel, onClose }`; Erfolg und Info `role="status"` und nach 6000 ms weg, Warnung und Fehler `role="alert"` und bleiben bis zum Schließen; Hover und Fokus pausieren |
-| Toaster | `createToaster` | `{ label }`; `show(toastConfig)`, `clear()`; benannte Region für Toasts |
-| Inline-Meldung | `createInlineMessage` | `{ tone, message, title }`; Rollen wie beim Toast |
-| Tabelle | `createTable` | `{ caption, columns: [{ key, label, sortable, format }], rows, emptyText, sort: { key, direction }, onSort }`; `setRows`, `sortBy(key, direction)`, `getSort()`. `aria-sort`, leerer Zustand, unter 768 px jede Zeile als Karte |
-| Karte | `createCard` | `{ title, level 2–6, content, footer }` |
-| Tabs | `createTabs` | `{ id, label, tabs: [{ key, label, panel }], active, onChange }`; `select(key)`, `getActive()`; Pfeile, Home, Ende |
-| Menü | `createMenu` | `{ id, label, variant, items: [{ key, label, disabled, onSelect }] }`; `open()`, `close()`; Pfeile, Home, Ende, Escape, Tab |
-| Ladezustand | `createSkeleton` | `{ lines 1–12, label }` |
-| Leerzustand | `createEmptyState` | `{ title, text, action (Element) }` |
-| Fehlerzustand | `createErrorState` | `{ title, text, retryLabel, onRetry }`; `role="alert"` |
-| Stil | `composites.css` | Klassen `rj-form`, `rj-group`, `rj-summary`, `rj-dialog`, `rj-overlay`, `rj-message`, `rj-toast`, `rj-table`, `rj-card`, `rj-tabs`, `rj-menu`, `rj-skeleton`, `rj-state` (setzt `components.css` voraus) |
+| Required mark | `createRequiredMark` | `{}`; " *" visible, "(required)" for screen readers |
+| Field group | `createFieldGroup` | `{ id, legend, fields, help, required }` (`fieldset` with `legend`, for example for radios) |
+| Error summary | `createErrorSummary` | `{ title }`; `show([{ control, label, message }])`, `hide()`; `role="alert"`, links jump to the field |
+| Form | `createForm` | `{ id, fields: [{ name, field, rules, required, label }], submitLabel, summaryTitle, onSubmit(values, event) }`; `validate()`, `values()`. Error on the field (`aria-invalid`, `aria-describedby`), summary, focus on the first invalid field, `aria-required` and required mark for `required` |
+| Dialog | `createDialog` | `{ id, title, content (text\|element), actions (elements), role: dialog\|alertdialog, closeLabel, initialFocus, open, onClose }`; `open()`, `close()`, `isOpen`. Modal, focus trap, Escape, click on the backdrop, focus returns |
+| Confirm dialog | `createConfirmDialog` | `{ id, title, message, tone: primary\|danger, confirmLabel, cancelLabel, onConfirm, onCancel }`; `alertdialog`, with `danger` the focus lands on "Cancel" first |
+| Toast | `createToast` | `{ tone: success\|warning\|error\|info, message, title, duration (ms, 0 = stays), dismissLabel, onClose }`; success and info `role="status"` and gone after 6000 ms, warning and error `role="alert"` and stay until closed; hover and focus pause |
+| Toaster | `createToaster` | `{ label }`; `show(toastConfig)`, `clear()`; named region for toasts |
+| Inline message | `createInlineMessage` | `{ tone, message, title }`; roles as for the toast |
+| Table | `createTable` | `{ caption, columns: [{ key, label, sortable, format }], rows, emptyText, sort: { key, direction }, onSort }`; `setRows`, `sortBy(key, direction)`, `getSort()`. `aria-sort`, empty state, below 768 px every row as a card |
+| Card | `createCard` | `{ title, level 2–6, content, footer }` |
+| Tabs | `createTabs` | `{ id, label, tabs: [{ key, label, panel }], active, onChange }`; `select(key)`, `getActive()`; arrows, Home, End |
+| Menu | `createMenu` | `{ id, label, variant, items: [{ key, label, disabled, onSelect }] }`; `open()`, `close()`; arrows, Home, End, Escape, Tab |
+| Loading state | `createSkeleton` | `{ lines 1–12, label }` |
+| Empty state | `createEmptyState` | `{ title, text, action (element) }` |
+| Error state | `createErrorState` | `{ title, text, retryLabel, onRetry }`; `role="alert"` |
+| Style | `composites.css` | Classes `rj-form`, `rj-group`, `rj-summary`, `rj-dialog`, `rj-overlay`, `rj-message`, `rj-toast`, `rj-table`, `rj-card`, `rj-tabs`, `rj-menu`, `rj-skeleton`, `rj-state` (requires `components.css`) |
 
-Validierungsregeln (`…/validation.js`) sind reine Funktionen: Wert rein, `null` (gültig) oder deutsche Meldung raus. Leere Werte sind für jede Regel
-außer der Pflichtregel gültig. Fachregeln und Serverprüfung bleiben in der jeweiligen App.
+Validation rules (`…/validation.js`) are pure functions: value in, `null` (valid) or a message out. Empty values are valid for every rule
+except the required rule. Domain rules and server checks stay in the respective app.
 
-| Funktion | Regel | Fabrik für Formulare |
+| Function | Rule | Factory for forms |
 |---|---|---|
-| `validateRequired(value)` | nicht leer (auch nicht nur Leerzeichen, `false` oder leere Liste) | `rules.required()` |
-| `validateLength(value, { min, max })` | Länge in Zeichen (Codepunkte) | `rules.length(options)` |
-| `validateEmail(value)` | einfache Adressform, höchstens 254 Zeichen | `rules.email()` |
-| `validateNumber(value, { min, max, integer })` | Punkt oder Komma als Dezimaltrenner, keine Tausendertrenner | `rules.number(options)` |
-| `validateDate(value, { min, max })` | `JJJJ-MM-TT` oder `TT.MM.JJJJ`, echtes Kalenderdatum | `rules.date(options)` |
+| `validateRequired(value)` | not empty (also not only spaces, `false` or an empty list) | `rules.required()` |
+| `validateLength(value, { min, max })` | length in characters (code points) | `rules.length(options)` |
+| `validateEmail(value)` | simple address shape, at most 254 characters | `rules.email()` |
+| `validateNumber(value, { min, max, integer })` | dot or comma as decimal separator, no thousands separators | `rules.number(options)` |
+| `validateDate(value, { min, max })` | `YYYY-MM-DD` or `DD.MM.YYYY`, a real calendar date | `rules.date(options)` |
 
-Dazu `validate(value, [rules])` (erste Meldung), `isEmpty`, `parseNumber`, `parseDate`.
+Also `validate(value, [rules])` (first message), `isEmpty`, `parseNumber`, `parseDate`.
 
-React: `createComposites(React)` aus `@ehsanrajol/rj-design-system/react` liefert `{ RequiredMark, FieldGroup, ErrorSummary, Form, Dialog,
-ConfirmDialog, Toast, Toaster, InlineMessage, Table, Card, Tabs, Menu, Skeleton, EmptyState, ErrorState }` nach dem Muster von
-`createComponents` (Config als Props plus `className`, `document`; Funktionen lösen keinen Neuaufbau aus).
+React: `createComposites(React)` from `@ehsanrajol/rj-design-system/react` returns `{ RequiredMark, FieldGroup, ErrorSummary, Form, Dialog,
+ConfirmDialog, Toast, Toaster, InlineMessage, Table, Card, Tabs, Menu, Skeleton, EmptyState, ErrorState }` following the pattern of
+`createComponents` (config as props plus `className`, `document`; functions do not trigger a rebuild).
 
-Beispiel mit allen Zuständen: `examples/composites/index.html` (`?theme=light|dark|system`); `examples/composites/overview.html` zeigt Hell und Dunkel
-bei 390, 768 und 1440 px. Die Version 1.4.0 ist vorbereitet; die 2FA-Freigabe ist ein eigener Schritt für Ehsan.
+Example with all states: `examples/composites/index.html` (`?theme=light|dark|system`); `examples/composites/overview.html` shows light and dark
+at 390, 768 and 1440 px. Version 1.4.0 is prepared; the 2FA approval is a separate step for Ehsan.
 
-## Seitenlayout (ab 1.5.0)
+## Page layout (since 1.5.0)
 
-Muster für Seiten interner Apps aus den Bausteinen von 1.3.0 und 1.4.0; alle bisherigen Exporte bleiben unverändert. Gleiche Regeln: nur Tokens,
-Radius über `var(--radius)` (0), Hell und Dunkel, `TypeError` bei ungültiger Config, `{ element, destroy(), … }`. Auth, Rechte und Speichern bleiben
-in den Apps: Menü und Umschalter rufen nur die übergebenen Callbacks und setzen kein `data-theme`. Die öffentliche Navigation von ehsanrajol.com
-bleibt Ausnahme (EHS-1815).
+Patterns for pages of internal apps, built from the blocks of 1.3.0 and 1.4.0; all earlier exports stay unchanged. Same rules: tokens only,
+radius through `var(--radius)` (0), light and dark, `TypeError` for an invalid config, `{ element, destroy(), … }`. Auth, permissions and saving stay
+in the apps: the menu and the toggle only call the callbacks they are given and set no `data-theme`. The public navigation of ehsanrajol.com
+stays an exception (EHS-1815).
 
 ```js
 import "@ehsanrajol/rj-design-system/components.css";
@@ -215,53 +217,53 @@ import "@ehsanrajol/rj-design-system/composites.css";
 import "@ehsanrajol/rj-design-system/layout.css";
 import { createPage, createFooter } from "@ehsanrajol/rj-design-system/layout.js";
 
-const footer = createFooter({ version: "1.5.0", imprintHref: "/impressum", privacyHref: "/datenschutz" }, { document });
-const page = createPage({ title: "Übersicht", width: "lg", content: "…", footer: footer.element }, { document });
+const footer = createFooter({ version: "1.5.0", imprintHref: "/imprint", privacyHref: "/privacy" }, { document });
+const page = createPage({ title: "Overview", width: "lg", content: "…", footer: footer.element }, { document });
 ```
 
-| Muster | Import (`…/layout.js`) | Schnittstelle |
+| Pattern | Import (`…/layout.js`) | Interface |
 |---|---|---|
-| Seitenraster | `createPage` | `{ title, description, actions (Elemente), content (Text\|Element), footer (Element), width: xs\|sm\|md\|lg\|xl, language }`; `banner`, `main`, `contentinfo`. Breiten 320, 390, 768, 1024, 1440 px (Standard `lg`) |
-| Seitenkopf | `createPageHeader` | `{ title, level 1–6, description, actions, language }`; Überschrift und Aktionen |
-| Abschnitt | `createSection` | `{ id, title, level 2–6, content, actions }`; benannt über die Überschrift |
-| Formularseite | `createFormPage` | `{ title, form (Element), actions, footer, width }` (Standard `sm`) |
-| Liste-Detail | `createListDetail` | `{ title, list, detail, listLabel, detailLabel, emptyText, footer, width }` (Standard `xl`); unter 768 px untereinander |
-| Footer | `createFooter` | `{ version, imprintHref, privacyHref, language }`; Links „Impressum“ und „Datenschutz“, Text „Version …“ |
-| Konto-Menü | `createAccountMenu` | `{ id, name, items, onSettings, onSignOut, language }` auf Basis von `createMenu` |
-| Einstellungsseite | `createSettingsPage` | `{ title, theme, language, onThemeChange, onLanguageChange, sections: [{ id, title, content }], footer, width }` |
-| Hell/Dunkel | `createThemeToggle` | `{ theme: dark\|light, onChange(theme), language }`; `aria-pressed`, `setTheme(theme)` |
-| Sprache | `createLanguageSwitch` | `{ id, language, onChange(language) }`; Auswahlfeld „de“/„en“ |
-| Stil | `layout.css` | Klassen `rj-page`, `rj-page-header`, `rj-section`, `rj-list-detail`, `rj-settings`, `rj-footer` (setzt `components.css` und `composites.css` voraus) |
+| Page grid | `createPage` | `{ title, description, actions (elements), content (text\|element), footer (element), width: xs\|sm\|md\|lg\|xl, language }`; `banner`, `main`, `contentinfo`. Widths 320, 390, 768, 1024, 1440 px (default `lg`) |
+| Page header | `createPageHeader` | `{ title, level 1–6, description, actions, language }`; heading and actions |
+| Section | `createSection` | `{ id, title, level 2–6, content, actions }`; named through the heading |
+| Form page | `createFormPage` | `{ title, form (element), actions, footer, width }` (default `sm`) |
+| List-detail | `createListDetail` | `{ title, list, detail, listLabel, detailLabel, emptyText, footer, width }` (default `xl`); stacked below 768 px |
+| Footer | `createFooter` | `{ version, imprintHref, privacyHref, language }`; imprint and privacy links, text "Version …" |
+| Account menu | `createAccountMenu` | `{ id, name, items, onSettings, onSignOut, language }` based on `createMenu` |
+| Settings page | `createSettingsPage` | `{ title, theme, language, onThemeChange, onLanguageChange, sections: [{ id, title, content }], footer, width }` |
+| Light/dark | `createThemeToggle` | `{ theme: dark\|light, onChange(theme), language }`; `aria-pressed`, `setTheme(theme)` |
+| Language | `createLanguageSwitch` | `{ id, language, onChange(language) }`; select field "de"/"en" |
+| Style | `layout.css` | Classes `rj-page`, `rj-page-header`, `rj-section`, `rj-list-detail`, `rj-settings`, `rj-footer` (requires `components.css` and `composites.css`) |
 
-Fehlende Pflichtangaben brechen nicht: ein fehlender Titel zeigt „⟦Titel fehlt⟧“, eine fehlende Version „Version ⟦fehlt⟧“; eine unbekannte
-Sprache fällt auf Deutsch zurück (`src/i18n.js`). Fehlen die Adressen im Footer, zeigen die Links auf `/impressum` und `/datenschutz`.
+Missing required values do not break the page: a missing title shows a "title missing" marker in ⟦ ⟧ brackets, a missing version "Version" with a "missing" marker; an unknown
+language falls back to the default language (`src/i18n.js`). If the footer addresses are missing, the imprint and privacy links point to the defaults set in `src/layout.js`.
 
-React: `createLayout(React)` aus `@ehsanrajol/rj-design-system/react` liefert `{ PageHeader, Section, Page, FormPage, ListDetail, Footer,
-AccountMenu, ThemeToggle, LanguageSwitch, SettingsPage }` nach dem Muster von `createComposites`.
+React: `createLayout(React)` from `@ehsanrajol/rj-design-system/react` returns `{ PageHeader, Section, Page, FormPage, ListDetail, Footer,
+AccountMenu, ThemeToggle, LanguageSwitch, SettingsPage }` following the pattern of `createComposites`.
 
-Beispiel: `examples/layout/index.html` zeigt alle Muster in Hell und Dunkel bei 390, 768 und 1440 px (`?embed=1&theme=light|dark` zeigt eine
-einzelne Ansicht). Die Version 1.5.0 ist vorbereitet; die 2FA-Freigabe des npm-Releases ist ein eigener Schritt für Ehsan.
-Offen: Playwright-E2E für die sichtbaren Muster läuft in der vollen Prüfung im Merge-Zug, nicht in `npm test`.
+Example: `examples/layout/index.html` shows all patterns in light and dark at 390, 768 and 1440 px (`?embed=1&theme=light|dark` shows a
+single view). Version 1.5.0 is prepared; the 2FA approval of the npm release is a separate step for Ehsan.
+Open: Playwright E2E for the visible patterns runs in the full check in the merge train, not in `npm test`.
 
-## Icons (ab 1.6.0)
+## Icons (since 1.6.0)
 
-Ein Icon-Satz für alle Apps und die Website: 24er Raster, Strich 1.5, `currentColor`, eckig (square, miter), keine Radien.
-Die einzige runde Form ist der Markenpunkt. Regeln, feste Zuordnung (z. B. Freigeben `check`, Entwurf von Claude `sparkle`) und alle
-Namen: `docs/icons.md`, Ansicht: `examples/icons/index.html`. `icons.js` hat keine Imports und kann einzeln ausgeliefert werden;
-`app-shell.js` importiert es (Apps, die die AppShell ausliefern, liefern `icons.js` daneben aus).
+One icon set for all apps and the website: 24 grid, stroke 1.5, `currentColor`, square (square caps, miter joins), no radii.
+The only round shape is the brand dot. Rules, fixed assignments (for example approve `check`, draft by Claude `sparkle`) and all
+names: `docs/icons.md`, view: `examples/icons/index.html`. `icons.js` has no imports and can be shipped on its own;
+`app-shell.js` imports it (apps that ship the AppShell ship `icons.js` next to it).
 
-## Wartung
+## Maintenance
 
-1. Werte nur in `tokens.json` ändern, dann `npm run build` und `npm test`.
-2. Version in `package.json` nach SemVer erhöhen (neues Token: Minor, geänderter
-   Wert: Patch, entferntes oder umbenanntes Token: Major).
-3. Nach dem Merge auf `main` bereitet der Workflow `Release` die neue
-   Version mit `npm stage publish` vor und setzt das Tag `vX.Y.Z`.
-4. Der Owner gibt sie auf npmjs.com (oder mit `npm stage approve <id>`) mit 2FA
-   frei. Erst dann ist sie installierbar.
+1. Change values only in `tokens.json`, then run `npm run build` and `npm test`.
+2. Raise the version in `package.json` following SemVer (new token: minor, changed
+   value: patch, removed or renamed token: major).
+3. After the merge to `main` the `Release` workflow prepares the new
+   version with `npm stage publish` and sets the tag `vX.Y.Z`.
+4. The owner approves it on npmjs.com (or with `npm stage approve <id>`) with 2FA.
+   Only then can it be installed.
 
-Rollback: in der App die Vorversion festlegen (`npm install @ehsanrajol/rj-design-system@<vorher>`).
-Das Secret `NPM_TOKEN` ist ein npm-Token mit „Read and write (stage only)“.
+Rollback: pin the previous version in the app (`npm install @ehsanrajol/rj-design-system@<previous>`).
+The secret `NPM_TOKEN` is an npm token with "Read and write (stage only)".
 
 ## Brand standard and brand assets
 
