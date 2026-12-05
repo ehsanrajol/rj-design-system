@@ -265,6 +265,10 @@ names: `docs/icons.md`, view: `examples/icons/index.html`. `icons.js` has no imp
 Rollback: pin the previous version in the app (`npm install @ehsanrajol/rj-design-system@<previous>`).
 The secret `NPM_TOKEN` is an npm token with "Read and write (stage only)".
 
+## Motion standard
+
+The motion standard lives in `docs/motion.md` (status `proposed`, documentation only).
+
 ## Brand standard and brand assets
 
 The brand standard lives in `docs/brand/` (15 areas, English). The logo files ship in `brand/`:
