@@ -2,7 +2,9 @@
 
 RJ. Design System, motion standard. It applies to every RJ. product: ehsanrajol.com, EOS, the Content Studio, Learning and Style.
 
-This file is documentation only. No token, component or product changes through it. A value marked "proposal" is not in a product yet.
+This standard governs the interface: how a surface answers, changes and loads. The videos, cards and carousels that the Content Studio produces are content. They follow the content design system of the Content Studio and `docs/brand/09-social-media-creatives.md`, not this file.
+
+This file is documentation only. No token, component or product changes through it. A value marked "open" is approved and not built yet.
 
 ## Purpose
 
@@ -18,7 +20,7 @@ Motion in RJ. explains. It answers one of three questions: Where did this come f
 - A movement can be interrupted. A click during a movement counts.
 - With `prefers-reduced-motion: reduce` every change is instant. Nothing moves and loops stop.
 - Motion uses tokens only. No duration, curve, distance or delay is written by hand (contract rule `RJ-TOK-001`).
-- Motion does not move a control that a person is about to press. Proposal.
+- Motion does not move a control that a person is about to press.
 - Only opacity and transform move. Layout properties do not animate. Blur is the one exception, see pattern S2.
 
 ### Two tiers
@@ -28,7 +30,7 @@ Motion in RJ. explains. It answers one of three questions: Where did this come f
 | Product | Apps: EOS, Content Studio, Learning, Style. App-like parts of the website such as dialogs. | Feedback and orientation in daily work. |
 | Stage | Brand surfaces: pages and case studies of ehsanrajol.com, landing sections, presentations. | Telling a story once. |
 
-A product surface uses product patterns only. A stage surface may use both tiers. This split is a proposal.
+A product surface uses product patterns only. A stage surface may use both tiers.
 
 ### Tokens
 
@@ -36,18 +38,18 @@ A product surface uses product patterns only. A stage surface may use both tiers
 | --- | --- | --- |
 | `duration-fast` | 120ms | Token today. |
 | `duration-normal` | 200ms | Token today. |
-| `duration-slow` | 320ms | Proposal. For large surfaces and page changes. |
-| `duration-stage` | 600ms | Proposal. Stage tier only. The website reveal runs 650ms today. |
-| `easing-out` | `cubic-bezier(.2, .65, .3, 1)` | In three products today, not a token yet. |
-| `easing-in-out` | `cubic-bezier(.65, 0, .35, 1)` | Proposal. |
-| `distance-small` | 4px | In EOS today (`rise-in`), not a token yet. |
-| `distance-medium` | 12px | Proposal. |
-| `distance-large` | 24px | In two products today (website reveal, EOS card exit), not a token yet. |
-| `stagger` | 50ms | Proposal. At most 6 steps. A group is complete within 400ms. |
-| `blur` | 6px | Proposal. Stage tier only. |
-| `wait-threshold` | 150ms | Proposal. Progress shows only when a wait is longer. |
-| `loop-spinner` | 800ms, linear | In the package today, written by hand. |
-| `loop-skeleton` | 1.4s, ease-in-out | In the package today, written by hand. |
+| `duration-slow` | 320ms | Open. For large surfaces and page changes. |
+| `duration-stage` | 600ms | Open. Stage tier only. The website reveal runs 650ms today. |
+| `easing-out` | `cubic-bezier(.2, .65, .3, 1)` | Open. In three products today. |
+| `easing-in-out` | `cubic-bezier(.65, 0, .35, 1)` | Open. |
+| `distance-small` | 4px | Open. In EOS today (`rise-in`). |
+| `distance-medium` | 12px | Open. |
+| `distance-large` | 24px | Open. In two products today (website reveal, EOS card exit). |
+| `stagger` | 50ms | Open. At most 6 steps. A group is complete within 400ms. |
+| `blur` | 6px | Open. Stage tier only. |
+| `wait-threshold` | 150ms | Open. Progress shows only when a wait is longer. |
+| `loop-spinner` | 800ms, linear | Open. In the package today, written by hand. |
+| `loop-skeleton` | 1.4s, ease-in-out | Open. In the package today, written by hand. |
 
 Two curves for everything:
 
@@ -102,7 +104,7 @@ Limits of the stage patterns:
 | Ground and colour | The same motion on every ground. The progress line is `accent` on light grounds and `accent-ink` on dark grounds. |
 | Topic | The same for every topic. |
 | Audience | The same for every audience. |
-| Format and size | The same durations on phone and desktop. A whole page uses `duration-slow`. Proposal. |
+| Format and size | The same durations on phone and desktop. A whole page uses `duration-slow`. |
 | Language and direction | A sideways movement mirrors in right-to-left languages. Text is never split into letters, so Arabic and Persian keep their joined forms. |
 
 ## Do and don't
@@ -128,9 +130,17 @@ Don't:
 
 ## Status
 
-`proposed`
+`approved`
 
-Nothing in this file is decided by the owner yet. In products today: the two duration tokens, the curve `easing-out`, the distances 4px and 24px, the patterns P1, P3 and P6. Everything marked "proposal" waits for the owner's approval.
+Owner's decision of 05.12.2026: the standard is approved, with all five points of EHS-2402.
+
+- Character calm, precise and short, with the tiers Product and Stage.
+- The token values of the table.
+- Sharpen (S2) and count-up (S3) run on stage surfaces only, never in an app.
+- ehsanrajol.com gets one scroll narrative (S4), first in a case study.
+- Order of the products: design system, EOS, Content Studio, Learning, ehsanrajol.com, Style.
+
+In products today: the two duration tokens, the curve `easing-out`, the distances 4px and 24px, the patterns P1, P3 and P6. Everything marked "open" is approved and not built yet.
 
 ## Sources
 

@@ -267,7 +267,7 @@ The secret `NPM_TOKEN` is an npm token with "Read and write (stage only)".
 
 ## Motion standard
 
-The motion standard lives in `docs/motion.md` (status `proposed`, documentation only).
+The motion standard lives in `docs/motion.md` (status `approved` since 05.12.2026, implementation open).
 
 ## Brand standard and brand assets
 
