@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Social: page banners and post formats</title>
+  <!-- Brand standard areas 9 and 10 (docs/brand). Static page, no script. The posts are drawn to scale from the content grammar (content-studio studio/public/content-system.js); the grammar stays the source. -->
+  <!-- The photo ground is a flat stand-in, because the package ships no photo; stock photos are not allowed. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="applications.css">
+  <style>
+    /* Banner: every measure is a share of the height, so a new size is one parameter. */
+    .banner .piece { aspect-ratio: var(--banner-w) / var(--banner-h); --e: 18cqh; --hl: var(--g-highlight); }
+    .banner .piece[data-ground="light"] { --hl: var(--g-accent); }
+    .banner .piece[data-ground="accent"] { --hl: var(--g-white); }
+    .banner .lockup { left: var(--e); top: var(--e); height: 20cqh; }
+    .banner .text { right: var(--e); top: 50%; transform: translateY(-56%); display: grid; gap: 6cqh; max-width: 62cqw; }
+    .banner .headline { margin: 0; font-size: min(15.5cqh, 5.4cqw); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; white-space: nowrap; }
+    .banner .headline span { display: block; color: var(--hl); }
+    .banner .sub { margin: 0; font-size: min(4.6cqh, 1.6cqw); line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .banner .domain { right: var(--e); bottom: calc(var(--e) * 0.6); font-size: min(4.6cqh, 1.6cqw); line-height: 1; color: var(--muted); }
+    .banner .subject { left: var(--e); bottom: var(--e); width: 30cqw; top: 52cqh; }
+    .banner .avatar { left: 2.4cqw; bottom: -14cqh; width: 40cqh; height: 40cqh; border-radius: 50%; border: 1px dashed var(--rule); }
+
+    /* Posts: one unit is 1 px of the content grammar. */
+    .post { --u: calc(100cqw / 1080); aspect-ratio: 1080 / 1350; }
+    .post.reel { aspect-ratio: 1080 / 1920; }
+    .post .bar { left: calc(160 * var(--u)); top: calc(167 * var(--u)); width: calc(48 * var(--u)); height: calc(6 * var(--u)); background: var(--g-accent); }
+    .post[data-ground="accent"] .bar, .post[data-ground="dark"] .bar { background: currentColor; }
+    .post .tag, .post .count { top: calc(170 * var(--u)); transform: translateY(-50%); font-size: calc(26 * var(--u)); line-height: 1; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .post .tag { left: calc(228 * var(--u)); }
+    .post .count { right: calc(160 * var(--u)); }
+    .post .count span { color: var(--muted); }
+    .post .body { left: calc(160 * var(--u)); right: calc(160 * var(--u)); top: calc(225 * var(--u)); }
+    .post .body.mid { top: 50%; transform: translateY(-50%); }
+    .post .headline { margin: 0; font-size: calc(var(--step, 104) * var(--u)); line-height: 1.06; font-weight: 500; letter-spacing: -0.035em; }
+    .post .subline { margin: calc(36 * var(--u)) 0 0; font-size: calc(44 * var(--u)); line-height: 1.25; color: var(--muted); }
+    .post .accentbar { display: block; width: calc(96 * var(--u)); height: calc(6 * var(--u)); margin-top: calc(32 * var(--u)); background: currentColor; }
+    .post .box { margin-top: calc(110 * var(--u)); border: calc(2 * var(--u)) solid var(--g-ink); background: var(--g-paper); color: var(--g-ink); }
+    .post .box b { display: flex; align-items: center; height: calc(72 * var(--u)); padding: 0 calc(28 * var(--u)); border-bottom: calc(2 * var(--u)) solid var(--g-ink); font-size: calc(20 * var(--u)); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .post .box span { display: block; padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(36 * var(--u)); font-size: calc(36 * var(--u)); line-height: 1.3; letter-spacing: -0.014em; }
+    .post .lockup { left: calc(160 * var(--u)); bottom: calc(160 * var(--u)); height: calc(68 * var(--u)); }
+    .post .filltag { left: calc(160 * var(--u)); top: calc(400 * var(--u)); height: calc(58 * var(--u)); padding: 0 calc(24 * var(--u)); display: grid; align-items: center; background: var(--g-accent); color: var(--g-white); font-size: calc(26 * var(--u)); line-height: 1; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .post.photo .body { top: calc(160 * var(--u)); }
+    .post .subject { left: 22%; right: 22%; top: 46%; height: 26%; }
+    .post.reel .subject { top: 24%; height: 28%; }
+    .post .zone { left: 0; right: 0; display: grid; place-items: center; background: var(--g-ink); color: var(--g-white); font-size: max(calc(26 * var(--u)), 10px); letter-spacing: 0.04em; }
+    .post .zone.top { top: 0; height: calc(230 * var(--u)); }
+    .post .zone.bottom { bottom: 0; height: calc(470 * var(--u)); }
+    .post .caption { left: calc(100 * var(--u)); right: calc(100 * var(--u)); top: calc(1180 * var(--u)); transform: translateY(-50%); text-align: center; font-size: calc(140 * var(--u)); line-height: 0.95; font-weight: 600; text-shadow: 0 calc(2 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.35); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="label">Brand standard · Areas 9 and 10</span>
+      <h1>Social</h1>
+      <p class="lead">The page banner from one template on four grounds, and the five post formats of the content design system. Every piece has a fallback.</p>
+    </header>
+
+    <!-- The one place of the banner size: the width and the height of the template, nothing else changes with a new size. -->
+    <section id="banners" style="--banner-w: 1584; --banner-h: 396">
+      <span class="label">Area 10</span>
+      <h2>Page banner</h2>
+      <p>LinkedIn cover. The lockup stands top left, the message on the right, because the profile picture covers the lower left corner.</p>
+      <ul class="grid one">
+        <li><div class="frame banner" data-ground="dark"><div class="piece" data-ground="cover" id="banner-dark"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><div class="text"><p class="headline">Complex systems.<span>Clear experiences.</span></p><p class="sub">Frontend engineering · Design systems · UX/UI</p></div><p class="domain">ehsanrajol.com</p></div></div><p class="cap"><strong>Dark</strong>The standard and the fallback.</p></li>
+        <li><div class="frame banner" data-ground="light"><div class="piece" data-ground="light"><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><div class="text"><p class="headline">Complex systems.<span>Clear experiences.</span></p><p class="sub">Frontend engineering · Design systems · UX/UI</p></div><p class="domain">ehsanrajol.com</p></div></div><p class="cap"><strong>Light</strong>Ink lockup, second line in the accent.</p></li>
+        <li><div class="frame banner" data-ground="accent"><div class="piece" data-ground="accent"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><div class="text"><p class="headline">Complex systems.<span>Clear experiences.</span></p><p class="sub">Frontend engineering · Design systems · UX/UI</p></div><p class="domain">ehsanrajol.com</p></div></div><p class="cap"><strong>Accent</strong>White lockup, one type colour.</p></li>
+        <li><div class="frame banner" data-ground="photo"><div class="piece" data-ground="photo"><div class="scrim"></div><div class="subject">Own photo</div><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><div class="text"><p class="headline">Complex systems.<span>Clear experiences.</span></p><p class="sub">Frontend engineering · Design systems · UX/UI</p></div><p class="domain">ehsanrajol.com</p></div></div><p class="cap"><strong>Photo</strong>An own photo behind a dark layer. The grey area stands in for it.</p></li>
+      </ul>
+
+      <div class="sub">
+        <h3>One parameter</h3>
+        <p>The same template in two other ratios. Only the size changed. No platform is decided for them: open.</p>
+        <ul class="grid two end">
+          <li><div class="banner" style="--banner-w: 3; --banner-h: 1"><div class="piece" data-ground="cover"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><div class="text"><p class="headline">Complex systems.<span>Clear experiences.</span></p><p class="sub">Frontend engineering · Design systems · UX/UI</p></div><p class="domain">ehsanrajol.com</p></div></div><p class="cap"><strong>Ratio 3 : 1</strong></p></li>
+          <li><div class="banner" style="--banner-w: 16; --banner-h: 9"><div class="piece" data-ground="cover"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><div class="text"><p class="headline">Complex systems.<span>Clear experiences.</span></p><p class="sub">Frontend engineering · Design systems · UX/UI</p></div><p class="domain">ehsanrajol.com</p></div></div><p class="cap"><strong>Ratio 16 : 9</strong></p></li>
+        </ul>
+      </div>
+      <p>Fallback: a banner without a photo uses the dark ground. Other profiles: open.</p>
+    </section>
+
+    <section id="formats">
+      <span class="label">Area 9</span>
+      <h2>Post formats</h2>
+      <p>One margin, one header row, one lockup position. A page of a carousel and a slide of a video with the same content look the same.</p>
+      <ul class="grid end">
+        <li><div class="piece post" data-format="4:5" data-ground="light" id="post-card"><i class="bar"></i><p class="tag">Design systems</p><div class="body"><p class="headline" style="--step: 104">Good interfaces remove decisions.</p><p class="subline">The system decides once, so the product does not decide a thousand times.</p></div><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Card</strong>4:5. One sentence on the light ground.</p></li>
+        <li><div class="piece post photo" data-format="4:5" data-ground="photo"><div class="scrim"></div><div class="subject">Own photo</div><div class="body"><p class="headline" style="--step: 88">The work behind the screen.</p></div><p class="filltag">Behind the work</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Photo</strong>4:5. Headline one step smaller, the tag as a filled area.</p></li>
+        <li><div class="piece post" data-format="4:5" data-ground="light"><i class="bar"></i><p class="tag">Design systems</p><p class="count">02<span> / 07</span></p><div class="body"><p class="headline" style="--step: 76">One source for every measure.</p><div class="box"><b>Rule</b><span>No renderer names a colour or a measure itself.</span></div></div><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Carousel</strong>4:5, 5 to 8 pages. The counter stands on the right.</p></li>
+        <li><div class="piece post" data-format="4:5" data-ground="accent"><i class="bar"></i><p class="tag">Design systems</p><div class="body mid"><p class="headline" style="--step: 104">Clear beats clever.</p><i class="accentbar"></i></div><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Motion video</strong>4:5. The last slide holds the key sentence on the accent.</p></li>
+        <li><div class="piece post reel" data-format="9:16" data-ground="photo"><div class="subject">Own video</div><div class="zone top">App controls</div><div class="zone bottom">App controls</div><p class="caption">Start with one.</p></div><p class="cap"><strong>Own video</strong>9:16. Subtitles of at most three words, no logo, no tag.</p></li>
+      </ul>
+      <p>Fallback: a format not listed is not produced.</p>
+
+      <div class="sub">
+        <h3>Grounds</h3>
+        <p>The card on the grounds of the palette. Dark is allowed by the palette; as a ground for posts it is open.</p>
+        <ul class="grid">
+          <li><div class="piece post" data-ground="light"><i class="bar"></i><p class="tag">Topic</p><div class="body"><p class="headline" style="--step: 104">Light ground.</p></div><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Light</strong>The standard and the fallback.</p></li>
+          <li><div class="piece post" data-ground="accent"><i class="bar"></i><p class="tag">Topic</p><div class="body"><p class="headline" style="--step: 104">Accent ground.</p></div><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Accent</strong>For one key sentence.</p></li>
+          <li><div class="piece post" data-ground="dark"><i class="bar"></i><p class="tag">Topic</p><div class="body"><p class="headline" style="--step: 104">Dark ground.</p></div><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Dark</strong>Open.</p></li>
+          <li><div class="piece post photo" data-ground="photo"><div class="scrim"></div><div class="subject">Own photo</div><div class="body"><p class="headline" style="--step: 88">Photo ground.</p></div><p class="filltag" style="top: calc(300 * var(--u))">Topic</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Photo</strong>Own photos only.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <span class="label">Variants</span>
+      <h2>Topic and audience</h2>
+      <p class="open" data-axis="topic">Topic: open. No visual rule per topic. Fallback: light ground, standard card.</p>
+      <p class="open" data-axis="audience">Audience: open. No audience is named here. Fallback: light ground, standard card.</p>
+    </section>
+  </main>
+</body>
+</html>

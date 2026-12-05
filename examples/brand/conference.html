@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Conference display: slides, stage screen and roll-up</title>
+  <!-- Brand standard area 15 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="applications.css">
+  <style>
+    /* Slides and stage screen: every measure is a share of the height. */
+    .slide { aspect-ratio: 16 / 9; --e: 11cqh; }
+    .slide .bar { left: var(--e); top: calc(var(--e) + 0.9cqh); width: 4.4cqh; height: 0.6cqh; background: var(--g-accent); }
+    .slide[data-ground="accent"] .bar, .slide[data-ground="dark"] .bar, .slide[data-ground="cover"] .bar { background: currentColor; }
+    .slide .tag { left: calc(var(--e) + 6.4cqh); top: var(--e); font-size: 2.4cqh; line-height: 1; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .slide .title { left: var(--e); right: 22cqw; top: 24cqh; font-size: 11cqh; line-height: 1.04; font-weight: 500; letter-spacing: -0.035em; }
+    .slide .speaker { left: var(--e); bottom: var(--e); font-size: 3.2cqh; line-height: 1; color: var(--muted); }
+    .slide .lockup { right: var(--e); bottom: var(--e); height: 9cqh; }
+    .slide .number { left: var(--e); top: 22cqh; font-size: 30cqh; line-height: 0.9; font-weight: 500; letter-spacing: -0.04em; }
+    .slide .number + .title { top: auto; bottom: 22cqh; font-size: 9cqh; }
+    .slide.stage .lockup { left: var(--e); right: auto; top: 50%; bottom: auto; height: 26cqh; transform: translateY(-50%); }
+    .slide.stage .title { left: 52cqw; right: var(--e); top: 50%; transform: translateY(-50%); font-size: 8.4cqh; }
+    .slide.stage .rule { left: 46cqw; top: 30cqh; bottom: 30cqh; width: 1px; background: var(--rule); }
+    /* Roll-up: every measure is a share of the width. The lower part stays free, it is hidden near the floor. */
+    .rollup { aspect-ratio: 100 / 235; --e: 10cqw; }
+    .rollup .lockup { left: var(--e); top: 14cqw; height: 20cqw; }
+    .rollup .message { left: var(--e); right: var(--e); top: 62cqw; font-size: 12.6cqw; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+    .rollup .sub { left: var(--e); right: var(--e); top: 126cqw; font-size: 3.4cqw; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .rollup .domain { left: var(--e); top: 162cqw; font-size: 5.4cqw; line-height: 1; }
+    .rollup .floor { left: 0; right: 0; bottom: 0; height: 18%; border-top: 1px dashed var(--rule); }
+    .narrow { max-width: 248px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="label">Brand standard · Area 15</span>
+      <h1>Conference display</h1>
+      <p class="lead">Title slide, section slide and stage screen in 16:9, and the roll-up in portrait. The title is always the largest element.</p>
+    </header>
+
+    <section>
+      <span class="label">Screen</span>
+      <h2>Slides and stage screen</h2>
+      <p>1920 × 1080 px. One title per slide.</p>
+      <ul class="grid two">
+        <li><div class="piece slide" data-template="title" data-format="16:9" id="slide-title" data-ground="dark"><i class="bar"></i><p class="tag">Talk</p><p class="title">Design systems that teams keep using.</p><p class="speaker">Ehsan Rajol · ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Title slide</strong>Tag, title, speaker line and lockup.</p></li>
+        <li><div class="piece slide" data-template="section" data-format="16:9" data-ground="accent" id="slide-section"><i class="bar"></i><p class="tag">Section</p><p class="number">02</p><p class="title">Tokens before components.</p></div><p class="cap"><strong>Section slide</strong>Number and section title on the accent.</p></li>
+        <li><div class="piece slide stage" data-template="stage" data-format="16:9" data-ground="cover" id="stage"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><i class="rule"></i><p class="title">Design systems that teams keep using.</p></div><p class="cap"><strong>Stage screen</strong>Lockup and talk title, read from the last row. No long text.</p></li>
+      </ul>
+      <div class="sub">
+        <h3>Grounds</h3>
+        <p>The title slide on the other grounds.</p>
+        <ul class="grid two">
+          <li><div class="piece slide" data-ground="light"><i class="bar"></i><p class="tag">Talk</p><p class="title">Design systems that teams keep using.</p><p class="speaker">Ehsan Rajol · ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Light</strong>Ink lockup.</p></li>
+          <li><div class="piece slide" data-ground="accent"><i class="bar"></i><p class="tag">Talk</p><p class="title">Design systems that teams keep using.</p><p class="speaker">Ehsan Rajol · ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Accent</strong>White lockup.</p></li>
+        </ul>
+      </div>
+      <p>Fallback: a slide without a decided ground uses the dark ground. A format other than 16:9 is not produced.</p>
+    </section>
+
+    <section>
+      <span class="label">Print</span>
+      <h2>Roll-up</h2>
+      <p>Portrait, ratio 1 : 2.35 as a stand-in. The lockup stands at eye level, the lower part below the dashed line stays free.</p>
+      <ul class="grid">
+        <li><div class="narrow"><div class="piece rollup" data-template="roll-up" data-ground="dark" id="rollup-dark"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">Complex systems. Clear experiences.</p><p class="sub">Frontend engineering · Design systems · UX/UI</p><p class="domain">ehsanrajol.com</p><i class="floor"></i></div></div><p class="cap"><strong>Dark</strong>The standard and the fallback.</p></li>
+        <li><div class="narrow"><div class="piece rollup" data-template="roll-up" data-ground="light" id="rollup-light"><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><p class="message">Complex systems. Clear experiences.</p><p class="sub">Frontend engineering · Design systems · UX/UI</p><p class="domain">ehsanrajol.com</p><i class="floor"></i></div></div><p class="cap"><strong>Light</strong>Ink lockup.</p></li>
+        <li><div class="narrow"><div class="piece rollup" data-template="roll-up" data-ground="accent" id="rollup-accent"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">Complex systems. Clear experiences.</p><p class="sub">Frontend engineering · Design systems · UX/UI</p><p class="domain">ehsanrajol.com</p><i class="floor"></i></div></div><p class="cap"><strong>Accent</strong>White lockup.</p></li>
+      </ul>
+      <dl class="spec">
+        <dt>Format</dt><dd>Ratio 1 : 2.35 as a stand-in. Real size: open.</dd>
+        <dt>Lockup</dt><dd>With the clearspace of area 3.</dd>
+        <dt>Print values</dt><dd>CMYK and Pantone: open.</dd>
+        <dt>Fallback</dt><dd>The roll-up uses the dark ground with the white lockup.</dd>
+        <dt>Order</dt><dd>Order of realisation: open.</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
