@@ -4,40 +4,58 @@ RJ. Brand Standard, area 11 of 15. Overview: [README](README.md).
 
 ## Purpose
 
-Brand mockups show the identity on real objects and screens, for presentations and case material.
+Brand mockups show the identity in context, for presentations and case material. They reuse the templates of areas 9, 10 and 12 to 15.
 
 ## Rules
 
-`open`. No rule yet.
+- One page holds all scenes: `examples/brand/mockups.html`. One scene per area 9, 10, 12, 13, 14 and 15, marked `data-area`.
+- A scene frames the template page of its area. The template stays the single source; the mockup does not copy its values.
+- The context (phone, profile, desk, posts, shirt outline, stage screen) is drawn in SVG.
+- Only HTML and SVG. No raster image, no external image URL.
+- Scene sizes: the frame of each scene is 4 : 3. The size of the piece inside is the one of its own area.
+- Entscheidung von EOS: areas 9 and 10 share `social.html`, because that page holds both templates.
+- Nothing is printed, published or ordered by this area.
 
 ## Assets
 
-`open`. No asset yet.
+- Page: `examples/brand/mockups.html`, six scenes.
+- Templates reused: `social.html` (areas 9 and 10), `business-card.html`, `billboard.html`, `merch.html`, `conference.html`.
 
 ## Variants
 
 | Axis | Rule |
 | --- | --- |
-| Ground and colour | `open` |
-| Topic | `open` |
+| Ground and colour | The grounds of the framed template. The context uses the token colours. |
+| Topic | The scene stands for the area: social, banner, card, billboard, merch, conference. |
 | Audience | `open` |
-| Format and size | `open` |
-| Language and direction | `open` |
+| Format and size | 4 : 3 scene frame. The piece keeps the format of its template. Other frames: `open`. |
+| Language and direction | `open`. The page is left to right. |
 
 ## Do and don't
 
-`open`. No list yet.
+Do:
+
+- Frame the template page and draw the context in SVG.
+- Keep every scene tied to one area.
+
+Don't:
+
+- Do not use photorealistic AI renders.
+- Do not use paid mockup files.
+- Do not load an image from outside the package.
 
 ## Fallback
 
-`open`. No fallback is defined. A case not listed here is not produced until the owner decides.
+A scene without a decided context shows the framed template alone on the dark ground. An area without a template has no scene until the owner decides.
 
 ## Status
 
-`open`
+`proposed`
 
-Nothing exists for this area.
+The page is written down from the templates and waits for the owner's approval. Open: the audience rule, other frames, a Playwright harness run.
 
 ## Sources
 
-- No source exists yet.
+- `examples/brand/social.html`, `business-card.html`, `billboard.html`, `merch.html`, `conference.html`.
+- rj-design-system `tokens.css`.
+- Brief EHS-2401 (scenes in HTML and SVG only).
