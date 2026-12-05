@@ -1,4 +1,5 @@
 // 1.2.0: Die AppShell folgt dem RJ-Navigationsstandard (docs/rj-app-navigation.md). Nur synthetische Daten.
+// Entscheidung von EOS (EHS-2350): Fälle unverändert (9 Tests); die TypeError-Meldungen von src/app-shell.js bleiben, daher passen alle Assertions weiter.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

@@ -1,5 +1,5 @@
-/* RJ. AppShell: nur Tokens aus tokens.css (Hell/Dunkel über data-theme), Schrift Jost. */
-/* Die Maße gelten auch für den Inhalt daneben (.rj-shell-content ist ein Geschwister, kein Kind der Shell). */
+/* RJ. AppShell: only tokens from tokens.css (light/dark via data-theme), font Jost. */
+/* The dimensions also apply to the content next to it (.rj-shell-content is a sibling, not a child of the shell). */
 .rj-shell,
 .rj-shell-content {
   --rj-shell-sidebar-width: 240px;
@@ -7,15 +7,15 @@
 }
 .rj-shell {
   font-family: var(--font-sans);
-  /* 1.6.1: feste Größe, damit die Seitenleiste nicht die Body-Schrift der App erbt (EOS, Studio, Style, Learning gleich).
-     Owner 1.12.2026: Links 2 px kleiner als bisher (17 → 15), App-Name 18 → 16; Logo bleibt 24. */
+  /* 1.6.1: fixed size, so the sidebar does not inherit the app's body font size (EOS, Studio, Style, Learning alike).
+     Owner 1.12.2026: links 2 px smaller than before (17 → 15), app name 18 → 16; logo stays 24. */
   font-size: 15px;
   font-weight: var(--font-weight-text);
   color: var(--text);
 }
 .rj-shell ul { list-style: none; margin: 0; padding: 0; }
 
-/* Marke: RJ.-Lockup, senkrechter Strich, App-Name; Link zur Startseite der App. */
+/* Brand: RJ. lockup, vertical bar, app name; link to the app's home page. */
 .rj-shell__brand {
   display: flex;
   align-items: center;
@@ -29,7 +29,7 @@
 }
 .rj-shell__brand:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
 .rj-shell__monogram { display: inline-flex; align-items: baseline; }
-/* Der runde Markenpunkt: einzige Ausnahme von „keine Radien“, immer in der Farbe der Schrift daneben. */
+/* The round brand dot: the only exception to "no radii", always in the colour of the adjacent text. */
 .rj-shell__dot {
   display: inline-block;
   width: 0.16em;
@@ -54,7 +54,7 @@
 .rj-shell__section-label small { font-size: 12px; letter-spacing: 0; text-transform: none; }
 .rj-shell__form { margin: 0; }
 
-/* Logo-Kachel der App im Wechsler: Akzentfläche, zwei Buchstaben, Markenpunkt, eckig. */
+/* App logo tile in the switcher: accent surface, two letters, brand dot, square corners. */
 .rj-shell__app-logo {
   display: inline-flex;
   align-items: baseline;
@@ -94,7 +94,7 @@
 .rj-shell__link[disabled],
 .rj-shell__link[aria-disabled="true"] { color: var(--text-tertiary); cursor: not-allowed; pointer-events: none; }
 
-/* Aktiv: nicht nur Farbe, sondern Balken, Fettung und Unterstreichung. */
+/* Active: not colour alone, but bar, bold weight and underline. */
 .rj-shell__link[aria-current="page"],
 .rj-shell__link[data-active="true"] {
   color: var(--text);
@@ -114,7 +114,7 @@
   border-width: 0;
 }
 
-/* Mobil: obere Leiste und untere Tab-Leiste. */
+/* Mobile: top bar and bottom tab bar. */
 .rj-shell__sidebar { display: none; }
 .rj-shell__topbar {
   position: sticky;
@@ -144,13 +144,13 @@
   box-shadow: none;
   border-top: 3px solid transparent;
 }
-/* Ab 1.6.0: In den Tabs steht das Icon über dem Text (fünf Tabs passen sonst ab 320 px nicht). */
+/* Since 1.6.0: in the tabs the icon sits above the text (five tabs would not fit from 320 px otherwise). */
 .rj-shell__tabs > ul > li > .rj-shell__link:has(.rj-shell__icon) { flex-direction: column; gap: 4px; font-size: 12px; }
 .rj-shell__tabs .rj-shell__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rj-shell__tabs > ul > li > .rj-shell__link[aria-current="page"],
 .rj-shell__tabs > ul > li > .rj-shell__link[data-active="true"],
 .rj-shell__tabs > ul > li > .rj-shell__link[aria-expanded="true"] { border-top-color: var(--accent-ink); background: transparent; }
-/* „Mehr“: Blatt über der Tab-Leiste mit den übrigen Punkten, Wechsler, Konto, Einstellungen und Abmelden. */
+/* "More": sheet above the tab bar with the remaining items, switcher, account, settings and sign out. */
 .rj-shell__more {
   position: fixed;
   left: 0;
@@ -168,7 +168,7 @@
 .rj-shell__more .rj-shell__footer { border-top: 1px solid var(--border); }
 .rj-shell-content { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 
-/* Ab 1024 px: feste Seitenleiste mit 240 px. */
+/* From 1024 px: fixed sidebar, 240 px wide. */
 @media (min-width: 1024px) {
   .rj-shell__sidebar {
     position: fixed;
@@ -187,5 +187,5 @@
   .rj-shell-content { margin-left: var(--rj-shell-sidebar-width); padding-bottom: 0; }
 }
 
-/* Learning-Fokusmodus: nur die obere Leiste mit Marke. */
+/* Learning focus mode: only the top bar with the brand. */
 .rj-shell[data-focus="true"] .rj-shell__topbar { display: flex; }
