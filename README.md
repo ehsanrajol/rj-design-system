@@ -184,6 +184,11 @@ const form = createForm({
 | Error state | `createErrorState` | `{ title, text, retryLabel, onRetry }`; `role="alert"` |
 | Style | `composites.css` | Classes `rj-form`, `rj-group`, `rj-summary`, `rj-dialog`, `rj-overlay`, `rj-message`, `rj-toast`, `rj-table`, `rj-card`, `rj-tabs`, `rj-menu`, `rj-skeleton`, `rj-state` (requires `components.css`) |
 
+Motion of Dialog and Toast (since 2.1.0, pattern P2 of `docs/motion.md`): they enter in `duration-normal` with a fade and a rise of
+`distance-small`, and leave in `duration-fast` with a fade. `close()` changes the state at once; the element is hidden (Dialog) or
+removed (Toast) when the leave animation ends. With `prefers-reduced-motion: reduce` they appear and disappear in one step. The tokens
+are in `tokens.css`; the example page is `examples/motion/index.html`.
+
 Validation rules (`…/validation.js`) are pure functions: value in, `null` (valid) or a message out. Empty values are valid for every rule
 except the required rule. Domain rules and server checks stay in the respective app.
 

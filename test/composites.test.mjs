@@ -617,7 +617,7 @@ test("Regression: Exporte von components.js bleiben, Field und Choice liefern zu
 });
 
 test("Paket: neue Exporte zeigen auf vorhandene Dateien, keine Laufzeit-Abhängigkeiten", () => {
-  assert.equal(pkg.version, "2.0.0");
+  assert.equal(pkg.version, "2.1.0");
   for (const key of ["./composites.js", "./composites.css", "./validation.js", "./components.js", "./components.css", "./icons.js", "./react", "./tokens.css"])
     assert.ok(existsSync(new URL(`../${pkg.exports[key]}`, import.meta.url)), key);
   assert.equal(pkg.dependencies, undefined);

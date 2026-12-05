@@ -5,8 +5,8 @@
 
 export const CONTRACT_SCHEMA = 1;
 // Muss der package.json-Version entsprechen; der Test schlägt bei Abweichung fehl.
-// Entscheidung von EOS: Auf 2.0.0 angehoben, weil package.json bereits 2.0.0 trägt und der Test beide gleichsetzt.
-export const CONTRACT_VERSION = "2.0.0";
+// Entscheidung von EOS: Auf 2.1.0 angehoben (EHS-2414, nächste Minor-Version), weil package.json 2.1.0 trägt und der Test beide gleichsetzt.
+export const CONTRACT_VERSION = "2.1.0";
 
 export const AREAS = Object.freeze(["tokens", "component-api", "pattern", "state", "accessibility", "ux-writing"]);
 export const SEVERITIES = Object.freeze(["error", "warning"]);
@@ -21,7 +21,7 @@ const rule = (id, area, severity, appliesTo, statement, ref) =>
 
 export const rules = Object.freeze([
   rule("RJ-TOK-001", "tokens", "error", ALL,
-    "Use design tokens (CSS custom properties from tokens.css) for color, spacing, type size and motion; never hard-code their values.",
+    "Use design tokens (CSS custom properties from tokens.css) for color, spacing, type size and motion (duration, curve, distance and delay); never hard-code their values.",
     { tokens: "foundation.space" }),
   rule("RJ-TOK-002", "tokens", "error", ALL,
     "Use the brand accent color from the accent tokens only; do not introduce additional brand colors.",
