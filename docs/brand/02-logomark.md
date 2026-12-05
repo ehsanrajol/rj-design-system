@@ -35,7 +35,7 @@ The logomark is the square app icon: two letters and the brand period. It stands
 | Ground and colour | Letters on the square: 9.7 : 1. Square on light `#f7f7f5`: 9.04 : 1. Square on paper: 9.7 : 1. Square on dark `#0a0d16`: 2 : 1 and on night `#06091d`: 2.03 : 1, allowed because the letters carry the icon. On the accent: 1 : 1, not allowed. |
 | Topic | One icon per product, as listed under Rules. A new product needs its own two letters: `open` until decided. |
 | Audience | One icon set for every audience. |
-| Format and size | Screen: from 16 px. Print: from 5 mm. SVG, and PNG in 180 px and 512 px. Tile in the AppShell from 28 px width. |
+| Format and size | Screen: from 16 px. Print: from 5 mm, a proposal until a print proof exists (area 3). SVG, and PNG in 180 px and 512 px. Tile in the AppShell from 28 px width. |
 | Language and direction | Latin letters in every language. The icon is never mirrored. |
 
 ## Do and don't

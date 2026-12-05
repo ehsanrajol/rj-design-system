@@ -36,7 +36,7 @@ The primary logo is the RJ. lockup. It identifies Ehsan Rajol on the website, in
 | Ground and colour | Allowed: ink on light `#f7f7f5` (16.42 : 1), ink on paper `#ffffff` (17.61 : 1), white on dark `#0a0d16` (19.41 : 1), white on night `#06091d` (19.73 : 1), white on accent `#192bc2` (9.7 : 1), white on photo with at least 3 : 1. Not allowed: ink on accent (1.82 : 1), ink on dark (1.1 : 1), white on light (1.07 : 1). |
 | Topic | One lockup for every topic. |
 | Audience | One lockup for every audience. |
-| Format and size | Screen: from 32 px lockup height. Print: from 8 mm. Content images: one size (72), bottom left. LinkedIn cover: 80 at a banner height of 667. Largest size: no limit; the file is a vector. |
+| Format and size | Screen: from 32 px lockup height. Print: from 8 mm, a proposal until a print proof exists (area 3). Content images: one size (72), bottom left. LinkedIn cover: 80 at a banner height of 667. Largest size: no limit; the file is a vector. |
 | Language and direction | One lockup for EN, DE, AR and FA. Always left to right, never mirrored. |
 
 ## Do and don't
