@@ -262,3 +262,18 @@ Namen: `docs/icons.md`, Ansicht: `examples/icons/index.html`. `icons.js` hat kei
 
 Rollback: in der App die Vorversion festlegen (`npm install @ehsanrajol/rj-design-system@<vorher>`).
 Das Secret `NPM_TOKEN` ist ein npm-Token mit „Read and write (stage only)“.
+
+## Brand standard and brand assets
+
+The brand standard lives in `docs/brand/` (15 areas, English). The logo files ship in `brand/`:
+
+```js
+import lockup from "@ehsanrajol/rj-design-system/brand/rj-lockup-ink.svg";
+```
+
+| File | Use |
+|---|---|
+| `brand/rj-lockup-ink.svg`, `brand/rj-lockup-white.svg` | The RJ. lockup: ink on light grounds, white on dark grounds, accent and photos |
+| `brand/rj-icon.svg`, `brand/st-icon.svg`, `brand/os-icon.svg`, `brand/lr-icon.svg` | App icons |
+
+The files are byte-identical to their source and are never redrawn (`test/brand-assets.test.mjs`). Rules for grounds, clearspace, minimum size and misuse: `docs/brand/01-primary-logo.md` to `03-logo-clearspace.md`, shown on `examples/brand/identity.html`.

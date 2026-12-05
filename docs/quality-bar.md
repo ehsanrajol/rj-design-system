@@ -25,6 +25,12 @@ Negative cases: `browser/fixtures/seeded-violation.html` must trigger `button-na
 
 Status: **open**. No baselines exist yet. They are created by the first real browser run (`npx playwright test visual --update-snapshots`) and must be reviewed and committed. Until then the visual tests fail on missing baselines and are never counted as passed.
 
+## Runs
+
+| Date | Page | Result |
+| --- | --- | --- |
+| 05.12.2026 | `examples/brand/identity.html` | 20 of 20 pass in `a11y`, `keyboard` and `responsive` (Chromium build 1243, light and dark, 320 to 1440 px). Visual baselines: open, as for every page. |
+
 ## Findings
 
 Status: **open**. The first real browser run has not happened; findings in `examples/**` are fixed in the PR that records them.

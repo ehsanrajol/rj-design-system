@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RJ. Identity</title>
+  <!-- Brand standard, areas 1 to 3: docs/brand/01-primary-logo.md, 02-logomark.md, 03-logo-clearspace.md. Theme: ?theme=light|dark|system. -->
+  <!-- Generated values: contrast ratios follow WCAG 2.2 relative luminance. Grounds carry fixed colours so they look the same in both themes. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    /* Fixed grounds of the brand: light and dark theme ground of this package, the night ground of the website, the accent. */
+    :root { --g-light: #f7f7f5; --g-paper: #ffffff; --g-dark: #0a0d16; --g-night: #06091d; --g-accent: #192bc2; --g-ink: #17191c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height-normal); }
+    main { max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-4); }
+    @media (min-width: 768px) { main { padding: 96px var(--space-6); } }
+    h1, h2, h3, p, figure, ul { margin: 0; }
+    h1 { font-size: clamp(40px, 8vw, 72px); font-weight: var(--font-weight-headline); letter-spacing: -0.035em; line-height: 1.05; }
+    h2 { font-size: clamp(28px, 4.5vw, 40px); font-weight: var(--font-weight-headline); letter-spacing: -0.035em; line-height: var(--line-height-tight); }
+    h3 { font-size: var(--font-size-lg); font-weight: var(--font-weight-headline); }
+    header .label { display: block; margin-bottom: var(--space-4); }
+    .label { font-size: var(--font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+    .lead { max-width: 580px; margin-top: var(--space-5); font-size: var(--font-size-lg); color: var(--text-secondary); }
+    section { margin-top: 96px; padding-top: var(--space-5); border-top: 1px solid var(--border-strong); }
+    section > .label { display: block; margin-bottom: var(--space-3); }
+    section > p { max-width: 580px; margin-top: var(--space-4); color: var(--text-secondary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: var(--space-5) var(--space-4); margin-top: var(--space-6); }
+    .grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+    .ground { display: grid; place-items: center; min-height: 176px; padding: var(--space-5); border: 1px solid var(--border); background: var(--g-light); color: var(--g-ink); }
+    .ground img { display: block; height: 52px; max-width: 100%; }
+    .ground.icon img { height: 72px; }
+    .light { background: var(--g-light); }
+    .paper { background: var(--g-paper); }
+    .dark { background: var(--g-dark); }
+    .night { background: var(--g-night); }
+    .accent { background: var(--g-accent); }
+    .empty { max-width: 22ch; font-size: var(--font-size-sm); text-align: center; }
+    figcaption { display: grid; gap: 2px; margin-top: var(--space-3); font-size: var(--font-size-sm); color: var(--text-secondary); }
+    figcaption strong { font-weight: var(--font-weight-headline); color: var(--text); font-size: var(--font-size-md); }
+    .yes::before, .no::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); }
+    .yes { color: var(--success); } .yes::before { background: var(--success); }
+    .no { color: var(--danger); } .no::before { background: var(--danger); }
+    .decided { display: inline-block; margin-left: var(--space-2); padding: 2px var(--space-2); background: var(--accent); color: var(--accent-contrast); font-size: var(--font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+    /* Clearspace diagrams always sit on the light ground. */
+    .diagram { display: block; width: 100%; height: auto; }
+    .diagram .zone { fill: rgba(25, 43, 194, 0.07); stroke: #192bc2; }
+    .diagram .art { fill: var(--g-light); stroke: #192bc2; }
+    .diagram .unit { fill: none; stroke: var(--g-ink); }
+    .diagram .unit .cap { stroke: #192bc2; }
+    .ground.plan { display: block; padding: var(--space-3); }
+    .ground.plan.small { padding: var(--space-3) 22%; }
+    /* Minimum sizes are shown at their real size. */
+    .sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-6); margin-top: var(--space-6); }
+    .sizes figure { display: grid; gap: var(--space-3); justify-items: start; }
+    .sizes .ground { min-height: 0; padding: var(--space-4); }
+    .sizes .ground img { height: auto; }
+    /* Misuse examples. Each one breaks exactly one rule. */
+    .misuse .ground { overflow: hidden; }
+    .stretch img { transform: scaleX(1.45); }
+    .mirror img { transform: scaleX(-1); }
+    .recolour { width: min(100%, 123px); height: 52px; background: var(--g-accent); -webkit-mask: url("../../brand/rj-lockup-ink.svg") center / contain no-repeat; mask: url("../../brand/rj-lockup-ink.svg") center / contain no-repeat; }
+    .busy { background: repeating-linear-gradient(135deg, #f7f7f5 0 14px, #17191c 14px 28px); }
+    .round img { border-radius: 22%; }
+    .typed { color: var(--g-ink); line-height: 1; white-space: nowrap; }
+    .typed.serif { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 44px; }
+    .typed.period { font-weight: 600; font-size: 52px; letter-spacing: -0.02em; }
+    .typed.text { font-size: var(--font-size-lg); line-height: var(--line-height-normal); }
+    footer { margin-top: 96px; padding-top: var(--space-5); border-top: 1px solid var(--border-strong); font-size: var(--font-size-sm); color: var(--text-secondary); }
+    footer p + p { margin-top: var(--space-2); }
+    code { font: inherit; color: var(--text); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="label">RJ. Brand Standard · Areas 1 to 3</span>
+      <h1>Identity.</h1>
+      <p class="lead">The lockup, the app icons and the space around them. Decisions of the owner carry their date. Every other rule on this page is a proposal until the owner approves it.</p>
+    </header>
+
+    <section aria-labelledby="logo">
+      <span class="label">01 · Primary logo</span>
+      <h2 id="logo">One lockup, two colours.</h2>
+      <p>Ink on light grounds. White on dark grounds, on the accent and on photos. Type and periods always share one colour. The contrast is measured between the lockup and its ground.</p>
+      <div class="grid">
+        <figure class="tile">
+          <div class="ground light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div>
+          <figcaption><strong>Ink on light</strong><span>#17191c on #f7f7f5 · 16.42 : 1</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground paper"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div>
+          <figcaption><strong>Ink on paper</strong><span>#17191c on #ffffff · 17.61 : 1</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground dark"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div>
+          <figcaption><strong>White on dark</strong><span>#ffffff on #0a0d16 · 19.41 : 1</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground night"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div>
+          <figcaption><strong>White on night</strong><span>#ffffff on #06091d · 19.73 : 1</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground accent"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div>
+          <figcaption><strong>White on accent</strong><span>#ffffff on #192bc2 · 9.7 : 1</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground light"><span class="empty">No sample photo ships in this package.</span></div>
+          <figcaption><strong>White on photo</strong><span>At least 3 : 1 against the lightest point behind the lockup and its clearspace</span><span class="yes">Allowed with this condition</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground accent"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol. in ink on the accent, hard to read"></div>
+          <figcaption><strong>Ink on accent</strong><span>#17191c on #192bc2 · 1.82 : 1</span><span class="no">Not allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground dark"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol. in ink on dark, hard to read"></div>
+          <figcaption><strong>Ink on dark</strong><span>#17191c on #0a0d16 · 1.1 : 1</span><span class="no">Not allowed</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="mark">
+      <span class="label">02 · Logomark</span>
+      <h2 id="mark">Two letters and the period.</h2>
+      <p>One app icon per product. The square carries its own ground, so it stands on light, dark and photo. On the accent the square disappears; the white lockup takes its place.</p>
+      <div class="grid">
+        <figure class="tile">
+          <div class="ground icon light"><img src="../../brand/rj-icon.svg" alt="RJ. app icon"></div>
+          <figcaption><strong>RJ. on light</strong><span>ehsanrajol.com · square 9.04 : 1 on #f7f7f5</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground icon light"><img src="../../brand/st-icon.svg" alt="ST. app icon"></div>
+          <figcaption><strong>ST. on light</strong><span>Content Studio</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground icon light"><img src="../../brand/os-icon.svg" alt="OS. app icon"></div>
+          <figcaption><strong>OS. on light</strong><span>EOS</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground icon light"><img src="../../brand/lr-icon.svg" alt="LR. app icon"></div>
+          <figcaption><strong>LR. on light</strong><span>Learning</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground icon dark"><img src="../../brand/rj-icon.svg" alt="RJ. app icon"></div>
+          <figcaption><strong>Icon on dark</strong><span>Letters 9.7 : 1 on the square · square 2 : 1 on #0a0d16</span><span class="yes">Allowed, the letters carry it</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground icon accent"><img src="../../brand/rj-icon.svg" alt="RJ. app icon on the accent, the square disappears"></div>
+          <figcaption><strong>Icon on accent</strong><span>Square 1 : 1 on #192bc2</span><span class="no">Not allowed, use the white lockup</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="space">
+      <span class="label">03 · Clearspace</span>
+      <h2 id="space">Room to stand.</h2>
+      <p>Nothing enters the clearspace: no type, no image edge, no other mark. It is measured from the edges of the file. The unit comes from the mark itself: P is the diameter of the brand period after the letters. Decided by the owner on 05.12.2026.</p>
+      <div class="grid wide">
+        <figure class="tile">
+          <div class="ground plan"><svg class="diagram" viewBox="0 0 252.66 143.95" role="img" aria-label="Lockup with a clearspace of two brand periods on every side">
+          <rect class="zone" x="10" y="10" width="232.66" height="123.95" style="stroke-width:0.74;stroke-dasharray:2.97 2.97"/>
+          <rect class="art" x="32.4" y="32.4" width="187.86" height="79.15" style="stroke-width:0.49"/>
+          <image href="../../brand/rj-lockup-ink.svg" x="32.4" y="32.4" width="187.86" height="79.15"/>
+          <g class="unit" style="stroke-width:0.74"><circle cx="126.33" cy="15.6" r="5.6"/><circle cx="126.33" cy="26.8" r="5.6"/><circle cx="126.33" cy="117.15" r="5.6"/><circle cx="126.33" cy="128.35" r="5.6"/><circle cx="15.6" cy="71.97" r="5.6"/><circle cx="26.8" cy="71.97" r="5.6"/><circle cx="225.86" cy="71.97" r="5.6"/><circle cx="237.06" cy="71.97" r="5.6"/></g>
+        </svg></div>
+          <figcaption><strong>Lockup: two periods<span class="decided">Decided</span></strong><span>Clearspace 2 P on every side, 0.28 × the lockup height. The website header keeps it at every breakpoint.</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <div class="ground plan small"><svg class="diagram" viewBox="0 0 714 714" role="img" aria-label="App icon with a clearspace of two brand periods on every side">
+          <rect class="zone" x="27" y="27" width="660" height="660" style="stroke-width:2.02;stroke-dasharray:8.08 8.08"/>
+          <rect class="art" x="101" y="101" width="512" height="512" style="stroke-width:1.35"/>
+          <image href="../../brand/rj-icon.svg" x="101" y="101" width="512" height="512"/>
+          <g class="unit" style="stroke-width:2.02"><circle cx="357" cy="45.5" r="18.5"/><circle cx="357" cy="82.5" r="18.5"/><circle cx="357" cy="631.5" r="18.5"/><circle cx="357" cy="668.5" r="18.5"/><circle cx="45.5" cy="357" r="18.5"/><circle cx="82.5" cy="357" r="18.5"/><circle cx="631.5" cy="357" r="18.5"/><circle cx="668.5" cy="357" r="18.5"/></g>
+        </svg></div>
+          <figcaption><strong>App icon: two periods<span class="decided">Decided</span></strong><span>Clearspace 2 P on every side, 0.14 × the edge.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="size">
+      <span class="label">03 · Minimum size</span>
+      <h2 id="size">Small, still legible.</h2>
+      <p>Shown at real size. The screen minimums are decided by the owner on 05.12.2026. Below the lockup minimum the name is no longer legible; the app icon takes its place. The print sizes are a proposal and shown as a screen preview; a print proof does not exist yet.</p>
+      <div class="sizes">
+        <figure>
+          <div class="ground light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol." style="height:32px"></div>
+          <figcaption><strong>Lockup 32 px</strong><span>Screen minimum, decided</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure>
+          <div class="ground light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol. at 24 px, the name is too small" style="height:24px"></div>
+          <figcaption><strong>Lockup 24 px</strong><span>Name too small</span><span class="no">Use the app icon</span></figcaption>
+        </figure>
+        <figure>
+          <div class="ground light"><img src="../../brand/rj-icon.svg" alt="RJ. app icon" style="height:16px"></div>
+          <figcaption><strong>Icon 16 px</strong><span>Screen minimum, decided</span><span class="yes">Allowed</span></figcaption>
+        </figure>
+        <figure>
+          <div class="ground paper"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol." style="height:8mm"></div>
+          <figcaption><strong>Lockup 8 mm</strong><span>Print minimum, preview</span><span>Proposal until a print proof</span></figcaption>
+        </figure>
+        <figure>
+          <div class="ground paper"><img src="../../brand/rj-icon.svg" alt="RJ. app icon" style="height:5mm"></div>
+          <figcaption><strong>Icon 5 mm</strong><span>Print minimum, preview</span><span>Proposal until a print proof</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="misuse" aria-labelledby="misuse">
+      <span class="label">01 to 03 · Misuse</span>
+      <h2 id="misuse">Never.</h2>
+      <p>Each example breaks one rule. The lockup and the icons are used as files, unchanged.</p>
+      <div class="grid">
+        <figure class="tile"><div class="ground light stretch"><img src="../../brand/rj-lockup-ink.svg" alt="Lockup stretched in width"></div><figcaption><strong>Stretched</strong><span class="no">Keep the proportions</span></figcaption></figure>
+        <figure class="tile"><div class="ground light"><div class="recolour" role="img" aria-label="Lockup recoloured in blue"></div></div><figcaption><strong>Recoloured</strong><span class="no">Ink or white only</span></figcaption></figure>
+        <figure class="tile"><div class="ground light"><span class="typed serif" role="img" aria-label="Lockup rebuilt in a serif typeface">RJ.</span></div><figcaption><strong>Wrong typeface</strong><span class="no">Jost only, from the file</span></figcaption></figure>
+        <figure class="tile"><div class="ground light"><span class="typed period" role="img" aria-label="Monogram with a typed period instead of the circle">RJ.</span></div><figcaption><strong>Typed period</strong><span class="no">The period is a circle</span></figcaption></figure>
+        <figure class="tile"><div class="ground light"><span class="typed text">RJ. | Ehsan Rajol.</span></div><figcaption><strong>Typed as text</strong><span class="no">Use the lockup</span></figcaption></figure>
+        <figure class="tile"><div class="ground busy"><img src="../../brand/rj-lockup-white.svg" alt="White lockup on a busy ground, hard to read"></div><figcaption><strong>On a busy ground</strong><span class="no">A calm area with 3 : 1 or more</span></figcaption></figure>
+        <figure class="tile"><div class="ground light icon round"><img src="../../brand/rj-icon.svg" alt="App icon with rounded corners"></div><figcaption><strong>With a radius</strong><span class="no">Corners stay square</span></figcaption></figure>
+        <figure class="tile"><div class="ground light mirror"><img src="../../brand/rj-lockup-ink.svg" alt="Lockup mirrored for a right-to-left page"></div><figcaption><strong>Mirrored for RTL</strong><span class="no">Always left to right</span></figcaption></figure>
+      </div>
+    </section>
+
+    <footer>
+      <p>Files: <code>brand/rj-lockup-ink.svg</code>, <code>brand/rj-lockup-white.svg</code>, <code>brand/rj-icon.svg</code>, <code>brand/st-icon.svg</code>, <code>brand/os-icon.svg</code>, <code>brand/lr-icon.svg</code>.</p>
+      <p>Rules and sources: <code>docs/brand/01-primary-logo.md</code>, <code>02-logomark.md</code>, <code>03-logo-clearspace.md</code>.</p>
+    </footer>
+  </main>
+  <script>
+    const theme = new URLSearchParams(location.search).get("theme");
+    if (theme) document.documentElement.dataset.theme = theme;
+  </script>
+</body>
+</html>

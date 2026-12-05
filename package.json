@@ -15,7 +15,8 @@
     "fonts/",
     "src/",
     "docs/",
-    "examples/"
+    "examples/",
+    "brand/"
   ],
   "exports": {
     "./tokens.css": "./tokens.css",
@@ -37,6 +38,7 @@
     "./layout.js": "./src/layout.js",
     "./layout.css": "./src/layout.css",
     "./react":"./src/react.js",
+    "./brand/*": "./brand/*",
     "./package.json": "./package.json"
   },
   "peerDependencies": {
