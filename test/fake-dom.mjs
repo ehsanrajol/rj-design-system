@@ -1,4 +1,4 @@
-// Minimales DOM für die Baustein-Tests (kein Testfile: `npm test` führt nur test/*.test.mjs aus).
+// Minimal DOM for the component tests (not a test file: `npm test` only runs test/*.test.mjs).
 export class FakeNode {
   constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.listeners = {}; this.textContent = ""; }
   setAttribute(k, v) { this.attrs[k] = String(v); }
@@ -18,7 +18,7 @@ export class FakeNode {
 }
 FakeNode.active = null;
 
-// Dokument mit Listenern (für Escape, Tab und Klick daneben) und activeElement, das focus() nachführt.
+// Document with listeners (for Escape, Tab and click outside) and an activeElement that follows focus().
 export class FakeDocument extends FakeNode {
   constructor() { super("#document"); }
   createElement(t) { return new FakeNode(t); }

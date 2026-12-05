@@ -1,6 +1,7 @@
-// RJ. Gemeinsame Texte (ab 1.5.0): reine Funktionen ohne DOM. Fachtexte bleiben in den Apps.
-// Entscheidung von EOS: Sprachen sind "de" und "en"; eine unbekannte Sprache fällt auf "de" zurück.
-// Entscheidung von EOS: Ein unbekannter Schlüssel liefert sichtbar "⟦schluessel⟧" statt eines leeren Texts und wirft nie.
+// RJ. Shared texts (since 1.5.0): pure functions without DOM. Domain-specific texts stay in the apps.
+// Entscheidung von EOS: Languages are "de" and "en"; an unknown language falls back to "de".
+// Entscheidung von EOS: An unknown key visibly returns "⟦key⟧" instead of an empty text and never throws.
+// The de table below is translation content and stays German.
 
 export const LANGUAGES = Object.freeze(["de", "en"]);
 export const DEFAULT_LANGUAGE = "de";

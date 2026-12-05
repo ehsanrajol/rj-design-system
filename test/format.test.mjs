@@ -1,12 +1,12 @@
-// Formatter ab 1.5.0: gültig, ungültig, Sommer-/Winterzeit in Europe/Berlin. Alle Werte sind synthetisch.
+// Formatters since 1.5.0: valid, invalid, summer/winter time in Europe/Berlin. All values are synthetic.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { formatCurrency, formatDate, formatDateTime, formatNumber, formatTime } from "../src/format.js";
 
-// Intl setzt je nach ICU-Version geschützte Leerzeichen; für den Vergleich werden sie normalisiert.
+// Depending on the ICU version, Intl emits non-breaking spaces; they are normalised for the comparison.
 const plain = (s) => s.replace(/[  ]/g, " ");
 
-test("gültig", () => {
+test("valid",() => {
   const d = "2026-01-15T10:00:00Z";
   assert.equal(formatDate(d), "15.01.2026");
   assert.equal(formatDate(d, "en"), "15/01/2026");
@@ -21,7 +21,7 @@ test("gültig", () => {
   assert.equal(formatNumber(0), "0");
 });
 
-test("ungültig", () => {
+test("invalid",() => {
   for (const bad of [null, undefined, NaN, "abc", "", true, {}, new Date("x")]) {
     for (const fn of [formatDate, formatTime, formatDateTime, formatNumber, formatCurrency]) {
       assert.doesNotThrow(() => fn(bad));
@@ -29,26 +29,26 @@ test("ungültig", () => {
     }
   }
   assert.equal(formatNumber(Infinity), "–");
-  assert.equal(formatCurrency(5, "de", "keine"), "–");
+  assert.equal(formatCurrency(5, "de", "none"), "–");
 });
 
-test("Sommerzeit", () => {
+test("summer time",() => {
   assert.equal(formatTime("2026-07-01T10:00:00Z"), "12:00");
   assert.equal(formatDateTime("2026-07-01T10:00:00Z"), "01.07.2026, 12:00");
 });
 
-test("Winterzeit", () => {
+test("winter time",() => {
   assert.equal(formatTime("2026-01-15T10:00:00Z"), "11:00");
 });
 
-test("Zeitumstellung 2026-03-29 und 2026-10-25 mit exakter Uhrzeit", () => {
+test("clock change 2026-03-29 and 2026-10-25 with exact time",() => {
   assert.equal(formatTime("2026-03-29T00:59:00Z"), "01:59");
   assert.equal(formatTime("2026-03-29T01:00:00Z"), "03:00");
   assert.equal(formatTime("2026-10-25T00:59:00Z"), "02:59");
   assert.equal(formatTime("2026-10-25T01:00:00Z"), "02:00");
 });
 
-test("Datum folgt der Zeitzone Berlin, nicht UTC", () => {
+test("date follows the Berlin time zone, not UTC",() => {
   assert.equal(formatDate("2026-12-31T23:30:00Z"), "01.01.2027");
   assert.equal(formatTime("2026-12-31T23:30:00Z"), "00:30");
 });
