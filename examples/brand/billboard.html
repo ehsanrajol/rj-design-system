@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Billboard: one message</title>
+  <!-- Brand standard area 13 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
+  <!-- Entscheidung von EOS: at most 7 words per message and a message height of at least 12 % of the billboard height; proposals, the owner has not set values. -->
+  <!-- Entscheidung von EOS: the photo ground is a token gradient stand-in, because the package ships no photo; stock photos are not allowed. -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
+    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
+    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
+    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
+    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
+    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
+    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+    /* The ratio is the one parameter of the template. The message is 12 % of the billboard height: the box is 3 : 1, so its height is 33.3cqw and 12 % of it is 4cqw. */
+    .billboard { --ratio: 3 / 1; container-type: inline-size; box-sizing: border-box; aspect-ratio: var(--ratio); border: 1px solid var(--border-strong); padding: 5cqw 6cqw; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .billboard img { height: 6cqw; width: auto; align-self: flex-start; }
+    .billboard .message { margin: 0; font-size: 6cqw; line-height: 1.1; font-weight: var(--type-weight-heading-m); overflow-wrap: anywhere; }
+    [data-ground="light"] { background: var(--surface); color: var(--text); }
+    [data-ground="dark"] { background: var(--text); color: var(--bg); }
+    [data-ground="accent"] { background: var(--accent); color: var(--accent-contrast); }
+    [data-ground="photo"] { background: linear-gradient(var(--surface-3), var(--surface-2)); color: var(--text); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Billboard</h1>
+    <p class="intro">Brand standard area 13. Landscape, one message of at most 7 words, set at 12 % of the height or larger, with the lockup. A photo is optional.</p>
+
+    <h2>Grounds</h2>
+    <ul class="grid" id="billboards">
+      <li><div class="billboard" data-ground="light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
+      <li><div class="billboard" data-ground="dark"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
+      <li><div class="billboard" data-ground="accent"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
+      <li><div class="billboard" data-ground="photo"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
+    </ul>
+    <p class="meta">Fallback: a billboard without a photo uses the dark ground. A message over the word limit is shortened, not set smaller. Real sizes, CMYK and Pantone: open. Order of realisation: open.</p>
+  </main>
+</body>
+</html>
