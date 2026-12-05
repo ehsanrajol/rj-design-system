@@ -12,7 +12,8 @@ Brand imagery covers the photos and pictures that appear with the brand. It show
 
 - An image is optional. It has to make the post stronger, not prettier. Better no image than an interchangeable one.
 - A photo is a real photo, taken by the owner: a subject, a selfie, the workplace or a sketch. The brand overlay is added afterwards, never generated into the photo.
-- Never stock photos, fully AI-generated scenes or people, or clipart. No AI-generated video and no AI avatars.
+- Own photos only. Never stock photos, with or without a free licence; never fully AI-generated scenes or people, or clipart. No AI-generated video and no AI avatars. Decided by the owner on 5 December 2026.
+- If no own photo exists, the surface takes the period pattern (area 8), the plain ground or a graphic card (area 9).
 - No diagrams or infographics as the normal image of a post (02.11.2026). Preferred are simple, clear, real, human moments the reader recognises.
 - Look: few props, natural light, a real place. No diagram and no split screen in the photo.
 - The photo carries the feeling, the text explains. Photo and text do not have to show the same scene.
@@ -20,7 +21,7 @@ Brand imagery covers the photos and pictures that appear with the brand. It show
 - AI may improve a real photo (light, colour, tidying up). It adds nothing that was not there. Screens, visible text, hands and objects stay as they were taken; the result is checked against the original.
 - Images have square corners like everything else. Third-party product images are labelled as such.
 - The tints `tint-industrial`, `tint-system` and `tint-warm` are used only as an image ground behind project previews.
-- Finding: content-studio `visuals.md` says "never stock photos" and, in the photo section, allows photos from the internet with a free licence. The stricter rule is proposed here: own photos only. `open` until the owner decides.
+- Finding: content-studio `visuals.md` says "never stock photos" and, in the photo section, allows photos from the internet with a free licence. The owner decided on 5 December 2026 for the stricter rule: own photos only.
 
 ### Subjects
 
@@ -57,7 +58,7 @@ All measures in px of the format, from the content grammar. Rendered to scale on
 ## Assets
 
 - Example page: `examples/brand/imagery-and-patterns.html`. The frames are drawn to scale; a grey ground stands in for the photo.
-- This package ships no photo. Which own photos may ship as examples: `open`.
+- This package ships no photo, also not an own photo as an example (decided by the owner on 5 December 2026).
 - content-studio `studio/public/content-system.js` (`FRAME`, `SQUARE`, `REEL`, `TAG`, `LOCKUP`, `SCRIM`, `COVER`) and `studio/brands/rj.js` (`media`).
 
 ## Variants
@@ -81,7 +82,7 @@ Do:
 
 Don't:
 
-- No stock photos, no AI-generated scenes or people, no clipart.
+- No stock photos, also not with a free licence. No AI-generated scenes or people, no clipart.
 - No diagram or infographic as the normal image of a post.
 - No retouch that invents something or changes a screen, a hand or an object.
 - No real person without consent, no picture without a licence.
@@ -89,13 +90,13 @@ Don't:
 
 ## Fallback
 
-If no suitable real photo exists, the image stays open or the post is text only. A format without a rule (16:9, print) is not produced until the owner decides.
+If no suitable own photo exists, the surface takes the period pattern, the plain ground or a graphic card, or the post is text only. A format without a rule (16:9, print) is not produced until the owner decides.
 
 ## Status
 
 `proposed`
 
-The rules for post images are in use. They are written down here from the sources, with frames and treatment, and wait for the owner's approval as part of this standard. Open: which own photos may ship as examples, a subject rule per pillar and per reader profile, the finding on free-licence photos, 16:9 and print, right-to-left frames.
+The rules for post images are in use. They are written down here from the sources, with frames and treatment, and wait for the owner's approval as part of this standard. Decided by the owner on 5 December 2026: own photos only, no stock photo, and no own photo in this package. Open: a subject rule per pillar and per reader profile, 16:9 and print, right-to-left frames.
 
 ## Sources
 

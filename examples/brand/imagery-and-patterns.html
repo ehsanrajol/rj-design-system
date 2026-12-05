@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RJ. Imagery &amp; Patterns: photo frames and three pattern proposals</title>
+  <title>RJ. Imagery &amp; Patterns: photo frames and the period pattern</title>
   <!-- Brand standard areas 7 and 8 (docs/brand). The frames are drawn to scale from the content grammar; the patterns come from src/patterns.js. -->
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="../../tokens.css">
@@ -108,7 +108,7 @@
     <header>
       <span class="label">RJ. Brand Standard · Areas 7 and 8</span>
       <h1>Imagery &amp; Patterns.</h1>
-      <p class="lead">A real photo with a quiet overlay, and three pattern proposals built from what the brand already has: the period, the monogram, the hairline and the square. Everything on this page is <code>proposed</code> until the owner decides.</p>
+      <p class="lead">A real photo with a quiet overlay, and one pattern built from what the brand already has: the period. The owner chose the pattern on 5 December 2026. Both areas stay <code>proposed</code> until the owner approves the standard.</p>
     </header>
 
     <section id="imagery" aria-labelledby="imagery-title">
@@ -173,7 +173,7 @@
         <div>
           <h3>Don't</h3>
           <ul>
-            <li>No stock photo, no clipart, no fully AI-generated scene or person.</li>
+            <li>No stock photo, with or without a free licence. No clipart, no fully AI-generated scene or person.</li>
             <li>No diagram or infographic as the normal image of a post.</li>
             <li>No retouch that invents something or changes a screen, a hand or an object.</li>
             <li>No real person without consent. No picture without a licence.</li>
@@ -182,7 +182,7 @@
         <div>
           <h3>Fallback</h3>
           <ul>
-            <li>No suitable real photo: the image stays open, or the post is text only.</li>
+            <li>No suitable own photo: the period pattern, the plain ground or a graphic card. Or the post is text only.</li>
             <li>Better no image than an interchangeable one.</li>
             <li>Formats without a source, such as 16:9, are <code>open</code>.</li>
           </ul>
@@ -192,12 +192,12 @@
 
     <section id="patterns" aria-labelledby="patterns-title">
       <span class="label">02 · Graphic Patterns</span>
-      <h2 id="patterns-title">Three proposals. Pick one, several or none.</h2>
-      <p>Each proposal is a generator in <code>src/patterns.js</code>: same input, same picture. Each surface carries one stressed period in the blue of the brand. No radii, except the period.</p>
+      <h2 id="patterns-title">One pattern: the period.</h2>
+      <p>The pattern is a generator in <code>src/patterns.js</code>: same input, same picture. Each surface carries one stressed period in the blue of the brand. No radii, except the period. A surface without a pattern is always allowed.</p>
 
       <div class="sub" id="pattern-period">
-        <h3>A · Period <span class="status">proposed</span></h3>
-        <p>The brand period, repeated on a square grid. The quietest of the three.</p>
+        <h3>Period <span class="status">proposed</span></h3>
+        <p>The brand period, repeated on a square grid.</p>
         <div class="grid three">
           <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Light</strong><span><code>period</code>, medium, 4:5</span></figcaption></figure>
           <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Dark</strong><span><code>period</code>, medium, 4:5</span></figcaption></figure>
@@ -205,39 +205,19 @@
         </div>
       </div>
 
-      <div class="sub" id="pattern-monogram">
-        <h3>B · Monogram <span class="status">proposed</span></h3>
-        <p>The letters of the app icon, in rows that shift by half a step. Only whole monograms: the edge never cuts a letter.</p>
-        <div class="grid three">
-          <figure><div class="pattern" data-pattern="monogram" data-ground="light" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Light</strong><span><code>monogram</code>, medium, 4:5</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="monogram" data-ground="dark" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Dark</strong><span><code>monogram</code>, medium, 4:5</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Accent</strong><span><code>monogram</code>, medium, 4:5</span></figcaption></figure>
-        </div>
-      </div>
-
-      <div class="sub" id="pattern-grid">
-        <h3>C · Grid <span class="status">proposed</span></h3>
-        <p>A hairline grid with a few filled squares, like the hairlines and square corners of the interface.</p>
-        <div class="grid three">
-          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Light</strong><span><code>grid</code>, medium, 4:5</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="grid" data-ground="dark" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Dark</strong><span><code>grid</code>, medium, 4:5</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="grid" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="3"></div><figcaption><strong>Accent</strong><span><code>grid</code>, medium, 4:5</span></figcaption></figure>
-        </div>
-      </div>
-
       <div class="sub" id="density">
         <h3>Density</h3>
         <p>Three steps: a cell of 120, 80 or 48. Low for large formats, high for small ones.</p>
         <div class="grid three">
-          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="monogram" data-ground="accent" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120, light</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80, light</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48, light</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120, dark</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80, dark</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="dark" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48, dark</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="accent" data-density="low" data-crop="1:1" data-seed="7"></div><figcaption><strong>Low</strong><span>Cell 120, accent</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="accent" data-density="medium" data-crop="1:1" data-seed="7"></div><figcaption><strong>Medium</strong><span>Cell 80, accent</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="accent" data-density="high" data-crop="1:1" data-seed="7"></div><figcaption><strong>High</strong><span>Cell 48, accent</span></figcaption></figure>
         </div>
       </div>
 
@@ -246,9 +226,9 @@
         <p>The grid is centred, so both edges cut it the same way. Four named crops, or any width and height.</p>
         <div class="grid three crops">
           <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="9:16" data-seed="11"></div><figcaption><strong>9:16</strong><span>1080 × 1920</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="monogram" data-ground="light" data-density="medium" data-crop="4:5" data-seed="11"></div><figcaption><strong>4:5</strong><span>1080 × 1350</span></figcaption></figure>
-          <figure><div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="1:1" data-seed="11"></div><figcaption><strong>1:1</strong><span>1080 × 1080</span></figcaption></figure>
-          <figure class="span"><div class="pattern" data-pattern="grid" data-ground="dark" data-density="medium" data-crop="cover" data-seed="11"></div><figcaption><strong>Cover</strong><span>2000 × 667</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="4:5" data-seed="11"></div><figcaption><strong>4:5</strong><span>1080 × 1350</span></figcaption></figure>
+          <figure><div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="1:1" data-seed="11"></div><figcaption><strong>1:1</strong><span>1080 × 1080</span></figcaption></figure>
+          <figure class="span"><div class="pattern" data-pattern="period" data-ground="dark" data-density="medium" data-crop="cover" data-seed="11"></div><figcaption><strong>Cover</strong><span>2000 × 667</span></figcaption></figure>
         </div>
       </div>
 
@@ -263,14 +243,14 @@
             <figcaption><strong>Cover or banner</strong><span>Clear zone on the left for lockup and headline, pattern on the right.</span></figcaption>
           </figure>
           <figure>
-            <div class="pattern use" data-pattern="grid" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="5" data-clear="0,240,1080,400 0,990,1080,360">
+            <div class="pattern use" data-pattern="period" data-ground="accent" data-density="medium" data-crop="4:5" data-seed="5" data-clear="0,240,1080,400 0,990,1080,360">
               <div class="panel"><p>A design system is a set of decisions.</p></div>
               <div class="panel foot"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div>
             </div>
             <figcaption><strong>Closing page of a slide or carousel</strong><span>Accent ground. Statement and lockup in two clear zones.</span></figcaption>
           </figure>
           <figure>
-            <div class="pattern use" data-pattern="monogram" data-ground="light" data-density="high" data-crop="4:5" data-seed="5" data-clear="0,0,1080,560">
+            <div class="pattern use" data-pattern="period" data-ground="light" data-density="high" data-crop="4:5" data-seed="5" data-clear="0,0,1080,560">
               <div class="panel head"><p>Print: the back of a card or a sleeve.</p></div>
             </div>
             <figcaption><strong>Print</strong><span>Light ground, high density. Print values are <code>open</code>.</span></figcaption>
@@ -283,14 +263,14 @@
         <p>Each example breaks exactly one rule.</p>
         <div class="grid three">
           <figure>
-            <div class="pattern use bad" data-pattern="monogram" data-ground="light" data-density="medium" data-crop="4:5" data-seed="2">
-              <p class="running">Running text on a pattern is hard to read. The letters of the pattern and the letters of the text fight for the same space, and the reader loses.</p>
+            <div class="pattern use bad" data-pattern="period" data-ground="light" data-density="medium" data-crop="4:5" data-seed="2">
+              <p class="running">Running text on a pattern is hard to read. The marks of the pattern and the letters of the text fight for the same space, and the reader loses.</p>
             </div>
             <figcaption><strong class="no">Behind running text</strong><span>Text stands in a clear zone, never on the pattern.</span></figcaption>
           </figure>
           <figure>
-            <div class="pattern" data-pattern="grid" data-ground="light" data-density="medium" data-crop="4:5" data-seed="2" data-over="period"></div>
-            <figcaption><strong class="no">Two patterns on one surface</strong><span>One pattern and one stressed period per surface.</span></figcaption>
+            <div class="pattern" data-pattern="period" data-ground="light" data-density="medium" data-crop="4:5" data-seed="2" data-over="9"></div>
+            <figcaption><strong class="no">Two layers on one surface</strong><span>One layer of the pattern and one stressed period per surface.</span></figcaption>
           </figure>
           <figure>
             <div class="pattern plain" data-crop="4:5" data-fallback="plain"></div>
@@ -312,8 +292,8 @@
       const zones = clear.split(" ").filter(Boolean).map((zone) => zone.split(",").map(Number)).map(([x, y, width, height]) => ({ x, y, width, height }));
       const options = { ground, density, crop, seed: Number(seed), clear: zones };
       el.insertAdjacentHTML("afterbegin", patternSvg(pattern, options));
-      // Misuse example only: a second pattern on the same surface.
-      if (over) el.firstElementChild.insertAdjacentHTML("beforeend", patternSvg(over, options).replace(/<rect[^>]*\/>/, ""));
+      // Misuse example only: a second layer of the pattern, in another density and with a second stressed period.
+      if (over) el.firstElementChild.insertAdjacentHTML("beforeend", patternSvg(pattern, { ...options, density: "high", seed: Number(over) }).replace(/<rect[^>]*\/>/, ""));
     }
   </script>
 </body>

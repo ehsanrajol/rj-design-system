@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  MONOGRAM_LETTERS, MONOGRAM_PERIOD, PATTERN_CROPS, PATTERN_DENSITIES, PATTERN_GROUNDS, PATTERN_LIMITS, PATTERN_NAMES, patternOptions, patternSvg,
+  PATTERN_CROPS, PATTERN_DENSITIES, PATTERN_GROUNDS, PATTERN_LIMITS, PATTERN_NAMES, patternOptions, patternSvg,
 } from "../src/patterns.js";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -36,13 +36,13 @@ const LIMIT = 3;
 function contrastTable() {
   const rows = GROUNDS.map((name) => {
     const g = PATTERN_GROUNDS[name];
-    return `| \`${name}\` | ${ratio(g.line, g.ground).toFixed(2)} | ${ratio(g.soft, g.ground).toFixed(2)} | ${ratio([g.stress, 1], g.ground).toFixed(2)} |`;
+    return `| \`${name}\` | ${ratio(g.line, g.ground).toFixed(2)} | ${ratio([g.stress, 1], g.ground).toFixed(2)} |`;
   });
-  return ["| Ground | Line and letters | Soft square | Stressed period |", "| --- | --- | --- | --- |", ...rows].join("\n");
+  return ["| Ground | Period | Stressed period |", "| --- | --- | --- |", ...rows].join("\n");
 }
 
-test("three patterns, three grounds, three densities, four named crops", () => {
-  assert.deepEqual(PATTERN_NAMES, ["period", "monogram", "grid"]);
+test("one pattern, three grounds, three densities, four named crops", () => {
+  assert.deepEqual(PATTERN_NAMES, ["period"]);
   assert.deepEqual(GROUNDS, ["light", "dark", "accent"]);
   assert.deepEqual(PATTERN_DENSITIES, { low: 120, medium: 80, high: 48 });
   assert.deepEqual(PATTERN_CROPS, { "4:5": [1080, 1350], "1:1": [1080, 1080], "9:16": [1080, 1920], cover: [2000, 667] });
@@ -64,7 +64,7 @@ test("the same input gives the same output, for every pattern, ground, density a
 
 test("defaults: light, medium, 4:5, seed 1", () => {
   for (const name of PATTERN_NAMES) assert.equal(patternSvg(name), patternSvg(name, { ground: "light", density: "medium", crop: "4:5", seed: 1, clear: [] }));
-  assert.deepEqual(patternOptions("grid"), { name: "grid", ground: "light", density: "medium", width: 1080, height: 1350, seed: 1, clear: [] });
+  assert.deepEqual(patternOptions("period"), { name: "period", ground: "light", density: "medium", width: 1080, height: 1350, seed: 1, clear: [] });
 });
 
 test("the seed changes the picture; seed 0 draws no stressed period", () => {
@@ -82,23 +82,22 @@ test("a custom crop is accepted and sets the view box", () => {
 
 test("a clear zone stays plain: no mark of the pattern inside it", () => {
   const zone = { x: 0, y: 240, width: 1080, height: 400 };
-  const letters = (svg) => [...svg.matchAll(/translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/g)].map((m) => m.slice(1).map(Number));
-  const free = letters(patternSvg("monogram", { clear: [zone] }));
-  assert.ok(free.length > 0 && free.length < letters(patternSvg("monogram")).length);
-  for (const [, y, scale] of free) assert.ok(y + 267.8 * scale <= zone.y || y >= zone.y + zone.height, `monogram at y ${y} enters the clear zone`);
-  for (const name of ["period", "grid"]) {
-    const svg = patternSvg(name, { clear: [zone] });
-    const cover = [...svg.matchAll(/<rect x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)" fill="#f7f7f5"\/>/g)].map((m) => m.slice(1).map(Number));
-    assert.ok(cover.some(([x, y, w, h]) => x <= zone.x && y <= zone.y && x + w >= zone.x + zone.width && y + h >= zone.y + zone.height && h % 80 === 0), `${name}: the zone is covered with the ground on whole cells`);
-    const [, cy] = /<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" fill="#192bc2"/.exec(svg).slice(1).map(Number);
-    assert.ok(cy < zone.y || cy > zone.y + zone.height, `${name}: the stressed period is outside the zone`);
-  }
-  assert.equal(patternSvg("grid", { clear: [zone] }), patternSvg("grid", { clear: [{ ...zone }] }));
+  const svg = patternSvg("period", { clear: [zone] });
+  const cover = [...svg.matchAll(/<rect x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)" fill="#f7f7f5"\/>/g)].map((m) => m.slice(1).map(Number));
+  assert.ok(cover.some(([x, y, w, h]) => x <= zone.x && y <= zone.y && x + w >= zone.x + zone.width && y + h >= zone.y + zone.height && h % 80 === 0), "the zone is covered with the ground on whole cells");
+  const [, cy] = /<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" fill="#192bc2"/.exec(svg).slice(1).map(Number);
+  assert.ok(cy < zone.y || cy > zone.y + zone.height, "the stressed period is outside the zone");
+  assert.equal(svg, patternSvg("period", { clear: [{ ...zone }] }));
+});
+
+test("the patterns the owner did not take are gone", () => {
+  for (const name of ["monogram", "grid"]) assert.throws(() => patternSvg(name), /name must be one of period$/);
+  assert.ok(!/monogram|MONOGRAM|SQUARE_SHARE/.test(read("src/patterns.js")));
 });
 
 test("invalid parameters are rejected with a TypeError that names the option", () => {
   const cases = [
-    [() => patternSvg("stripes"), /name must be one of period, monogram, grid/],
+    [() => patternSvg("stripes"), /name must be one of period$/],
     [() => patternSvg("period", null), /options must be an object/],
     [() => patternSvg("period", { colour: "red" }), /unknown option colour/],
     [() => patternSvg("period", { ground: "night" }), /options\.ground must be one of light, dark, accent/],
@@ -123,10 +122,10 @@ test("invalid parameters are rejected with a TypeError that names the option", (
 
 test("every colour of a pattern is a token of this package", () => {
   const { dark, light } = tokens.color;
-  assert.deepEqual(PATTERN_GROUNDS.light, { ground: light.bg, line: token(light["border-strong"]), soft: token(light.border), stress: light.accent });
-  assert.deepEqual(PATTERN_GROUNDS.dark, { ground: dark.bg, line: token(dark["border-strong"]), soft: token(dark.border), stress: dark["accent-ink"] });
-  assert.deepEqual(PATTERN_GROUNDS.accent, { ground: light.accent, line: token(dark["border-strong"]), soft: token(dark.border), stress: light["accent-contrast"] });
-  const allowed = new Set(GROUNDS.flatMap((name) => { const g = PATTERN_GROUNDS[name]; return [g.ground, g.line[0], g.soft[0], g.stress]; }));
+  assert.deepEqual(PATTERN_GROUNDS.light, { ground: light.bg, line: token(light["border-strong"]), stress: light.accent });
+  assert.deepEqual(PATTERN_GROUNDS.dark, { ground: dark.bg, line: token(dark["border-strong"]), stress: dark["accent-ink"] });
+  assert.deepEqual(PATTERN_GROUNDS.accent, { ground: light.accent, line: token(dark["border-strong"]), stress: light["accent-contrast"] });
+  const allowed = new Set(GROUNDS.flatMap((name) => { const g = PATTERN_GROUNDS[name]; return [g.ground, g.line[0], g.stress]; }));
   for (const name of PATTERN_NAMES) for (const ground of GROUNDS) {
     for (const [, colour] of patternSvg(name, { ground }).matchAll(/(?:fill|stroke)="(#[0-9a-f]+)"/g)) assert.ok(allowed.has(colour), `${name} ${ground}: ${colour}`);
   }
@@ -137,21 +136,13 @@ test("no radii and no gradient: the only round shape is the brand period", () =>
     const svg = patternSvg(name, { seed: 4 });
     assert.ok(!/\brx=|\bry=|Gradient|filter|<image|<text/.test(svg), name);
   }
-  assert.ok(!patternSvg("monogram").includes("<circle"), "the monogram uses the period of the icon file");
-  assert.equal(patternSvg("grid", { seed: 4 }).split("<circle").length - 1, 1, "grid: one period");
-});
-
-test("the monogram is the path data of brand/rj-icon.svg, not a redrawing", () => {
-  const icon = read("brand/rj-icon.svg");
-  assert.ok(icon.includes(`d="${MONOGRAM_LETTERS}"`));
-  assert.ok(icon.includes(`d="${MONOGRAM_PERIOD}"`));
+  assert.ok(!/<path|<use|stroke=/.test(patternSvg("period", { seed: 4 })), "circles and ground only");
 });
 
 test("the pattern stays below 3:1 on its ground, the stressed period reaches 3:1", () => {
   for (const name of GROUNDS) {
     const g = PATTERN_GROUNDS[name];
     assert.ok(ratio(g.line, g.ground) < LIMIT, `${name}: line`);
-    assert.ok(ratio(g.soft, g.ground) < LIMIT, `${name}: soft`);
     assert.ok(ratio([g.stress, 1], g.ground) >= LIMIT, `${name}: stress`);
   }
 });
@@ -173,12 +164,14 @@ test("docs/brand/07 and 08 are proposed and name rule, variants, fallback and th
   }
   const patterns = read("docs/brand/08-graphic-patterns.md");
   for (const name of PATTERN_NAMES) assert.ok(patterns.includes(`\`${name}\``), `08 does not name ${name}`);
+  assert.ok(patterns.includes("decided by the owner on 5 December 2026"), "08 records the decision");
+  assert.ok(!/monogram|hairline grid/i.test(patterns), "08 names no pattern that was not taken");
   for (const word of ["cover", "banner", "slide", "print", "running text", "plain ground"]) assert.ok(patterns.includes(word), `08 does not name "${word}"`);
   const imagery = read("docs/brand/07-brand-imagery.md");
-  for (const word of ["4:5", "9:16", "16:9", "Cover", "stock", "consent"]) assert.ok(imagery.includes(word), `07 does not name "${word}"`);
+  for (const word of ["4:5", "9:16", "16:9", "Cover", "stock", "consent", "decided by the owner on 5 December 2026"]) assert.ok(imagery.includes(word), `07 does not name "${word}"`);
 });
 
-test("the example page shows every proposal on every ground, every density and every crop", () => {
+test("the example page shows the pattern on every ground, in every density and in every crop", () => {
   const page = read("examples/brand/imagery-and-patterns.html");
   const shown = [...page.matchAll(/data-pattern="([a-z]+)" data-ground="([a-z]+)" data-density="([a-z]+)" data-crop="([^"]+)" data-seed="(\d+)"(?: data-clear="([\d, ]+)")?/g)];
   const has = (name, ground) => shown.some((m) => m[1] === name && m[2] === ground);

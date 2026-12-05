@@ -176,8 +176,6 @@ Package `@ehsanrajol/rj-design-system`, subpath after the package name.
 - `PATTERN_DENSITIES` → unchanged
 - `PATTERN_CROPS` → unchanged
 - `PATTERN_LIMITS` → unchanged
-- `MONOGRAM_LETTERS` → unchanged
-- `MONOGRAM_PERIOD` → unchanged
 - `patternOptions` → unchanged
 - `patternSvg` → unchanged
 
