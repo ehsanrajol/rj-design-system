@@ -10,10 +10,14 @@ One typeface sets everything RJ. writes: website, apps, lockup, app icons and co
 
 - One typeface: Jost (SIL OFL 1.1). It is self-hosted as a variable font and never loaded from Google.
 - Stack (`--font-sans`): `Jost, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif`.
-- Three weights. 400 for text, labels and actions. 500 for headlines, with a tracking of −0.035em. 600 only for the monogram and the app icons.
+- Three weights, with their use:
+  - 400: text, labels and actions.
+  - 500: headlines, with a tracking of −0.035em.
+  - 600: only the monogram and the app icons.
 - Labels are uppercase with a tracking of +0.08em in the muted colour.
-- Arabic is set in IBM Plex Sans Arabic, Persian in Vazirmatn. Both without tracking and with a line height of 1.8.
-- Finding: the brand book says post images set text in Inter. content-studio `studio/brands/rj.js` sets `font: 'Jost'` and `display: 'Jost'`. Code wins: post images use Jost.
+- Arabic is set in IBM Plex Sans Arabic, Persian in Vazirmatn. Both without tracking and with a line height of 1.8. Text runs right to left; the lockup stays left to right.
+- Brand period: the period of the lockup is a circle, never a typed character, and takes the colour of the type next to it (see 01 Primary Logo). It is not part of the font.
+- Finding: the brand book says post images set text in Inter. content-studio `studio/brands/rj.js` sets `font: 'Jost'` and `display: 'Jost'`. Code wins: Jost applies, post images use Jost.
 - Finding: `fonts.css` of this package declares the weight range 400 to 500. Weight 600 is used by the monogram and the icons. Recorded as is.
 
 ## Assets
@@ -30,7 +34,7 @@ One typeface sets everything RJ. writes: website, apps, lockup, app icons and co
 | Topic | One typeface for every topic. |
 | Audience | `open`: no rule per audience. |
 | Format and size | Screen: the self-hosted variable font. Images and video: Jost in 400, 500 and 600. Print: `open`. |
-| Language and direction | EN and DE in Jost. AR in IBM Plex Sans Arabic. FA in Vazirmatn. |
+| Language and direction | EN and DE in Jost, left to right. AR in IBM Plex Sans Arabic and FA in Vazirmatn, right to left. The lockup stays left to right in every language. |
 
 ## Do and don't
 
@@ -46,7 +50,7 @@ Don't:
 
 ## Fallback
 
-If Jost cannot load, the system fonts of the stack apply in the listed order.
+If Jost cannot load, the system fonts of the stack apply in the listed order: `-apple-system`, `BlinkMacSystemFont`, `"Helvetica Neue"`, `"Segoe UI"`, `Arial`, `sans-serif`. The rules for weight, size and tracking stay the same. Arabic and Persian fall back to the system font of the device: `open` until the owner names a stack.
 
 ## Status
 
