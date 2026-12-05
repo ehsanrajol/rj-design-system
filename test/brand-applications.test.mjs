@@ -155,7 +155,7 @@ function missingScenes(page) {
 
 test("Mockups: the page references every template page, holds a scene per area and uses only HTML and SVG", () => {
   const page = read(MOCKUP_PAGE);
-  for (const template of ["social.html", ...PRINT_PAGES.map((p) => p.split("/").pop())]) assert.ok(page.includes(`src="${template}"`), template);
+  for (const template of ["social.html", ...PRINT_PAGES.map((p) => p.split("/").pop())]) assert.ok(page.includes(`src="${template}#`), template);
   assert.deepEqual(missingScenes(page), []);
   assert.ok(!/(?:src|href|url\()\s*=?\s*["']?(?:https?:)?\/\//i.test(page), "no external URL");
   assert.ok(!/\.(png|jpe?g|gif|webp|avif|bmp)\b/i.test(page), "no raster image");

@@ -3,71 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RJ. Merch: tote bag, T-shirt, sticker</title>
-  <!-- Brand standard area 14 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
-  <!-- Entscheidung von EOS: placements and widths are the smallest safe proposal; the owner has not set values. -->
+  <title>RJ. Merch: tote bag, T-shirt and sticker</title>
+  <!-- Brand standard area 14 (docs/brand). Static page, no script. Flat templates drawn in SVG. Nothing is printed or ordered. -->
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="applications.css">
   <style>
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
-    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
-    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
-    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
-    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
-    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
-    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
-    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    .good { container-type: inline-size; box-sizing: border-box; border: 1px solid var(--border-strong); aspect-ratio: 4 / 5; display: flex; justify-content: center; padding: 8cqw; }
-    .good img { width: 50cqw; height: auto; align-self: flex-start; }
-    .good[data-good="t-shirt"] img { margin-top: 18cqw; width: 42cqw; }
-    .good[data-good="sticker"] { align-items: center; border-radius: 50%; aspect-ratio: 1; }
-    .good[data-good="sticker"] img { width: 50cqw; align-self: center; }
-    [data-ground="light"] { background: var(--surface); color: var(--text); }
-    [data-ground="dark"] { background: var(--text); color: var(--bg); }
-    [data-ground="accent"] { background: var(--accent); color: var(--accent-contrast); }
-    dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); font-size: var(--type-size-small); }
-    dt { font-weight: var(--type-weight-label); }
-    dd { margin: 0; color: var(--text-secondary); }
+    .good { aspect-ratio: 1; background: var(--g-scene); }
+    .good svg { inset: 8%; width: 84%; height: 84%; }
+    .good.sticker img { left: 25%; top: 25%; width: 50%; height: 50%; display: block; outline: 1px solid rgba(255, 255, 255, 0.4); }
+    .good.sticker.round img { border-radius: 50%; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Merch</h1>
-    <p class="intro">Brand standard area 14. Flat templates for a tote bag, a T-shirt and a sticker. Each one names placement, size, allowed colours and a fallback.</p>
+    <header>
+      <span class="label">Brand standard · Area 14</span>
+      <h1>Merch</h1>
+      <p class="lead">Flat templates for a tote bag, a T-shirt and a sticker. Each one names placement, size, allowed colours and a fallback.</p>
+    </header>
 
-    <h2>Tote bag</h2>
-    <div class="grid" id="tote-bag">
-      <div class="good" data-good="tote-bag" data-ground="light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div>
-      <dl>
+    <section id="tote-bag">
+      <span class="label">Good 1</span>
+      <h2>Tote bag</h2>
+      <ul class="grid three">
+        <li><div class="piece good" id="tote-light"><svg viewBox="0 0 300 360" role="img" aria-label="Tote bag with the lockup"><path d="M108 112V66a42 42 0 0 1 84 0v46" fill="none" stroke="#f7f7f5" stroke-width="10"/><path d="M108 112V66a42 42 0 0 1 84 0v46" fill="none" stroke="rgba(23,25,28,0.3)" stroke-width="1" transform="translate(0 0)"/><rect x="40" y="110" width="220" height="230" fill="#f7f7f5" stroke="rgba(23,25,28,0.3)"/><image href="../../brand/rj-lockup-ink.svg" x="115.3" y="158" width="69.4" height="29.2"/></svg></div><p class="cap"><strong>Light</strong>Ink lockup. The fallback.</p></li>
+        <li><div class="piece good" id="tote-dark"><svg viewBox="0 0 300 360" role="img" aria-label="Tote bag with the lockup"><path d="M108 112V66a42 42 0 0 1 84 0v46" fill="none" stroke="#0a0d16" stroke-width="10"/><path d="M108 112V66a42 42 0 0 1 84 0v46" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" transform="translate(0 0)"/><rect x="40" y="110" width="220" height="230" fill="#0a0d16" stroke="rgba(255,255,255,0.4)"/><image href="../../brand/rj-lockup-white.svg" x="115.3" y="158" width="69.4" height="29.2"/></svg></div><p class="cap"><strong>Dark</strong>White lockup.</p></li>
+        <li><div class="piece good" id="tote-accent"><svg viewBox="0 0 300 360" role="img" aria-label="Tote bag with the lockup"><path d="M108 112V66a42 42 0 0 1 84 0v46" fill="none" stroke="#192bc2" stroke-width="10"/><path d="M108 112V66a42 42 0 0 1 84 0v46" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" transform="translate(0 0)"/><rect x="40" y="110" width="220" height="230" fill="#192bc2" stroke="rgba(255,255,255,0.4)"/><image href="../../brand/rj-lockup-white.svg" x="115.3" y="158" width="69.4" height="29.2"/></svg></div><p class="cap"><strong>Accent</strong>White lockup.</p></li>
+      </ul>
+      <dl class="spec">
         <dt>Placement</dt><dd>Centred on the front, upper half.</dd>
-        <dt>Size</dt><dd>Lockup 120 mm wide, at least 8 mm high.</dd>
+        <dt>Size</dt><dd>Lockup 120 mm wide on a bag of 380 × 420 mm. Never below 8 mm high.</dd>
         <dt>Colours</dt><dd>Ink lockup on light. White lockup on dark and accent.</dd>
         <dt>Fallback</dt><dd>Light good with the ink lockup.</dd>
       </dl>
-    </div>
+    </section>
 
-    <h2>T-shirt</h2>
-    <div class="grid" id="t-shirt">
-      <div class="good" data-good="t-shirt" data-ground="dark"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div>
-      <dl>
+    <section id="t-shirt">
+      <span class="label">Good 2</span>
+      <h2>T-shirt</h2>
+      <ul class="grid three">
+        <li><div class="piece good" id="shirt-light"><svg viewBox="0 0 360 340" role="img" aria-label="T-shirt with the lockup"><path d="M122 22q58 36 116 0l92 38 20 72-58 20-6-30v200H74V122l-6 30-58-20 20-72z" fill="#f7f7f5" stroke="rgba(23,25,28,0.3)" stroke-linejoin="round"/><path d="M122 22q58 36 116 0" fill="none" stroke="rgba(23,25,28,0.3)" stroke-width="5" opacity="0.5"/><image href="../../brand/rj-lockup-ink.svg" x="159" y="104" width="42" height="17.7"/></svg></div><p class="cap"><strong>Light</strong>Ink lockup. The fallback.</p></li>
+        <li><div class="piece good" id="shirt-dark"><svg viewBox="0 0 360 340" role="img" aria-label="T-shirt with the lockup"><path d="M122 22q58 36 116 0l92 38 20 72-58 20-6-30v200H74V122l-6 30-58-20 20-72z" fill="#0a0d16" stroke="rgba(255,255,255,0.4)" stroke-linejoin="round"/><path d="M122 22q58 36 116 0" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="5" opacity="0.5"/><image href="../../brand/rj-lockup-white.svg" x="159" y="104" width="42" height="17.7"/></svg></div><p class="cap"><strong>Dark</strong>White lockup.</p></li>
+        <li><div class="piece good" id="shirt-accent"><svg viewBox="0 0 360 340" role="img" aria-label="T-shirt with the lockup"><path d="M122 22q58 36 116 0l92 38 20 72-58 20-6-30v200H74V122l-6 30-58-20 20-72z" fill="#192bc2" stroke="rgba(255,255,255,0.4)" stroke-linejoin="round"/><path d="M122 22q58 36 116 0" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="5" opacity="0.5"/><image href="../../brand/rj-lockup-white.svg" x="159" y="104" width="42" height="17.7"/></svg></div><p class="cap"><strong>Accent</strong>White lockup.</p></li>
+      </ul>
+      <dl class="spec">
         <dt>Placement</dt><dd>Centred on the chest.</dd>
-        <dt>Size</dt><dd>Lockup 100 mm wide, at least 8 mm high.</dd>
-        <dt>Colours</dt><dd>White lockup on dark and accent. Ink lockup on light.</dd>
+        <dt>Size</dt><dd>Lockup 100 mm wide. Never below 8 mm high.</dd>
+        <dt>Colours</dt><dd>Ink lockup on light. White lockup on dark and accent.</dd>
         <dt>Fallback</dt><dd>Light good with the ink lockup.</dd>
       </dl>
-    </div>
+    </section>
 
-    <h2>Sticker</h2>
-    <div class="grid" id="sticker">
-      <div class="good" data-good="sticker" data-ground="accent"><img src="../../brand/rj-icon.svg" alt="RJ."></div>
-      <dl>
+    <section id="sticker">
+      <span class="label">Good 3</span>
+      <h2>Sticker</h2>
+      <ul class="grid three">
+        <li><div class="piece good sticker" id="sticker-square"><img src="../../brand/rj-icon.svg" alt="RJ. app icon"></div><p class="cap"><strong>Square</strong>The app icon as supplied. The fallback.</p></li>
+        <li><div class="piece good sticker round" id="sticker-round"><img src="../../brand/rj-icon.svg" alt="RJ. app icon"></div><p class="cap"><strong>Round</strong>The same icon, cut round.</p></li>
+      </ul>
+      <dl class="spec">
         <dt>Placement</dt><dd>The app icon fills the sticker, with the clearspace of area 3.</dd>
-        <dt>Size</dt><dd>App icon 50 mm wide, at least 5 mm.</dd>
-        <dt>Colours</dt><dd>The app icon as supplied, on the accent, light or dark.</dd>
-        <dt>Fallback</dt><dd>The app icon as supplied on a light sticker.</dd>
+        <dt>Size</dt><dd>50 mm wide. Never below 5 mm.</dd>
+        <dt>Colours</dt><dd>The app icon as supplied: white mark on the accent.</dd>
+        <dt>Fallback</dt><dd>The square sticker.</dd>
       </dl>
-    </div>
-    <p class="meta">CMYK and Pantone: open. Order of realisation: open.</p>
+      <p>CMYK and Pantone: open. Order of realisation: open.</p>
+    </section>
   </main>
 </body>
 </html>

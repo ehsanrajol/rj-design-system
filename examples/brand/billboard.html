@@ -5,42 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RJ. Billboard: one message</title>
   <!-- Brand standard area 13 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
-  <!-- Entscheidung von EOS: at most 7 words per message and a message height of at least 12 % of the billboard height; proposals, the owner has not set values. -->
-  <!-- Entscheidung von EOS: the photo ground is a token gradient stand-in, because the package ships no photo; stock photos are not allowed. -->
+  <!-- The photo ground is a flat stand-in, because the package ships no photo; stock photos are not allowed. -->
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="applications.css">
   <style>
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--type-size-body); line-height: var(--type-leading-body); }
-    main { padding: var(--space-5) var(--space-4); max-width: 1100px; margin: 0 auto; }
-    h1, h2 { font-weight: var(--type-weight-heading-m); letter-spacing: var(--type-tracking-heading-m); line-height: var(--type-leading-heading-m); overflow-wrap: anywhere; }
-    h1 { font-size: var(--type-size-heading-l); margin: 0 0 var(--space-4); }
-    h2 { font-size: var(--font-size-xl); margin: var(--space-6) 0 var(--space-3); }
-    .intro, .meta { color: var(--text-secondary); max-width: 580px; }
-    .meta { margin: var(--space-1) 0 0; font-size: var(--type-size-small); line-height: var(--type-leading-small); }
-    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-    /* The ratio is the one parameter of the template. The message is 12 % of the billboard height: the box is 3 : 1, so its height is 33.3cqw and 12 % of it is 4cqw. */
-    .billboard { --ratio: 3 / 1; container-type: inline-size; box-sizing: border-box; aspect-ratio: var(--ratio); border: 1px solid var(--border-strong); padding: 5cqw 6cqw; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-    .billboard img { height: 6cqw; width: auto; align-self: flex-start; }
-    .billboard .message { margin: 0; font-size: 6cqw; line-height: 1.1; font-weight: var(--type-weight-heading-m); overflow-wrap: anywhere; }
-    [data-ground="light"] { background: var(--surface); color: var(--text); }
-    [data-ground="dark"] { background: var(--text); color: var(--bg); }
-    [data-ground="accent"] { background: var(--accent); color: var(--accent-contrast); }
-    [data-ground="photo"] { background: linear-gradient(var(--surface-3), var(--surface-2)); color: var(--text); }
+    /* The ratio is the one parameter of the template. Every measure is a share of the height. The type size is 22 % of the height, so the capital letters are 15 % high. */
+    .billboard { --ratio: 3 / 1; aspect-ratio: var(--ratio); --e: 14cqh; }
+    .billboard .message { left: var(--e); top: var(--e); max-width: 66cqw; font-size: 22cqh; line-height: 1; font-weight: 500; letter-spacing: -0.035em; }
+    .billboard .lockup { right: var(--e); bottom: var(--e); height: 16cqh; }
+    .billboard .domain { left: var(--e); bottom: var(--e); font-size: 6cqh; line-height: 1; color: var(--muted); }
+    .billboard .subject { right: var(--e); top: var(--e); width: 24cqw; height: 44cqh; }
+    .far { max-width: 240px; }
+    .measure { left: 2cqw; top: var(--e); height: 15.4cqh; width: 1.2cqw; border: 1px solid currentColor; border-right: 0; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Billboard</h1>
-    <p class="intro">Brand standard area 13. Landscape, one message of at most 7 words, set at 12 % of the height or larger, with the lockup. A photo is optional.</p>
+    <header>
+      <span class="label">Brand standard · Area 13</span>
+      <h1>Billboard</h1>
+      <p class="lead">Landscape, one message of at most 7 words, with capital letters at least 12 % of the height. The lockup is always present. A photo is optional.</p>
+    </header>
 
-    <h2>Grounds</h2>
-    <ul class="grid" id="billboards">
-      <li><div class="billboard" data-ground="light"><img src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
-      <li><div class="billboard" data-ground="dark"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
-      <li><div class="billboard" data-ground="accent"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
-      <li><div class="billboard" data-ground="photo"><img src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">One message, seen at a glance.</p></div></li>
-    </ul>
-    <p class="meta">Fallback: a billboard without a photo uses the dark ground. A message over the word limit is shortened, not set smaller. Real sizes, CMYK and Pantone: open. Order of realisation: open.</p>
+    <section>
+      <span class="label">Variants</span>
+      <h2>Grounds</h2>
+      <p>The message stands top left, the lockup bottom right, the address bottom left.</p>
+      <ul class="grid one" id="billboards">
+        <li><div class="piece billboard" data-ground="dark" id="billboard-dark"><p class="message">One message, seen at a glance.</p><p class="domain">ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Dark</strong>The standard and the fallback.</p></li>
+        <li><div class="piece billboard" data-ground="light"><p class="message">Complex systems. Clear experiences.</p><p class="domain">ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Light</strong>Ink lockup.</p></li>
+        <li><div class="piece billboard" data-ground="accent"><p class="message">Clear beats clever.</p><p class="domain">ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Accent</strong>White lockup.</p></li>
+        <li><div class="piece billboard" data-ground="photo"><div class="scrim"></div><div class="subject">Own photo</div><p class="message">The work behind the screen.</p><p class="domain">ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Photo</strong>An own photo behind a dark layer. The grey area stands in for it.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <span class="label">Readability</span>
+      <h2>Seen from far away</h2>
+      <p>The same billboard, small. The message still reads. A message over the word limit is shortened, not set smaller.</p>
+      <ul class="grid two">
+        <li><div class="far"><div class="piece billboard" data-ground="dark"><p class="message">One message, seen at a glance.</p><p class="domain">ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div></div><p class="cap"><strong>At a distance</strong>Seven words is the limit.</p></li>
+        <li><div class="piece billboard" data-ground="light"><i class="measure"></i><p class="message">Clear beats clever.</p><p class="domain">ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Type height</strong>The bracket marks the capital height: 15 % of the billboard height.</p></li>
+      </ul>
+      <dl class="spec">
+        <dt>Format</dt><dd>Landscape. The template uses 3 : 1 as a stand-in. Real sizes: open.</dd>
+        <dt>Message</dt><dd>One message, at most 7 words.</dd>
+        <dt>Lockup</dt><dd>16 % of the height, with the clearspace of area 3.</dd>
+        <dt>Print values</dt><dd>CMYK and Pantone: open.</dd>
+        <dt>Fallback</dt><dd>A billboard without a photo uses the dark ground.</dd>
+        <dt>Order</dt><dd>Order of realisation: open.</dd>
+      </dl>
+    </section>
   </main>
 </body>
 </html>

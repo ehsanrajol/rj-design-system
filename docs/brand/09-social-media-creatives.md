@@ -26,7 +26,7 @@ Social media creatives are the images and videos of posts. All formats speak one
 ## Assets
 
 - content-studio `studio/public/content-system.js` (grammar), `studio/brands/rj.js` (brand), `studio/public/brand/rj-lockup-ink.svg` and `rj-lockup-white.svg`.
-- Rendered variants: `examples/brand/social.html`. This package ships no template for creatives.
+- Rendered variants: `examples/brand/social.html`. It shows the five formats and the card on four grounds, drawn to scale from the grammar. Dark as a ground for posts: `open`. This package ships no template for creatives.
 
 ## Variants
 

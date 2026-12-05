@@ -12,6 +12,7 @@ The billboard shows one message at a glance, from a distance and in a few second
 - One message per billboard.
 - Readability rule: at most 7 words in the message. Entscheidung von EOS: 7 is the smallest safe proposal, the owner has not set a value.
 - Readability rule: the message is set at least 12 % of the billboard height (type height relative to the height). Entscheidung von EOS: 12 % is a proposal, the owner has not set a value.
+- Layout: the message top left, the address bottom left, the lockup bottom right. Every measure is a share of the height: margin 14 %, type size 22 % (capital letters 15 % high), lockup 16 %.
 - The lockup is always present, with the clearspace of area 3 (2 P on every side, 0.28 × the lockup height). The value is taken from `03-logo-clearspace.md` and depends on it.
 - A photo is optional. On a photo the 3 : 1 contrast rule of area 1 applies. Stock photos and AI-generated scenes or people are not allowed.
 - Print colour values (CMYK, Pantone): `open`.
@@ -21,7 +22,7 @@ The billboard shows one message at a glance, from a distance and in a few second
 ## Assets
 
 - Template page: `examples/brand/billboard.html`, with a light, a dark and an accent ground and one photo stand-in.
-- The photo ground is a token gradient stand-in, because the package ships no photo.
+- The photo ground is a flat stand-in, because the package ships no photo.
 
 ## Variants
 

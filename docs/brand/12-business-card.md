@@ -12,7 +12,10 @@ The business card carries the identity and the contact details in print.
 - Bleed: 3 mm on every side. Background colour and images run to the bleed edge.
 - Safety zone: 5 mm inside the trim edge. No type and no mark sits outside it. Entscheidung von EOS: 5 mm is the smallest safe proposal, the owner has not set a value.
 - Front: the lockup, with the clearspace of area 3 (2 P on every side, 0.28 × the lockup height). The value is taken from `03-logo-clearspace.md` and depends on it: if that area changes, this one changes with it.
+- Front: the lockup is 12 mm high and stands top left on the safety zone. The brand period, 2.6 mm, stands bottom right on the safety zone.
 - Lockup size: at least 8 mm high, the print minimum of area 3. That minimum is a proposal until a print proof exists, so this rule is a proposal too.
+- Back: a short bar in the accent, the name in 14 pt (weight 500), the role and three contact lines in 8 pt (weight 400), all left on the safety zone. Typeface Jost.
+- A mixed card is allowed: accent front with a light back.
 - Back: name, role and contact lines from the tokens of this package. The contact values are placeholders in the template; no real person is named.
 - Colours come from the tokens: ink on light, white on dark and on the accent (area 1).
 - Print colour values (CMYK, Pantone): `open`.

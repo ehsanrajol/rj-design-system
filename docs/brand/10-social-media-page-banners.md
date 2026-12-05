@@ -11,6 +11,9 @@ Page banners are the header images of social profiles.
 - One banner template. The size is the only parameter: a new size is one new value, nothing else changes. See `examples/brand/social.html`.
 - LinkedIn cover: 1584 × 396.
 - The template has four grounds: light, dark, accent and photo. Type and ground take their colours from the tokens of this package.
+- Layout: the lockup top left, the message in two lines on the right with one uppercase line below it, the address bottom right. The profile picture covers the lower left corner, so no type stands there.
+- The second line of the message takes the highlight `#C5D1FF` on dark and photo, the accent on light and white on the accent.
+- Every measure of the template is a share of the height. The example page shows the same template in two other ratios; no platform is decided for them.
 - What exists: the LinkedIn cover is generated with `npm run cover` in content-studio. Banner 2000 × 667; all measures scale with the height.
 - What exists (`COVER`): `pad` 72, `logo` 80, `headline` in the largest step of the scale (104), `sub` 27, `subTop` 34, `domain` 24.
 - What exists: a dark base `#06091D` behind the photo and the highlight `#C5D1FF` for the second line.
