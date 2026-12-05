@@ -18,6 +18,48 @@ The palette is calm. One blue is the accent. Type size, white space and hairline
 - No gradients. Shadows only on dialogs. No radii (`--radius: 0`).
 - Brand book names on the website: ground `canvas`, surfaces `paper`, text `ink`, secondary text `muted`, lines `line`; the grounds `dark` and `night` with their own on-colours. Content values: `ink` `#17191C`, `muted` `#646970`, `canvas` `#F7F7F5`, `paper` `#FFFFFF`, `line` `#D5D6D4`, `dim` `#A3A6AA`.
 - Finding: `line` is `#D5D6D4` in content-studio and `border` is `#dedfdd` in the light theme of this package. The mapping of the brand book names to the package tokens is `open`.
+- No new hue is added. A new colour needs the decision of the owner: `open`. This area uses only tokens that exist in `tokens.json`.
+
+### Roles and text colours
+
+Rule: a text colour is allowed on a ground only if the pair is in the contrast table below. A pair that is not listed is `open` and not used.
+
+| Token | Role | Allowed text colours |
+| --- | --- | --- |
+| `bg` | Page ground | `text`, `text-secondary`, `text-tertiary`, `accent-ink`, `success`, `danger`, `warning` |
+| `surface` | Cards, panels | `text` |
+| `surface-2` | Raised area | `open` |
+| `surface-3` | Raised area, inputs | `open` (`text-tertiary` fails here in the light theme) |
+| `accent` | Fill of the primary action, active state | `accent-contrast` |
+
+### Grounds
+
+Rule: four grounds. Text on each ground follows the table above.
+
+| Ground | Tokens | Text | Fallback |
+| --- | --- | --- | --- |
+| `light` | `data-theme="light"`, ground `bg` | `text`, `text-secondary` | Without `data-theme` the dark theme applies. |
+| `dark` | default, ground `bg` | `text`, `text-secondary` | Is the fallback of all other grounds. |
+| `night` | `open`: the values are not in this package | `open` | Use `dark`. |
+| `accent` | `accent` | `accent-contrast` | Where blue is not allowed, use `surface` with `accent-ink` type. |
+
+### Contrast table
+
+Generated from `tokens.json` by `test/brand-type-colour.test.mjs`; the test fails when this table is outdated. Colours with alpha are mixed over their ground first. Ratios in WCAG 2.x, two decimals.
+
+| Pair | Threshold | Dark | Light |
+| --- | --- | --- | --- |
+| `text` on `bg` | Text 4.5:1 | 18.14 | 16.42 |
+| `text` on `surface` | Text 4.5:1 | 17.01 | 17.61 |
+| `text-secondary` on `bg` | Text 4.5:1 | 10.02 | 8.30 |
+| `text-tertiary` on `bg` | Text 4.5:1 | 6.09 | 5.16 |
+| `accent-ink` on `bg` | Text 4.5:1 | 7.50 | 9.04 |
+| `accent-contrast` on `accent` | Text 4.5:1 | 9.70 | 9.70 |
+| `success` on `bg` | Text 4.5:1 | 10.16 | 5.05 |
+| `danger` on `bg` | Text 4.5:1 | 6.77 | 6.13 |
+| `warning` on `bg` | Text 4.5:1 | 10.50 | 4.87 |
+| `text-tertiary` on `bg` | Large text 3:1 | 6.09 | 5.16 |
+| `accent-ink` on `bg` | Control 3:1 | 7.50 | 9.04 |
 
 ## Assets
 
@@ -28,7 +70,7 @@ The palette is calm. One blue is the accent. Type size, white space and hairline
 
 | Axis | Rule |
 | --- | --- |
-| Ground and colour | Light, dark, accent (white type) and photo (white type over a scrim). The ground `night` is named in the brand book; its values are not in this package: `open`. Contrast evidence per pair: `open`. |
+| Ground and colour | Light, dark, accent (white type) and photo (white type over a scrim). The ground `night` is named in the brand book; its values are not in this package: `open`. Contrast evidence: see the contrast table; pairs not in it are `open`. |
 | Topic | No colour per topic. Data series use `chart-1` to `chart-6`. Topic colours: `open`. |
 | Audience | `open`: no rule per audience. |
 | Format and size | Screen: CSS variables and JSON. Print values (CMYK, spot colour): `open`. |
@@ -48,13 +90,13 @@ Don't:
 
 ## Fallback
 
-Without `data-theme` the dark theme applies.
+Without `data-theme` the dark theme applies. The ground `night` falls back to `dark` until its values are set. The table of the grounds under Rules names the fallback per ground.
 
 ## Status
 
 `proposed`
 
-The palette is in use. It is written down here from the sources and waits for the owner's approval as part of this standard. Open: contrast evidence, the ground `night`, print values, the name mapping.
+The palette is in use. It is written down here from the sources and waits for the owner's approval as part of this standard. Open: contrast evidence for pairs outside the table, a new hue, the ground `night`, print values, the name mapping.
 
 ## Sources
 
