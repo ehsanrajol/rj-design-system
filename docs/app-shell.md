@@ -28,8 +28,8 @@ import "@ehsanrajol/rj-design-system/app-shell.css";
 ## Testvertrag
 
 - Marke: Link „RJ. <App-Name>“ zu `homeHref`.
-- Ab 1024 px: `navigation` „Hauptnavigation“, 240 px breit (`src/app-shell.css`). Reihenfolge: Marke, Hauptpunkte (mit `groups` je ein `group`), App-Wechsler, Konto, Einstellungen, Button „Abmelden“.
+- Ab 1024 px: `navigation` „Main navigation“, 240 px breit (`src/app-shell.css`). Reihenfolge: Marke, Hauptpunkte (mit `groups` je ein `group`), App-Wechsler, „Account“, „Settings“, Button „Sign out“.
 - Wechsler: `list` „Apps“ mit vier Links (EOS, Studio, Style, Learning); die eigene App trägt `aria-current="page"`.
-- Unter 1024 px: Leiste oben mit der Marke, `navigation` „Tabs“ mit den `tab: true`-Punkten (höchstens 5, „Mehr“ eingeschlossen) und Button „Mehr“ (`aria-expanded`); der Rest erscheint erst nach dem Klick.
+- Unter 1024 px: Leiste oben mit der Marke, `navigation` „Tabs“ mit den `tab: true`-Punkten (höchstens 5, „More“ eingeschlossen) und Button „More“ (`aria-expanded`); der Rest erscheint erst nach dem Klick.
 - Beide Leisten stehen immer im DOM, das CSS blendet eine aus.
 - React-Adapter: baut erst im Browser auf und bei jedem neuen `config`-Objekt neu; `config` mit `useMemo` stabil halten.

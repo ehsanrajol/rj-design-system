@@ -1,5 +1,5 @@
-/* RJ. Zusammengesetzte Bausteine (ab 1.4.0): nur Tokens aus tokens.css, keine festen Farbwerte, Radius aus --radius. Setzt components.css voraus. */
-/* Entscheidung von EOS: Der Haltepunkt 768 px steht als Zahl in @media (Breakpoint-Variablen gelten dort nicht). */
+/* RJ. Composite components (since 1.4.0): only tokens from tokens.css, no fixed colour values, radius from --radius. Requires components.css. */
+/* Entscheidung von EOS: The 768 px breakpoint is written as a number in @media (breakpoint variables do not apply there). */
 .rj-required, .rj-group, .rj-summary, .rj-form, .rj-dialog, .rj-message, .rj-table, .rj-card, .rj-tabs, .rj-menu, .rj-state, .rj-skeleton, .rj-toaster {
   box-sizing: border-box;
   font-family: var(--font-sans);
@@ -49,7 +49,7 @@
 .rj-dialog__text { margin: 0; line-height: var(--line-height-normal); }
 .rj-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); }
 
-/* Meldungen: Icon plus Text, die Farbe liegt am Rand. */
+/* Messages: icon plus text, the colour sits on the border. */
 .rj-message {
   display: flex;
   align-items: flex-start;
@@ -85,7 +85,7 @@
 }
 .rj-toast { width: 100%; max-width: 420px; background: var(--surface-3); box-shadow: var(--dialog-shadow); pointer-events: auto; }
 
-/* Tabelle: ab 768 px klassisch, darunter jede Zeile als Karte mit Spaltenname vor dem Wert. */
+/* Table: classic from 768 px, below that each row is a card with the column name before the value. */
 .rj-table-wrap { overflow-x: auto; }
 .rj-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-md); }
 .rj-table__caption { padding: var(--space-2) 0; font-size: var(--font-size-sm); font-weight: var(--font-weight-headline); text-align: left; color: var(--text-secondary); }
@@ -123,7 +123,7 @@
 .rj-card__title { margin: 0; font-size: var(--font-size-lg); font-weight: var(--font-weight-headline); line-height: var(--line-height-tight); }
 .rj-card__footer { padding-top: var(--space-3); border-top: 1px solid var(--border); }
 
-/* Tabs: der aktive Tab trägt zusätzlich einen Balken, nicht nur Farbe. */
+/* Tabs: the active tab also carries a bar, not colour alone. */
 .rj-tablist { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border-strong); }
 .rj-tab {
   min-height: var(--target-min);
@@ -142,7 +142,7 @@
 .rj-tab:focus-visible, .rj-tabpanel:focus-visible { outline: var(--focus-ring); outline-offset: calc(var(--focus-offset) * -1); }
 .rj-tabpanel { padding: var(--space-4) 0; }
 
-/* Menü */
+/* Menu */
 .rj-menu { position: relative; display: inline-block; }
 .rj-menu__list {
   position: absolute;
@@ -171,7 +171,7 @@
 .rj-menu__item:focus-visible { outline: var(--focus-ring); outline-offset: calc(var(--focus-offset) * -1); background: var(--surface-2); }
 .rj-menu__item[disabled] { color: var(--text-tertiary); cursor: not-allowed; }
 
-/* Zustände */
+/* States */
 .rj-skeleton { display: flex; flex-direction: column; gap: var(--space-2); }
 .rj-skeleton__line { display: block; height: 14px; background: var(--surface-3); animation: rj-pulse 1.4s ease-in-out infinite; }
 .rj-skeleton__line:last-of-type { width: 60%; }

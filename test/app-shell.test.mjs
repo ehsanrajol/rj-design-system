@@ -51,14 +51,14 @@ test("maximal fünf Tabs", () => {
     assert.ok(entries.length <= 5, `${n}: ${entries.length}`);
     const reachable = tabs.all().filter((x) => x.tag === "a").map((x) => x.attrs["data-key"]);
     for (const it of items(n)) assert.ok(reachable.includes(it.key), `${n}: ${it.key}`);
-    // 1.2.0 (Standard): „Mehr“ steht immer da, weil Wechsler, Konto, Einstellungen und Abmelden dort liegen.
+    // 1.2.0 (standard): "More" is always there, because switcher, account, settings and sign out live there.
     assert.equal(part(tabs, "more").length, 1);
   }
 });
 
 test("vier App-Ziele", () => {
   const expected = ["https://os.ehsanrajol.com", "https://studio.ehsanrajol.com", "https://style.ehsanrajol.com", "https://learning.ehsanrajol.com"];
-  // 1.2.0 (Standard): Logo-Kachel plus Name; der Wechsler steht in der Seitenleiste und unter „Mehr“.
+  // 1.2.0 (standard): logo tile plus name; the switcher sits in the sidebar and under "More".
   const apps = (root) => part(sidebar(root), "app").map((a) => [a.children.at(-1).textContent, a.attrs.href]);
   assert.deepEqual(apps(make().element), [["EOS", expected[0]], ["Studio", expected[1]], ["Style", expected[2]], ["Learning", expected[3]]]);
   assert.deepEqual(apps(make({ apps: [{ key: "x", label: "X", href: "https://evil.example" }] }).element).map((a) => a[1]), expected);
@@ -105,7 +105,7 @@ test("React-Parität", () => {
 
 test("README-Testvertrag", () => {
   const source = read("src/app-shell.js");
-  const names = ["Hauptnavigation", "Tabs", "Apps", "Mehr", "Konto", "Einstellungen", "Abmelden"];
+  const names = ["Main navigation", "Tabs", "Apps", "More", "Account", "Settings", "Sign out"];
   const section = (md, heading) => {
     const start = md.indexOf(`${heading} Testvertrag\n`);
     assert.ok(start >= 0, `${heading} Testvertrag`);
@@ -123,6 +123,29 @@ test("README-Testvertrag", () => {
   }
   // Entscheidung von EOS: „240 px“ wird gegen das CSS geprüft, die Zahl steht nicht im Quelltext der Shell.
   assert.ok(read("src/app-shell.css").includes("--rj-shell-sidebar-width: 240px"));
+});
+
+test("layout and shell keep structure", () => {
+  const root = make({ onAccount() {} }).element;
+  // Roles, classes and data parts are unchanged; only the visible texts and ARIA labels are English.
+  assert.equal(root.attrs.class, "rj-shell");
+  assert.equal(sidebar(root).tag, "nav");
+  assert.equal(sidebar(root).attrs["aria-label"], "Main navigation");
+  assert.equal(root.all().find((n) => n.attrs.class === "rj-shell__tabs").attrs["aria-label"], "Tabs");
+  assert.deepEqual(part(sidebar(root), "signout")[0].children.at(-1).textContent, "Sign out");
+  assert.equal(part(sidebar(root), "settings")[0].children.at(-1).textContent, "Settings");
+  assert.equal(part(sidebar(root), "account")[0].children.at(-1).textContent, "Account");
+  assert.equal(part(root, "more")[0].children.at(-1).textContent, "More");
+  // Rejections are unchanged.
+  assert.throws(() => createAppShell({ onSignOut() {} }, { document: doc }), /RJ AppShell: config\.items/);
+});
+
+test("deprecated alias still works", () => {
+  // No alias is needed: docs/migration-2.0.md (Entscheidung von EOS, line 7) records that no German public identifier existed,
+  // so every export stays under its name. Assert that the documented names still resolve.
+  assert.equal(typeof createAppShell, "function");
+  assert.equal(typeof createAppShellComponent, "function");
+  assert.equal(APP_TARGETS.length, 4);
 });
 
 test("Paket", () => {

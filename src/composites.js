@@ -1,7 +1,8 @@
-// RJ. Zusammengesetzte Bausteine (ab 1.4.0): Pflichtmarke, Feldgruppe, Fehlerzusammenfassung, Formular, Dialog, Bestätigungsdialog,
-// Toast, Inline-Meldung, Tabelle, Karte, Tabs, Menü, Skeleton, Leer- und Fehlerzustand. Stil: composites.css (zusammen mit components.css).
-// Gleiche Regeln wie components.js: Config wird geprüft (TypeError "RJ <Baustein>: ..."), Rückgabe { element, destroy(), ... }.
-// Entscheidung von EOS: Eigene Datei statt Erweiterung von components.js, damit die Exporte der Version 1.3.0 unverändert bleiben.
+// RJ. Composite components (since 1.4.0): required mark, field group, error summary, form, dialog, confirm dialog,
+// toast, inline message, table, card, tabs, menu, skeleton, empty and error state. Style: composites.css (together with components.css).
+// Same rules as components.js: the config is checked (TypeError "RJ <Component>: ..."), the return value is { element, destroy(), ... }.
+// Entscheidung von EOS: Separate file instead of extending components.js, so the exports of version 1.3.0 stay unchanged.
+// Entscheidung von EOS: Default texts are English; TypeError messages stay as they are (same rejection as dom.js and the frozen component tests).
 import { dom, failure, requireConfig, requireFunction, requireOneOf, requireText, isText } from "./dom.js";
 import { createButton, createIconButton } from "./components.js";
 import { createIcon } from "./icons.js";
@@ -15,14 +16,14 @@ const focus = (node) => {
 };
 const tagOf = (n) => String(n.tag || n.tagName || "").toLowerCase();
 
-// Text oder Element als Inhalt; alles andere ist ein Konfigurationsfehler.
+// Text or element as content; anything else is a configuration error.
 function requireContent(component, config, field) {
   const v = config[field];
   if (v !== undefined && !isText(v) && !isNode(v)) throw failure(component, `config.${field} muss ein Text oder ein Element sein`);
 }
 const content = (d, v) => (isText(v) ? d.text("div", {}, v) : v);
 
-// Fokussierbare Nachfahren in Dokumentreihenfolge (ohne hidden, disabled und tabindex -1); läuft über children, damit es ohne querySelectorAll geht.
+// Focusable descendants in document order (without hidden, disabled and tabindex -1); walks children, so it works without querySelectorAll.
 function focusables(root) {
   const out = [];
   const walk = (node) => {
@@ -39,16 +40,16 @@ function focusables(root) {
   return out;
 }
 
-// ---- Formular -------------------------------------------------------------------------------------------------------------------
+// ---- Form -----------------------------------------------------------------------------------------------------------------------
 
 export function createRequiredMark(options = {}) {
   const d = dom("RequiredMark", options);
   const element = d.el("span", { class: "rj-required" },
-    [d.text("span", { "aria-hidden": "true" }, " *"), d.text("span", { class: "rj-visually-hidden" }, " (Pflichtfeld)")]);
+    [d.text("span", { "aria-hidden": "true" }, " *"), d.text("span", { class: "rj-visually-hidden" }, " (required)")]);
   return { element, destroy: d.destroy };
 }
 
-// Feldgruppe: fieldset mit legend (z. B. für Radios). fields = Bausteine mit element oder Elemente.
+// Field group: fieldset with legend (e.g. for radios). fields = components with an element, or elements.
 export function createFieldGroup(config, options = {}) {
   requireConfig("FieldGroup", config);
   requireText("FieldGroup", config, "id");
@@ -69,10 +70,10 @@ export function createErrorSummary(config = {}, options = {}) {
   const d = dom("ErrorSummary", options);
   const list = d.el("ul", { class: "rj-summary__list" });
   const element = d.el("div", { class: "rj-summary", role: "alert", tabindex: "-1", hidden: true },
-    [d.text("p", { class: "rj-summary__title" }, config.title || "Bitte prüfen Sie Ihre Eingaben:"), list]);
+    [d.text("p", { class: "rj-summary__title" }, config.title || "Please check your input:"), list]);
   const api = {
     element,
-    // items: { control, label?, message }. Der Link springt zum Feld.
+    // items: { control, label?, message }. The link jumps to the field.
     show(items) {
       const links = items.map((item) => {
         const id = item.control.getAttribute("id");
@@ -97,8 +98,8 @@ export function createErrorSummary(config = {}, options = {}) {
 
 const valueOf = (control) => (control.getAttribute("type") === "checkbox" || control.getAttribute("type") === "radio" ? control.checked === true : (control.value ?? ""));
 
-// Formular: Felder (createField/createChoice) mit Regeln. Fehler am Feld (aria-invalid, aria-describedby über setError), Zusammenfassung oben,
-// Fokus auf das erste fehlerhafte Feld. fields: [{ name, field, rules?, required?, label? }]; Regeln aus validation.js (rules.email() …).
+// Form: fields (createField/createChoice) with rules. Error on the field (aria-invalid, aria-describedby via setError), summary on top,
+// focus on the first invalid field. fields: [{ name, field, rules?, required?, label? }]; rules from validation.js (rules.email() …).
 export function createForm(config, options = {}) {
   requireConfig("Form", config);
   if (!Array.isArray(config.fields) || config.fields.length === 0) throw failure("Form", "config.fields muss eine nicht leere Liste sein");
@@ -153,8 +154,8 @@ export function createForm(config, options = {}) {
 
 // ---- Dialog ---------------------------------------------------------------------------------------------------------------------
 
-// Modaler Dialog: Fokusfalle, Escape, Klick auf den Hintergrund und Schließen-Schaltfläche schließen, der Fokus kehrt zurück.
-// Entscheidung von EOS: Hintergrund wird nicht inert gesetzt und die Seite nicht gesperrt (das Modul kennt das Seitenlayout nicht); aria-modal und die Fokusfalle genügen.
+// Modal dialog: focus trap; Escape, a click on the backdrop and the close button close it, and focus returns.
+// Entscheidung von EOS: The background is not made inert and the page is not locked (the module does not know the page layout); aria-modal and the focus trap suffice.
 export function createDialog(config, options = {}) {
   requireConfig("Dialog", config);
   requireText("Dialog", config, "id");
@@ -167,7 +168,7 @@ export function createDialog(config, options = {}) {
   requireFunction("Dialog", config, "onClose");
   const d = dom("Dialog", options);
   const doc = d.doc;
-  const closeButton = createIconButton({ label: config.closeLabel || "Schließen", icon: "close", onClick: () => api.close() }, { document: doc });
+  const closeButton = createIconButton({ label: config.closeLabel || "Close", icon: "close", onClick: () => api.close() }, { document: doc });
   const body = d.el("div", { class: "rj-dialog__body" }, [content(d, config.content)]);
   const footer = config.actions && config.actions.length ? d.el("div", { class: "rj-dialog__footer" }, config.actions) : null;
   const panel = d.el("div", {
@@ -235,7 +236,7 @@ export function createDialog(config, options = {}) {
   return api;
 }
 
-// Bestätigungsdialog (role alertdialog). Bei tone danger liegt der Fokus zuerst auf „Abbrechen“. Abbrechen, Escape, Hintergrund und X rufen onCancel.
+// Confirm dialog (role alertdialog). With tone danger, focus starts on "Cancel". Cancel, Escape, backdrop and X call onCancel.
 export function createConfirmDialog(config, options = {}) {
   requireConfig("ConfirmDialog", config);
   requireText("ConfirmDialog", config, "id");
@@ -247,9 +248,9 @@ export function createConfirmDialog(config, options = {}) {
   requireFunction("ConfirmDialog", config, "onCancel");
   const d = dom("ConfirmDialog", options);
   let confirmed = false;
-  const cancelButton = createButton({ label: config.cancelLabel || "Abbrechen", variant: "secondary", onClick: () => dialog.close() }, { document: d.doc });
+  const cancelButton = createButton({ label: config.cancelLabel || "Cancel", variant: "secondary", onClick: () => dialog.close() }, { document: d.doc });
   const confirmButton = createButton({
-    label: config.confirmLabel || "Bestätigen", variant: tone,
+    label: config.confirmLabel || "Confirm", variant: tone,
     onClick: () => {
       confirmed = true;
       dialog.close();
@@ -279,13 +280,13 @@ export function createConfirmDialog(config, options = {}) {
   };
 }
 
-// ---- Meldungen ------------------------------------------------------------------------------------------------------------------
+// ---- Messages -------------------------------------------------------------------------------------------------------------------
 
 const MESSAGE_TONES = Object.freeze(["success", "warning", "error", "info"]);
 const TONE_ICON = Object.freeze({ success: "check", warning: "alert", error: "alert", info: "info" });
 const TONE_ROLE = Object.freeze({ success: "status", info: "status", warning: "alert", error: "alert" });
 
-// Gemeinsamer Aufbau: Icon (dekorativ) plus Text, nie nur Farbe. Erfolg und Info melden sich als status, Warnung und Fehler als alert.
+// Shared structure: icon (decorative) plus text, never colour alone. Success and info announce as status, warning and error as alert.
 function messageBox(component, d, config, className) {
   requireConfig(component, config);
   requireText(component, config, "message");
@@ -303,8 +304,8 @@ export function createInlineMessage(config, options = {}) {
   return { element: box.element, destroy: d.destroy };
 }
 
-// Toast: schließbar. Entscheidung von EOS: Erfolg und Info schließen nach 6000 ms (duration, 0 = bleibt), Warnung und Fehler bleiben bis zum Schließen (WCAG 2.2.1);
-// der Zeitgeber pausiert bei Hover und Fokus. options.setTimeout und options.clearTimeout sind für Tests ersetzbar.
+// Toast: dismissible. Entscheidung von EOS: success and info close after 6000 ms (duration, 0 = stays), warning and error stay until dismissed (WCAG 2.2.1);
+// the timer pauses on hover and focus. options.setTimeout and options.clearTimeout can be replaced in tests.
 export function createToast(config, options = {}) {
   const d = dom("Toast", options);
   const box = messageBox("Toast", d, config, "rj-toast");
@@ -315,7 +316,7 @@ export function createToast(config, options = {}) {
   const clear = options.clearTimeout || globalThis.clearTimeout;
   const duration = config.duration === undefined ? (box.tone === "success" || box.tone === "info" ? 6000 : 0) : config.duration;
   const { element } = box;
-  const closeButton = createIconButton({ label: config.dismissLabel || "Meldung schließen", icon: "close", onClick: () => api.close() }, { document: d.doc });
+  const closeButton = createIconButton({ label: config.dismissLabel || "Dismiss message", icon: "close", onClick: () => api.close() }, { document: d.doc });
   element.append(closeButton.element);
   let timer = null;
   let closed = false;
@@ -348,12 +349,12 @@ export function createToast(config, options = {}) {
   return api;
 }
 
-// Toaster: fester Bereich für Toasts. Der Bereich ist eine Region mit Namen; jeder Toast trägt seine Rolle selbst.
+// Toaster: fixed area for toasts. The area is a named region; each toast carries its own role.
 export function createToaster(config = {}, options = {}) {
   requireConfig("Toaster", config);
   if (config.label !== undefined) requireText("Toaster", config, "label");
   const d = dom("Toaster", options);
-  const element = d.el("div", { class: "rj-toaster", role: "region", "aria-label": config.label || "Meldungen" });
+  const element = d.el("div", { class: "rj-toaster", role: "region", "aria-label": config.label || "Messages" });
   const toasts = new Set();
   return {
     element,
@@ -381,17 +382,17 @@ export function createToaster(config = {}, options = {}) {
   };
 }
 
-// ---- Tabelle, Karte, Tabs, Menü -------------------------------------------------------------------------------------------------
+// ---- Table, card, tabs, menu ----------------------------------------------------------------------------------------------------
 
 const collator = new Intl.Collator("de", { numeric: true, sensitivity: "base" });
 const compare = (a, b) => {
   const missing = (v) => v === undefined || v === null || v === "";
-  if (missing(a) || missing(b)) return missing(a) - missing(b); // Leere Werte stehen aufsteigend am Ende.
+  if (missing(a) || missing(b)) return missing(a) - missing(b); // Empty values sort to the end.
   return typeof a === "number" && typeof b === "number" ? a - b : collator.compare(String(a), String(b));
 };
 
-// Tabelle: Spalten { key, label, sortable, format(value, row) }. Sortierung läuft in der Tabelle, onSort({ key, direction }) meldet sie.
-// Entscheidung von EOS: Mobil (unter 768 px) wird jede Zeile per CSS zur Karte; jede Zelle trägt data-label mit dem Spaltennamen.
+// Table: columns { key, label, sortable, format(value, row) }. Sorting runs inside the table, onSort({ key, direction }) reports it.
+// Entscheidung von EOS: On mobile (below 768 px) CSS turns each row into a card; each cell carries data-label with the column name.
 export function createTable(config, options = {}) {
   requireConfig("Table", config);
   requireText("Table", config, "caption");
@@ -430,7 +431,7 @@ export function createTable(config, options = {}) {
     let shown = rows;
     if (sort) shown = [...rows].sort((a, b) => (sort.direction === "asc" ? 1 : -1) * compare(a[sort.key], b[sort.key]));
     if (shown.length === 0) {
-      tbody.replaceChildren(d.el("tr", { class: "rj-table__empty" }, [d.text("td", { colspan: String(columns.length) }, config.emptyText || "Keine Einträge.")]));
+      tbody.replaceChildren(d.el("tr", { class: "rj-table__empty" }, [d.text("td", { colspan: String(columns.length) }, config.emptyText || "No entries.")]));
       return;
     }
     tbody.replaceChildren(...shown.map((row) => d.el("tr", {}, columns.map((c) => {
@@ -474,7 +475,7 @@ export function createCard(config, options = {}) {
   return { element, destroy: d.destroy };
 }
 
-// Tabs mit automatischer Aktivierung: Pfeil links und rechts (umlaufend), Home, Ende; nur der aktive Tab ist per Tab-Taste erreichbar.
+// Tabs with automatic activation: arrow left and right (wrapping), Home, End; only the active tab is reachable with the Tab key.
 export function createTabs(config, options = {}) {
   requireConfig("Tabs", config);
   requireText("Tabs", config, "id");
@@ -528,7 +529,7 @@ export function createTabs(config, options = {}) {
   return api;
 }
 
-// Menü (Menüschaltfläche): Pfeiltasten, Home, Ende, Escape (Fokus zurück), Tab und Klick daneben schließen. Eintrag: { key, label, disabled, onSelect }.
+// Menu (menu button): arrow keys, Home, End, Escape (focus returns), Tab and a click outside close it. Item: { key, label, disabled, onSelect }.
 export function createMenu(config, options = {}) {
   requireConfig("Menu", config);
   requireText("Menu", config, "id");
@@ -608,9 +609,9 @@ export function createMenu(config, options = {}) {
   return api;
 }
 
-// ---- Zustände -------------------------------------------------------------------------------------------------------------------
+// ---- States ---------------------------------------------------------------------------------------------------------------------
 
-// Ladezustand: Platzhalterzeilen (dekorativ) plus Text für Screenreader. Entscheidung von EOS: die Animation ist ein ruhiger Puls, bei reduzierter Bewegung steht sie still.
+// Loading state: placeholder lines (decorative) plus text for screen readers. Entscheidung von EOS: the animation is a calm pulse and stands still with reduced motion.
 export function createSkeleton(config = {}, options = {}) {
   requireConfig("Skeleton", config);
   const lines = config.lines === undefined ? 3 : config.lines;
@@ -618,7 +619,7 @@ export function createSkeleton(config = {}, options = {}) {
   if (config.label !== undefined) requireText("Skeleton", config, "label");
   const d = dom("Skeleton", options);
   const bars = Array.from({ length: lines }, () => d.el("span", { class: "rj-skeleton__line", "aria-hidden": "true" }));
-  const element = d.el("div", { class: "rj-skeleton", role: "status", "aria-busy": "true" }, [...bars, d.text("span", { class: "rj-visually-hidden" }, config.label || "Wird geladen …")]);
+  const element = d.el("div", { class: "rj-skeleton", role: "status", "aria-busy": "true" }, [...bars, d.text("span", { class: "rj-visually-hidden" }, config.label || "Loading …")]);
   return { element, destroy: d.destroy };
 }
 
@@ -633,16 +634,16 @@ export function createEmptyState(config, options = {}) {
   return { element, destroy: d.destroy };
 }
 
-// Fehlerzustand: meldet sich als alert; mit onRetry erscheint „Erneut versuchen“.
+// Error state: announces as alert; with onRetry a "Try again" button appears.
 export function createErrorState(config = {}, options = {}) {
   requireConfig("ErrorState", config);
   for (const f of ["title", "text", "retryLabel"]) if (config[f] !== undefined) requireText("ErrorState", config, f);
   requireFunction("ErrorState", config, "onRetry");
   const d = dom("ErrorState", options);
-  const retry = config.onRetry ? createButton({ label: config.retryLabel || "Erneut versuchen", variant: "secondary", onClick: () => config.onRetry() }, { document: d.doc }) : null;
+  const retry = config.onRetry ? createButton({ label: config.retryLabel || "Try again", variant: "secondary", onClick: () => config.onRetry() }, { document: d.doc }) : null;
   const element = d.el("div", { class: "rj-state rj-state--error", role: "alert" }, [
-    d.text("p", { class: "rj-state__title" }, config.title || "Das hat nicht geklappt"),
-    d.text("p", { class: "rj-state__text" }, config.text || "Die Daten konnten nicht geladen werden. Bitte versuchen Sie es erneut."),
+    d.text("p", { class: "rj-state__title" }, config.title || "Something went wrong"),
+    d.text("p", { class: "rj-state__text" }, config.text || "The data could not be loaded. Please try again."),
     retry && retry.element,
   ]);
   return { element, retry, destroy() {

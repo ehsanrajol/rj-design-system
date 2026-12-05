@@ -56,6 +56,29 @@ test("Aufbau: jedes Muster rendert die erwarteten Rollen, Überschrift und Aktio
   assert.deepEqual(Object.values(lx.PAGE_WIDTHS), [320, 390, 768, 1024, 1440]);
 });
 
+test("layout and shell keep structure", () => {
+  const o = fresh();
+  // Roles, classes and data attributes are unchanged; the en label table stays English, the de table stays as German localization.
+  const footer = lx.createFooter({ version: "1.5.0", language: "en" }, o);
+  assert.equal(footer.element.getAttribute("role"), "contentinfo");
+  assert.equal(footer.element.getAttribute("class"), "rj-footer");
+  assert.match(text(footer.element), /Legal notice.*Privacy.*Version 1\.5\.0/);
+  const page = lx.createPage({ title: "x", width: "md", footer: footer.element }, o);
+  assert.equal(page.element.getAttribute("class"), "rj-page");
+  assert.equal(page.element.getAttribute("data-width"), "md");
+  assert.deepEqual([byRole(page.element, "banner").length, byTag(page.element, "main").length, byRole(page.element, "contentinfo").length], [1, 1, 1]);
+  assert.equal(text(lx.createAccountMenu({ onSettings() {}, onSignOut() {}, language: "en" }, o).element.children[0]), "Account");
+  assert.match(text(lx.createListDetail({ title: "x", list: el("ul"), language: "en" }, o).detailPane), /Select an entry from the list/);
+});
+
+test("deprecated alias still works", () => {
+  // No alias is needed: docs/migration-2.0.md (Entscheidung von EOS, line 7) records that no German public identifier existed.
+  // Assert that every documented layout export still resolves under its name.
+  const names = ["PAGE_WIDTHS", "THEMES", "createPageHeader", "createSection", "createPage", "createFormPage", "createListDetail", "createFooter",
+    "createAccountMenu", "createThemeToggle", "createLanguageSwitch", "createSettingsPage"];
+  for (const name of names) assert.ok(name in lx, name);
+});
+
 test("Aufbau: ungültige Config wirft TypeError mit Baustein und Feld", () => {
   const o = fresh();
   assert.throws(() => lx.createPage({ width: "huge" }, o), /RJ Page: config\.width/);
