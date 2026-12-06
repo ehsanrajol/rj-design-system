@@ -1,0 +1,218 @@
+[
+  {
+    "id": "required-mark",
+    "kind": "composite",
+    "purpose": "Marks a field or group as required: a visible asterisk plus a visually hidden word for screen readers.",
+    "api": {
+      "props": ["options.document (optional document for tests)"],
+      "attributes": ["class rj-required on the span", "aria-hidden true on the asterisk"],
+      "slots": [],
+      "events": []
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Always renders the asterisk and the hidden word \"(required)\"." },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none (inline span)", "name": "hidden text \"(required)\"; the asterisk is aria-hidden", "keyboard": "not focusable, no keyboard interaction" },
+    "do": ["Append it to a label or legend, or let createForm and createFieldGroup add it with required: true."],
+    "dont": ["Do not rely on the asterisk alone; the hidden word carries the meaning for assistive technology."],
+    "uxWriting": "Mark required fields, not optional ones; the hidden word stays \"(required)\".",
+    "since": "2.1.0"
+  },
+  {
+    "id": "field-group",
+    "kind": "composite",
+    "purpose": "Groups related controls such as radios in a fieldset with a legend, optional help text and a required mark.",
+    "api": {
+      "props": ["id (text, required)", "legend (text, required)", "fields (list of components or elements, required)", "help (text)", "required (boolean)"],
+      "attributes": ["fieldset class rj-group with the given id", "aria-describedby points to the help text when help is set"],
+      "slots": ["fields: components with an element, or plain elements"],
+      "events": []
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Legend, optional help text, then the fields in the given order." },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "The fieldset itself is not focusable; focus belongs to the controls inside." },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "Errors are shown by the fields inside and by the form summary." },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "group (native fieldset)", "name": "the legend text", "keyboard": "Tab moves through the controls inside in document order; the group adds no keys" },
+    "do": ["Use it for radios and checkboxes that answer one question.", "Give the legend as a short question or noun."],
+    "dont": ["Do not use it for a single control; use a field with a label.", "Do not leave the legend empty."],
+    "uxWriting": "Write the legend as a short noun phrase or question without a trailing colon; help text is one sentence.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "error-summary",
+    "kind": "composite",
+    "purpose": "Lists all form errors at the top of a form; each entry is a link that moves focus to the field.",
+    "api": {
+      "props": ["title (text, default \"Please check your input:\")"],
+      "attributes": ["class rj-summary, tabindex -1, hidden until show() is called with items"],
+      "slots": [],
+      "events": ["show(items) with { control, label?, message } entries", "hide()", "click on an entry focuses its control"]
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Hidden and empty until errors exist." },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": true, "notes": "Entries are links; activating one moves focus to the field. The container has tabindex -1." },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": true, "notes": "Visible with one entry per error; show() with an empty list keeps it hidden." },
+      "empty": { "applies": true, "notes": "No entries: the element stays hidden." },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "alert", "name": "the title text", "keyboard": "Tab reaches each link; Enter on a link focuses the field with the error" },
+    "do": ["Show it above the form and list every error once.", "Start each message with the field label."],
+    "dont": ["Do not hide errors that are only visible on the fields.", "Do not use it for a single inline hint; use an inline message."],
+    "uxWriting": "Say what is wrong and how to fix it in plain words, without blame and without codes.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "form",
+    "kind": "composite",
+    "purpose": "Validates fields with rules on submit, shows the error summary, focuses the first invalid field and reports the values.",
+    "api": {
+      "props": ["fields (non-empty list of { name, field, rules?, required?, label? }, required)", "onSubmit(values, event) (function, required)", "submitLabel (text)", "summaryTitle (text)", "id (text)"],
+      "attributes": ["form class rj-form with novalidate", "aria-required true on required controls"],
+      "slots": ["fields: Field or Choice components created with createField or createChoice"],
+      "events": ["submit: onSubmit runs only when every rule passes", "validate() returns true or false", "values() returns the current values by name"]
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Summary hidden, fields without errors." },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": true, "notes": "After a failed submit, focus moves to the first invalid control." },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": true, "notes": "Each invalid field shows its message (aria-invalid) and the summary lists all of them." },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": true, "notes": "Summary hidden and onSubmit called with the values." }
+    },
+    "accessibility": { "role": "form (native form element)", "name": "set through the id and a visible heading of the page", "keyboard": "Tab moves through fields; Enter in a field submits; after a failed submit focus is on the first invalid field" },
+    "do": ["Use rules from validation.js and required: true for required fields.", "Keep the submit label a verb."],
+    "dont": ["Do not rely on browser validation; the form is novalidate.", "Do not clear user input after an error."],
+    "uxWriting": "Label buttons with a verb (\"Save\", \"Send\"); error texts explain the fix.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "dialog",
+    "kind": "composite",
+    "purpose": "Modal dialog with title, content, optional actions and a close button; traps focus and returns it on close.",
+    "api": {
+      "props": ["id (text, required)", "title (text, required)", "content (text or element)", "role (dialog or alertdialog, default dialog)", "closeLabel (text, default \"Close\")", "actions (list of elements)", "initialFocus (element)", "describedBy (id)", "open (boolean)", "onClose (function, required)"],
+      "attributes": ["aria-modal true", "aria-labelledby points to the title", "tabindex -1 on the panel", "hidden on the overlay while closed"],
+      "slots": ["content: body text or element", "actions: footer buttons"],
+      "events": ["open()", "close() calls onClose", "Escape closes", "click on the backdrop closes", "isOpen reports the state"]
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Closed and hidden until open() or open: true." },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": true, "notes": "On open, focus goes to initialFocus, else the first focusable element, else the panel; Tab and Shift+Tab stay inside; on close focus returns to the previous element." },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": true, "notes": "The dialog has no disabled state; buttons passed in actions can be disabled by the caller, and disabled controls are skipped by the focus trap." },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": true, "notes": "Errors belong in the content, for example an error summary or inline message; the dialog stays open until the user closes it." },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "dialog (or alertdialog)", "name": "the title text through aria-labelledby", "keyboard": "Escape closes; Tab and Shift+Tab cycle inside; focus moves in on open and back to the trigger on close" },
+    "do": ["Give it a short title and a clear way out.", "Set initialFocus on the safest control when an action is destructive."],
+    "dont": ["Do not stack dialogs.", "Do not use it for messages that need no decision; use a toast or inline message."],
+    "uxWriting": "The title names the task; the close button is labelled \"Close\" unless a clearer word exists.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "confirm-dialog",
+    "kind": "composite",
+    "purpose": "Asks for a decision before an action: an alertdialog with a message, a cancel button and a confirm button.",
+    "api": {
+      "props": ["id (text, required)", "title (text, required)", "message (text, required)", "tone (primary or danger, default primary)", "confirmLabel (text, default \"Confirm\")", "cancelLabel (text, default \"Cancel\")", "open (boolean)", "onConfirm (function, required)", "onCancel (function, required)"],
+      "attributes": ["role alertdialog", "aria-describedby points to the message", "aria-modal true"],
+      "slots": [],
+      "events": ["onConfirm after the confirm button", "onCancel after Cancel, Escape, backdrop or the close button", "open() and close() as in dialog"]
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Closed until opened; confirm and cancel buttons in the footer." },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": true, "notes": "With tone danger, focus starts on Cancel; otherwise on Confirm. Focus is trapped and returns to the trigger on close." },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": true, "notes": "The dialog has no disabled state; the exposed confirmButton and cancelButton can be disabled by the caller." },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": true, "notes": "Tone danger marks a destructive or irreversible action with the danger button style." },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "alertdialog", "name": "the title text through aria-labelledby", "keyboard": "Escape cancels; Tab and Shift+Tab cycle between the buttons; focus starts on Cancel for danger and returns to the trigger on close" },
+    "do": ["Name the action in the confirm label (\"Delete project\").", "Use tone danger for deletions."],
+    "dont": ["Do not use \"Yes\" and \"No\" as labels.", "Do not ask for confirmation of harmless actions."],
+    "uxWriting": "State the consequence in one sentence; button labels repeat the action verb.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "inline-message",
+    "kind": "composite",
+    "purpose": "Shows a message in the page flow with an icon and text for success, warning, error or info.",
+    "api": {
+      "props": ["message (text, required)", "title (text)", "tone (success, warning, error or info, default info)"],
+      "attributes": ["class rj-inline rj-message--tone", "role status for success and info, alert for warning and error"],
+      "slots": [],
+      "events": []
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Icon, optional title and message." },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": true, "notes": "Tone error uses role alert and the alert icon." },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": true, "notes": "Tone success uses role status and the check icon." }
+    },
+    "accessibility": { "role": "status (success, info) or alert (warning, error)", "name": "the visible title and message text; the icon is decorative", "keyboard": "not focusable, no keyboard interaction" },
+    "do": ["Place it next to the content it explains.", "Always give the message as text; the icon supports it."],
+    "dont": ["Do not convey the tone by colour alone.", "Do not use it for transient confirmations; use a toast."],
+    "uxWriting": "One or two short sentences; say what happened and what to do next.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "toast",
+    "kind": "composite",
+    "purpose": "Short, dismissible message that appears over the page; success and info close by themselves, warning and error stay.",
+    "api": {
+      "props": ["message (text, required)", "title (text)", "tone (success, warning, error or info, default info)", "duration (milliseconds from 0; default 6000 for success and info, 0 for warning and error; 0 stays)", "dismissLabel (text, default \"Dismiss message\")", "onClose (function, required)", "options.setTimeout and options.clearTimeout (replaceable in tests)"],
+      "attributes": ["class rj-toast rj-message--tone", "role status for success and info, alert for warning and error"],
+      "slots": [],
+      "events": ["close() removes the toast and calls onClose", "mouseenter and focusin pause the timer", "mouseleave and focusout restart it"]
+    },
+    "states": {
+      "default": { "applies": true, "notes": "Visible with the dismiss button; the timer runs when the duration is above 0." },
+      "hover": { "applies": true, "notes": "Hover pauses the auto-close timer." },
+      "focus": { "applies": true, "notes": "Focus inside pauses the timer; the dismiss button is reachable with Tab." },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": true, "notes": "Tone error uses role alert and stays until dismissed (WCAG 2.2.1)." },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": true, "notes": "Tone success uses role status and closes after the default duration." }
+    },
+    "accessibility": { "role": "status (success, info) or alert (warning, error)", "name": "the visible title and message text; the dismiss button is named by dismissLabel", "keyboard": "Tab reaches the dismiss button; Enter or Space dismisses" },
+    "do": ["Use it for feedback that needs no decision.", "Keep warnings and errors until the user dismisses them."],
+    "dont": ["Do not put required actions or long text in a toast.", "Do not shorten the duration of success messages below reading time."],
+    "uxWriting": "One short sentence in the past tense for success (\"Project saved\"); errors say what to do.",
+    "since": "2.1.0"
+  }
+]

@@ -62,3 +62,62 @@ test("ai exports resolvable", () => {
   assert.equal(pkg.exports["./ai/*"], "./ai/*");
   assert.ok(pkg.files.includes("ai/"));
 });
+
+// EHS-2454: metadata of the form and dialog composites.
+const composites = items.filter((i) => i.kind === "composite");
+const byId = (id) => composites.find((i) => i.id === id);
+
+test("composites A metadata complete", () => {
+  assert.equal(composites.length, 8);
+  for (const item of composites) {
+    assert.deepEqual(validateItem(item), [], item.id);
+    for (const name of ["role", "name", "keyboard"]) assert.ok(item.accessibility[name].trim() !== "", `${item.id} ${name}`);
+  }
+  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+  for (const id of ["dialog", "confirm-dialog"]) {
+    assert.match(byId(id).accessibility.keyboard, /Escape/);
+    assert.match(byId(id).accessibility.keyboard, /focus/i);
+  }
+});
+
+test("dialog states documented", () => {
+  for (const id of ["dialog", "confirm-dialog"]) {
+    const { states } = byId(id);
+    for (const name of ["focus", "error"]) assert.ok(states[name].applies && states[name].notes.trim() !== "", `${id} ${name}`);
+    const other = [states.disabled, states.loading].find((s) => s.applies && s.notes.trim() !== "");
+    assert.ok(other, `${id} disabled or loading`);
+  }
+});
+
+test("composites reject incomplete metadata", () => {
+  const { keyboard, ...accessibility } = byId("dialog").accessibility;
+  assert.deepEqual(validateItem({ ...byId("dialog"), accessibility }), ['meta item dialog: missing or empty "accessibility.keyboard"']);
+});
+
+test("composites export coverage", () => {
+  const source = readFileSync(new URL("src/composites.js", root), "utf8");
+  const ids = [...source.matchAll(/^export function create(\w+)\(/gm)].map((m) => m[1].replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase());
+  const wanted = ["required-mark", "field-group", "error-summary", "form", "dialog", "confirm-dialog", "inline-message", "toast"];
+  for (const id of wanted) {
+    assert.ok(ids.includes(id), `export for ${id}`);
+    assert.ok(byId(id), `item for ${id}`);
+  }
+});
+
+test("composites stale check", () => {
+  const outs = outputs(items, pkg.version);
+  const files = ["docs/reference/composites.md", "ai/composites.md"];
+  assert.ok(files.every((f) => f in outs));
+  assert.deepEqual(staleFiles(outs), []);
+  const dir = pathToFileURL(`${mkdtempSync(join(tmpdir(), "rj-comp-"))}/`);
+  assert.deepEqual(staleFiles(outs, dir).filter((f) => files.includes(f)), files);
+  writeOutputs(outs, dir);
+  assert.deepEqual(staleFiles(outs, dir), []);
+  for (const f of files) appendFileSync(new URL(f, dir), "stale\n");
+  assert.deepEqual(staleFiles(outs, dir), ["docs/reference/composites.md", "ai/composites.md"]);
+  writeOutputs(outs, dir);
+  assert.deepEqual(staleFiles(outs, dir), []);
+  const index = readFileSync(new URL("ai/index.md", root), "utf8");
+  assert.ok(index.includes("composites.md") && index.includes(pkg.version));
+  assert.ok(!outs["ai/composites.md"].includes("Source: \n"));
+});
