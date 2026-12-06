@@ -1,0 +1,27 @@
+{
+  "id": "toaster",
+  "kind": "composite",
+  "purpose": "Fixed area that collects toasts as a named region; it shows, clears and destroys the toasts it owns.",
+  "api": {
+    "props": ["label (text, default \"Messages\")", "options.document (optional document for tests)"],
+    "attributes": ["class rj-toaster", "role region", "aria-label from label"],
+    "slots": [],
+    "events": ["show(toastConfig) creates a toast, appends it and returns it", "clear() closes every toast", "destroy() removes all toasts"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "An empty region until show() is called." },
+    "hover": { "applies": false, "notes": "Hover is handled by each toast." },
+    "focus": { "applies": false, "notes": "The region is not focusable; the dismiss buttons of the toasts are." },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": true, "notes": "Error toasts shown here keep role alert and stay until dismissed." },
+    "empty": { "applies": true, "notes": "No toasts: the region stays in the page and is empty." },
+    "success": { "applies": true, "notes": "Success toasts shown here close by themselves after their duration." }
+  },
+  "accessibility": { "role": "region", "name": "the label text, default \"Messages\"; each toast carries its own role", "keyboard": "The region adds no keys; Tab reaches the dismiss button of each toast, Enter or Space dismisses" },
+  "do": ["Create one toaster per page and call show() for each message.", "Give the region a label that fits the page language."],
+  "dont": ["Do not create several toasters on one page.", "Do not append toast elements by hand; use show() so they are cleaned up."],
+  "uxWriting": "Keep the label a short noun such as \"Messages\"; the toasts carry the actual wording.",
+  "since": "2.1.0"
+}

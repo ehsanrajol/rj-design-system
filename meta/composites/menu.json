@@ -1,0 +1,27 @@
+{
+  "id": "menu",
+  "kind": "composite",
+  "purpose": "Menu button that opens a list of actions; arrow keys move between items and Escape returns focus to the button.",
+  "api": {
+    "props": ["id (text, required)", "label (text, required)", "items (non-empty list of { key, label, disabled?, onSelect? }, required)", "variant (primary, secondary or quiet, default secondary)"],
+    "attributes": ["trigger with aria-haspopup menu, aria-expanded and aria-controls", "role menu on the list and menuitem on the items", "tabindex -1 on the items", "hidden on the list while closed"],
+    "slots": [],
+    "events": ["open(last) opens and focuses the first or last enabled item", "close(returnFocus) closes the menu", "isOpen reports the state", "onSelect(item) after an item is chosen"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Closed: only the trigger button is shown." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": true, "notes": "On open, focus moves to the first enabled item; on close with Escape or after a choice, focus returns to the trigger." },
+    "active": { "applies": true, "notes": "Open: aria-expanded is true and the list is visible." },
+    "disabled": { "applies": true, "notes": "Items with disabled true are skipped by the arrow keys and cannot be chosen." },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "The item list must not be empty." },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "menu with menuitem, opened by a button", "name": "the label text on the trigger and on the list", "keyboard": "ArrowDown and ArrowUp on the button open the menu; inside, ArrowDown and ArrowUp move between enabled items and wrap; Home and End jump to the first or last item; Escape closes and returns focus to the button; Tab closes; a click outside closes" },
+  "do": ["Use it for a short list of actions on one object.", "Disable items that do not apply instead of removing them."],
+  "dont": ["Do not use it for navigation between pages; use links.", "Do not put long text or form controls inside the menu."],
+  "uxWriting": "The label names the object or says \"Actions\"; each item starts with a verb.",
+  "since": "2.1.0"
+}

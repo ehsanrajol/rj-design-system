@@ -1,0 +1,27 @@
+{
+  "id": "empty-state",
+  "kind": "composite",
+  "purpose": "Tells the user that there is nothing to show yet, with an optional text and one action.",
+  "api": {
+    "props": ["title (text, required)", "text (text)", "action (element, for example a button)"],
+    "attributes": ["class rj-state rj-state--empty", "classes rj-state__title and rj-state__text"],
+    "slots": ["action: one element such as a button"],
+    "events": []
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Title, optional text and optional action." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": false, "notes": "Only the action, if given, is focusable." },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "Use an error state when something failed." },
+    "empty": { "applies": true, "notes": "This is the empty state: there is no content yet." },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "none (plain container, no live region)", "name": "the visible title and text", "keyboard": "not focusable itself; Tab reaches the action if one is given" },
+  "do": ["Say what is missing and offer the next step as the action.", "Use it where a list or table would be."],
+  "dont": ["Do not use it for errors; use an error state.", "Do not add more than one action."],
+  "uxWriting": "The title names what is empty (\"No projects yet\"); the text says how to start; the action label starts with a verb.",
+  "since": "2.1.0"
+}

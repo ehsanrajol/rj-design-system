@@ -1,0 +1,27 @@
+{
+  "id": "table",
+  "kind": "composite",
+  "purpose": "Data table with a caption, optional sortable columns and an empty row; below 768 px each row turns into a card.",
+  "api": {
+    "props": ["caption (text, required)", "columns (non-empty list of { key, label, sortable?, format(value, row)? }, required)", "rows (list of objects)", "emptyText (text, default \"No entries.\")", "sort ({ key, direction } with asc or desc)", "onSort({ key, direction }) (function, required)"],
+    "attributes": ["class rj-table in a rj-table-wrap", "th scope col", "aria-sort on sortable headers", "data-label with the column name on each cell"],
+    "slots": [],
+    "events": ["click on a sortable header toggles asc and desc and calls onSort", "setRows(rows) replaces the rows", "sortBy(key, direction) sorts and calls onSort", "getSort() returns the current sort or null"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Caption, header row and the rows in the given order." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": true, "notes": "Sortable headers are buttons with a visible focus ring." },
+    "active": { "applies": true, "notes": "The sorted column has aria-sort ascending or descending; the others say none." },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "Show a skeleton instead of the table while data loads." },
+    "error": { "applies": false, "notes": "Show an error state instead of the table when data fails to load." },
+    "empty": { "applies": true, "notes": "No rows: one row with the empty text spans all columns." },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "table (native table element)", "name": "the caption text", "keyboard": "Tab reaches each sortable header button; Enter or Space sorts; the table adds no other keys" },
+  "do": ["Mark only columns that make sense to sort as sortable.", "Give every table a caption that names its content."],
+  "dont": ["Do not use a table for page layout.", "Do not leave out the caption."],
+  "uxWriting": "Column labels are short nouns; the empty text says what is missing and, if possible, what to do.",
+  "since": "2.1.0"
+}

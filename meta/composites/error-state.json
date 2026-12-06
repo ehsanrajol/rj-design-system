@@ -1,0 +1,27 @@
+{
+  "id": "error-state",
+  "kind": "composite",
+  "purpose": "Tells the user that content could not be loaded and, with onRetry, offers a retry button.",
+  "api": {
+    "props": ["title (text, default \"Something went wrong\")", "text (text, default \"The data could not be loaded. Please try again.\")", "retryLabel (text, default \"Try again\")", "onRetry (function; the button appears only when it is set)"],
+    "attributes": ["class rj-state rj-state--error", "role alert"],
+    "slots": [],
+    "events": ["click on the retry button calls onRetry", "retry exposes the button component or null"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Title and text; the retry button only with onRetry." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": true, "notes": "The retry button, if present, is reachable with Tab." },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "Show a skeleton while the retry runs." },
+    "error": { "applies": true, "notes": "This is the error state: it is announced at once as an alert." },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "alert", "name": "the visible title and text", "keyboard": "Tab reaches the retry button when present; Enter or Space retries" },
+  "do": ["Say what failed and what the user can do.", "Offer onRetry when trying again can help."],
+  "dont": ["Do not show technical codes or stack traces.", "Do not use it for form errors; use an error summary or inline message."],
+  "uxWriting": "Plain words without blame; the retry label stays a verb (\"Try again\").",
+  "since": "2.1.0"
+}
