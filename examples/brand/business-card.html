@@ -4,81 +4,110 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RJ. Business card: front and back</title>
-  <!-- Brand standard area 12 (docs/brand). Static page, no script. Nothing is printed or ordered. The contact lines are placeholders. -->
+  <!-- Brand standard area 12 (docs/brand). Static page, no script. Nothing is printed or ordered. Role and phone number are placeholders. Lead design approved by the owner on 06.12.2026. -->
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="../../tokens.css">
   <link rel="stylesheet" href="applications.css">
   <style>
-    /* The card is drawn with its bleed: 91 × 61 mm. One unit is 1 mm. Trim is 3 mm inside, the safety zone 5 mm inside the trim. */
+    .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    /* The card is drawn with its bleed: 91 × 61 mm. One unit is 1 mm. Trim is 3 mm inside, the safety zone 5 mm inside the trim, so 8 mm from the bleed edge. */
     .card { --mm: calc(100cqw / 91); aspect-ratio: 91 / 61; }
-    .card .lockup { left: calc(8 * var(--mm)); top: calc(8 * var(--mm)); height: calc(12 * var(--mm)); }
-    .card .period { right: calc(8 * var(--mm)); bottom: calc(8 * var(--mm)); width: calc(2.6 * var(--mm)); height: calc(2.6 * var(--mm)); border-radius: 50%; background: var(--g-accent); }
-    .card[data-ground="accent"] .period, .card[data-ground="dark"] .period { background: currentColor; }
-    .card .bar { left: calc(8 * var(--mm)); top: calc(9 * var(--mm)); width: calc(6 * var(--mm)); height: calc(0.75 * var(--mm)); background: var(--g-accent); }
-    .card[data-ground="accent"] .bar, .card[data-ground="dark"] .bar { background: currentColor; }
-    .card .who { left: calc(8 * var(--mm)); top: calc(12.5 * var(--mm)); display: grid; gap: calc(1 * var(--mm)); }
-    .card .name { margin: 0; font-size: calc(5 * var(--mm)); line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; }
-    .card .role { margin: 0; font-size: calc(2.9 * var(--mm)); line-height: 1.2; color: var(--muted); }
-    .card .contact { left: calc(8 * var(--mm)); bottom: calc(8 * var(--mm)); display: grid; gap: calc(0.6 * var(--mm)); font-size: calc(2.9 * var(--mm)); line-height: 1.25; }
+    .card[data-ground="dark"] { background: var(--g-dark); }
+    .card .art { inset: 0; width: 100%; height: 100%; }
+    .card .name { left: calc(8 * var(--mm)); top: calc(11 * var(--mm)); font-size: calc(7 * var(--mm)); line-height: 1; font-weight: 500; letter-spacing: -0.01em; }
+    .card .contact { left: calc(8 * var(--mm)); bottom: calc(8 * var(--mm)); display: grid; gap: calc(0.5 * var(--mm)); font-size: calc(2.8 * var(--mm)); line-height: 1.3; color: var(--muted); }
     .card .contact p { margin: 0; }
+    .card .contact .web { color: var(--g-ink); font-weight: 500; }
+    .card .period { right: calc(8 * var(--mm)); bottom: calc(8 * var(--mm)); width: calc(2.6 * var(--mm)); height: calc(2.6 * var(--mm)); border-radius: 50%; background: var(--g-accent); }
     .card .trim { inset: calc(3 * var(--mm)); border: 1px dashed currentColor; opacity: 0.75; }
     .card .safe { inset: calc(8 * var(--mm)); border: 1px dotted currentColor; opacity: 0.75; }
-    .card .clear { left: calc(8 * var(--mm) - 12 * 0.28 * var(--mm)); top: calc(8 * var(--mm) - 12 * 0.28 * var(--mm)); height: calc(12 * 1.56 * var(--mm)); width: calc(12 * 2.374 * var(--mm) + 12 * 0.56 * var(--mm)); background: rgba(25, 43, 194, 0.14); outline: 1px solid var(--g-accent); }
+    .card[data-ground="dark"] .trim, .card[data-ground="dark"] .safe { color: var(--g-on-dark); }
     .pair { display: grid; gap: var(--space-3); }
+    .lead-pair { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-top: var(--space-6); }
     .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-4); font-size: var(--type-size-small); color: var(--text-secondary); }
     .legend i { display: inline-block; width: 28px; margin-right: var(--space-2); vertical-align: middle; border-top: 1px dashed currentColor; }
     .legend i.dot { border-top-style: dotted; }
-    .legend i.fill { height: 10px; border: 1px solid var(--g-accent); background: rgba(25, 43, 194, 0.3); }
   </style>
 </head>
 <body>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- The letters RJ in Jost 500, outlined from brand/rj-icon.svg. -->
+      <path id="rj-letters" d="M192.4 155.1L130.4 155.1L130.4 356L164.3 356L164.3 279.9L185.2 279.9L235.7 356L276.8 356L219.9 276.2Q225.7 274.5 230.5 272.2L230.5 272.2Q246.6 264.4 255.7 250.4Q264.7 236.3 264.7 217.4Q264.7 198.4 255.7 184.5Q246.6 170.6 230.5 162.8Q214.5 155.1 192.4 155.1L192.4 155.1ZM190.9 251.8L164.3 251.8L164.3 184.4L190.9 184.4Q202.7 184.4 211.3 188.4Q219.9 192.4 224.8 199.9Q229.7 207.3 229.7 218.2L229.7 218.2Q229.7 228.9 224.8 236.5Q219.9 244.1 211.3 247.9Q202.7 251.8 190.9 251.8L190.9 251.8ZM259.0 381.3L259.0 381.3L240.9 406.2Q244.6 409.4 250.9 412.8Q257.2 416.3 265.7 418.7Q274.2 421.1 283.1 421.1L283.1 421.1Q294.3 421.1 304.0 418.4Q313.8 415.7 321.0 409.7Q328.1 403.6 332.0 394.5Q335.9 385.3 335.9 372.4L335.9 372.4L335.9 155.1L301.2 155.1L301.2 366.3Q301.2 379.8 294.8 385.4Q288.5 391.0 281.9 391.0L281.9 391.0Q274.7 391.0 268.7 388.3Q262.7 385.6 259.0 381.3Z "/>
+      <!-- Liquid metal: light silver with large, calm waves. -->
+      <linearGradient id="rj-metal" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#e4e6ea"/><stop offset="0.22" stop-color="#f7f8fa"/><stop offset="0.4" stop-color="#b5b9c1"/>
+        <stop offset="0.5" stop-color="#dde0e5"/><stop offset="0.68" stop-color="#f4f5f7"/><stop offset="0.84" stop-color="#c0c4cb"/>
+        <stop offset="1" stop-color="#eceef1"/>
+      </linearGradient>
+      <!-- A light grain over the metal. -->
+      <filter id="rj-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.18 0" result="grain"/>
+        <feComposite in="grain" in2="SourceGraphic" operator="in" result="g"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
   <main>
     <header>
       <span class="label">Brand standard · Area 12</span>
       <h1>Business card</h1>
-      <p class="lead">Size 85 × 55 mm with a 3 mm bleed. The front holds the lockup, the back the name and the contact lines. Three variants: light, dark and accent.</p>
+      <p class="lead">Size 85 × 55 mm with a 3 mm bleed. The front shows the letters RJ, very large and cropped by the trim, as liquid metal on night. The back is light and calm: the name, three contact lines and one blue dot.</p>
     </header>
 
     <section>
-      <span class="label">Variants</span>
+      <span class="label">Lead design</span>
       <h2>Front and back</h2>
-      <p>Each card is shown with its bleed. The contact lines are placeholders, no real person is named.</p>
+      <p>Approved by the owner on 06.12.2026. The brand period is the only blue on the front. Role and phone number are placeholders.</p>
+      <div class="lead-pair">
+        <div class="pair">
+          <div class="piece card" data-ground="dark" data-variant="dark" data-side="front" id="card-dark-front" role="img" aria-label="RJ. in liquid metal on night"><svg class="art" viewBox="-3 -3 91 61" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.2190 0 0 0.2190 -32.809 -36.719)" fill="url(#rj-metal)" filter="url(#rj-grain)"/><circle cx="51.84" cy="36.10" r="4.05" fill="#3a4cf0"/></svg></div>
+          <p class="cap"><strong>Front</strong>Metal RJ on night (#0a0d16), the period in #3a4cf0.</p>
+        </div>
+        <div class="pair">
+          <div class="piece card" data-ground="light" data-variant="dark" data-side="back" id="card-light-back"><p class="name">Ehsan Rajol</p><div class="contact"><p class="web">ehsanrajol.com</p><p>Role · placeholder</p><p>+00 000 000 000</p></div><i class="period"></i></div>
+          <p class="cap"><strong>Back</strong>Light ground, no guide lines. Name, three contact lines, one blue dot.</p>
+        </div>
+      </div>
+      <p>Cut edge: the accent blue (#192bc2). No foil, the metal is printed.</p>
+    </section>
+
+    <section>
+      <span class="label">Variants</span>
+      <h2>Other fronts</h2>
+      <p>The same letters as one colour, for a print without metal. The back stays light. The period has the colour of the letters.</p>
       <ul class="grid three">
         <li class="pair">
-          <div class="piece card" data-ground="light" data-variant="light" data-side="front" id="card-light-front"><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><i class="period"></i></div>
-          <div class="piece card" data-ground="light" data-variant="light" data-side="back" id="card-light-back"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div></div>
-          <p class="cap"><strong>Light</strong>The standard and the fallback. Ink lockup.</p>
+          <div class="piece card" data-ground="light" data-variant="light" data-side="front" id="card-light-front" role="img" aria-label="RJ. in ink on light"><svg class="art" viewBox="-3 -3 91 61" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.2190 0 0 0.2190 -32.809 -36.719)" fill="#17191c"/><circle cx="51.84" cy="36.10" r="4.05" fill="#17191c"/></svg></div>
+          <div class="piece card" data-ground="light" data-variant="light" data-side="back"><p class="name">Ehsan Rajol</p><div class="contact"><p class="web">ehsanrajol.com</p><p>Role · placeholder</p><p>+00 000 000 000</p></div><i class="period"></i></div>
+          <p class="cap"><strong>Light</strong>Ink letters. The fallback.</p>
         </li>
         <li class="pair">
-          <div class="piece card" data-ground="dark" data-variant="dark" data-side="front" id="card-dark-front"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><i class="period"></i></div>
-          <div class="piece card" data-ground="dark" data-variant="dark" data-side="back"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div></div>
-          <p class="cap"><strong>Dark</strong>White lockup.</p>
-        </li>
-        <li class="pair">
-          <div class="piece card" data-ground="accent" data-variant="accent" data-side="front"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><i class="period"></i></div>
-          <div class="piece card" data-ground="accent" data-variant="accent" data-side="back"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div></div>
-          <p class="cap"><strong>Accent</strong>White lockup.</p>
+          <div class="piece card" data-ground="accent" data-variant="accent" data-side="front" id="card-accent-front" role="img" aria-label="RJ. in white on the accent"><svg class="art" viewBox="-3 -3 91 61" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.2190 0 0 0.2190 -32.809 -36.719)" fill="#ffffff"/><circle cx="51.84" cy="36.10" r="4.05" fill="#ffffff"/></svg></div>
+          <div class="piece card" data-ground="light" data-variant="accent" data-side="back"><p class="name">Ehsan Rajol</p><div class="contact"><p class="web">ehsanrajol.com</p><p>Role · placeholder</p><p>+00 000 000 000</p></div><i class="period"></i></div>
+          <p class="cap"><strong>Accent</strong>White letters on the accent.</p>
         </li>
       </ul>
-      <p>A mixed card is allowed: accent front with a light back.</p>
     </section>
 
     <section>
       <span class="label">Template</span>
       <h2>Construction</h2>
-      <p>The ground runs to the bleed edge. No type and no mark sits outside the safety zone. The lockup is 12 mm high and keeps the clearspace of area 3.</p>
+      <p>The ground and the letters run to the bleed edge; only the letters are cropped by the trim. The period, the name and the contact lines sit inside the safety zone.</p>
       <ul class="grid two">
-        <li><div class="piece card" data-ground="light"><i class="clear"></i><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><i class="period"></i><i class="trim"></i><i class="safe"></i></div><p class="cap"><strong>Front</strong>Lockup top left on the safety zone, the brand period bottom right.</p></li>
-        <li><div class="piece card" data-ground="light"><i class="bar"></i><div class="who"><p class="name">Name Surname</p><p class="role">Role</p></div><div class="contact"><p>name@example.com</p><p>+00 000 000 000</p><p>example.com</p></div><i class="trim"></i><i class="safe"></i></div><p class="cap"><strong>Back</strong>Name 14 pt, role and contact 8 pt, all left on the safety zone.</p></li>
+        <li><div class="piece card" data-ground="dark" role="img" aria-label="Front with trim and safety zone"><svg class="art" viewBox="-3 -3 91 61" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.2190 0 0 0.2190 -32.809 -36.719)" fill="url(#rj-metal)" filter="url(#rj-grain)"/><circle cx="51.84" cy="36.10" r="4.05" fill="#3a4cf0"/></svg><i class="trim"></i><i class="safe"></i></div><p class="cap"><strong>Front</strong>Cap height 80 % of the trim height, baseline at 75 %, the R 4 mm past the left trim. The period is 0.13 of the letter size, as in the lockup.</p></li>
+        <li><div class="piece card" data-ground="light"><p class="name">Ehsan Rajol</p><div class="contact"><p class="web">ehsanrajol.com</p><p>Role · placeholder</p><p>+00 000 000 000</p></div><i class="period"></i><i class="trim"></i><i class="safe"></i></div><p class="cap"><strong>Back</strong>Name 20 pt, contact lines 8 pt, the dot 2.6 mm bottom right on the safety zone.</p></li>
       </ul>
-      <p class="legend"><span><i></i>Trim edge, 85 × 55 mm</span><span><i class="dot"></i>Safety zone, 5 mm inside the trim</span><span><i class="fill"></i>Clearspace of the lockup</span></p>
+      <p class="legend"><span><i></i>Trim edge, 85 × 55 mm</span><span><i class="dot"></i>Safety zone, 5 mm inside the trim</span></p>
       <dl class="spec">
         <dt>Size</dt><dd>85 × 55 mm, 91 × 61 mm with the 3 mm bleed.</dd>
-        <dt>Lockup</dt><dd>12 mm high. Never below 8 mm.</dd>
-        <dt>Type</dt><dd>Jost. Name in weight 500, the other lines in 400.</dd>
+        <dt>Front</dt><dd>The letters RJ in Jost 500 as liquid metal on night, cropped by the trim. The brand period in #3a4cf0.</dd>
+        <dt>Back</dt><dd>Light ground. Name in Jost 500, 20 pt. Website in 500, role and phone in 400, 8 pt. One blue dot, 2.6 mm.</dd>
+        <dt>Cut edge</dt><dd>Accent #192bc2.</dd>
         <dt>Print values</dt><dd>Pantone 2736 C, CMYK 87/78/0/24.</dd>
-        <dt>Fallback</dt><dd>A card without a decided variant uses the light ground.</dd>
-        <dt>Order</dt><dd>Order of realisation: open.</dd>
+        <dt>Fallback</dt><dd>A card without a decided variant uses the light front.</dd>
+        <dt>Order</dt><dd>Order of realisation: business card, then slides, then merch, then billboard.</dd>
       </dl>
     </section>
   </main>
