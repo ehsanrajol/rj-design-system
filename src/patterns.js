@@ -28,6 +28,8 @@ export const PATTERN_LIMITS = Object.freeze({ minEdge: 48, maxEdge: 8000, maxSee
 
 // Radius of the brand period as a share of the cell: half of ICON.dot (0.13 of the type size) in content-studio.
 const PERIOD_RADIUS = 0.065;
+// The stressed period is exactly twice the diameter of a grey period and sits on a grid point (owner, 06.12.2026).
+const STRESS_SCALE = 2;
 
 const failure = (msg) => new TypeError(`RJ Pattern: ${msg}`);
 const n = (v) => String(Math.round(v * 100) / 100);
@@ -113,7 +115,7 @@ function period(o, colours, cell, id) {
     const [col, row] = hit;
     const cx = g.x + (col + 0.5) * cell, cy = g.y + (row + 0.5) * cell;
     out += `<rect x="${n(cx - cell / 2)}" y="${n(cy - cell / 2)}" width="${cell}" height="${cell}" fill="${colours.ground}"/>`;
-    out += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${colours.stress}"/>`;
+    out += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r * STRESS_SCALE)}" fill="${colours.stress}"/>`;
   }
   return out;
 }

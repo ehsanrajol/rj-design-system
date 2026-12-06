@@ -29,7 +29,7 @@ test("standard.json has every named field", () => {
   assert.equal(standard.headlineTracking, -0.035);
   assert.deepEqual(Object.keys(standard.typeRoles), ["display-xl", "display-l", "heading-xl", "heading-l", "heading-m", "lead", "body", "small", "label"]);
   assert.deepEqual(Object.keys(standard.assets.lockup), ["ink", "white"]);
-  assert.deepEqual(Object.keys(standard.assets.appIcons), ["RJ.", "ST.", "OS.", "LR."]);
+  assert.deepEqual(Object.keys(standard.assets.appIcons), ["RJ.", "ST.", "OS.", "LR.", "SY."]);
 });
 
 test("colours are valid hex values and the accent is #192BC2", () => {
@@ -47,17 +47,23 @@ test("assets point to existing files", () => {
 test("every variant has exactly one allowed status", () => {
   const found = statuses(standard.variants);
   assert.deepEqual(found.map(([path]) => path), [
-    "variants.grounds.light", "variants.grounds.dark", "variants.grounds.accent", "variants.grounds.photo",
-    "variants.pattern", "variants.banners.linkedin-cover", "variants.banners.other",
+    "variants.grounds.light", "variants.grounds.dark", "variants.grounds.accent", "variants.grounds.photo", "variants.grounds.night",
+    "variants.pattern", "variants.banners.linkedin-cover", "variants.banners.x-header", "variants.banners.github-social", "variants.banners.other",
   ]);
   for (const [path, status] of found) assert.ok(STATUS.includes(status), `${path}: ${status}`);
 });
 
-test("pattern and banners other than the LinkedIn cover are not approved", () => {
-  const notApproved = statuses(standard.variants).filter(([path]) => path === "variants.pattern" || (path.startsWith("variants.banners.") && path !== "variants.banners.linkedin-cover"));
-  assert.equal(notApproved.length, 2);
-  for (const [path, status] of notApproved) assert.notEqual(status, "approved", path);
-  assert.equal(standard.variants.banners["linkedin-cover"].status, "approved");
+test("owner decisions of 06.12.2026: grounds, pattern and the three banners are approved, night only for the cover", () => {
+  for (const [path, status] of statuses(standard.variants)) {
+    if (path === "variants.banners.other") assert.equal(status, "open", path);
+    else assert.equal(status, "approved", path);
+  }
+  assert.equal(standard.variants.grounds.night.use, "LinkedIn cover only");
+  assert.equal(standard.variants.pattern.stressScale, 2);
+  assert.deepEqual(standard.variants.banners["x-header"].size, [1500, 500]);
+  assert.equal(standard.colors.line.toLowerCase(), JSON.parse(read("tokens.json")).color.light.border);
+  assert.deepEqual(standard.clearspace.minPrint, { lockup: "10mm", appIcon: "6mm" });
+  assert.equal(standard.print.accent.pantone, "2736 C");
 });
 
 test("the file is reachable through the package exports", () => {
