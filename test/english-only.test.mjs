@@ -47,6 +47,6 @@ test("package version is 2.1.0; exports unchanged, plus the additive patterns.js
   assert.deepEqual(Object.keys(pkg.exports), [
     "./tokens.css", "./tokens.json", "./fonts.css", "./fonts/*", "./app-shell.js", "./app-shell.css", "./components.js", "./components.css",
     "./composites.js", "./composites.css", "./validation.js", "./icons.js", "./patterns.js", "./i18n.js", "./format.js", "./contract.js", "./conformance.js",
-    "./layout.js", "./layout.css", "./react", "./brand/*", "./package.json",
+    "./layout.js", "./layout.css", "./react", "./brand/*", "./ai/*", "./package.json",
   ]);
 });
