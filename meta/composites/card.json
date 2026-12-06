@@ -1,0 +1,27 @@
+{
+  "id": "card",
+  "kind": "composite",
+  "purpose": "Groups related content under a heading in an article, with an optional body and footer.",
+  "api": {
+    "props": ["title (text, required)", "content (text or element)", "footer (text or element)", "level (heading level 2 to 6, default 3)"],
+    "attributes": ["article class rj-card", "heading h2 to h6 with class rj-card__title", "classes rj-card__body and rj-card__footer"],
+    "slots": ["content: body text or element", "footer: footer text or element, for example buttons"],
+    "events": []
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Heading, then body and footer when they are given." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": false, "notes": "The card itself is not focusable; focus belongs to controls inside." },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "Body and footer are optional and are left out when not given." },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "article", "name": "the heading text inside the card", "keyboard": "not focusable, no keyboard interaction; Tab moves through the controls inside in document order" },
+  "do": ["Choose the heading level that fits the page outline.", "Put actions in the footer."],
+  "dont": ["Do not nest cards.", "Do not make the whole card a click target; put a button or link inside."],
+  "uxWriting": "The title is a short noun phrase; footer buttons start with a verb.",
+  "since": "2.1.0"
+}
