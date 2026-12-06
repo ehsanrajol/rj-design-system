@@ -10,21 +10,21 @@ The business card carries the identity and the contact details in print.
 
 - Size: 85 × 55 mm, front and back. Template: `examples/brand/business-card.html`.
 - Bleed: 3 mm on every side. Background colour and images run to the bleed edge.
-- Safety zone: 5 mm inside the trim edge. No type and no mark sits outside it. Entscheidung von EOS: 5 mm is the smallest safe proposal, the owner has not set a value.
+- Safety zone: 5 mm inside the trim edge. No type and no mark sits outside it. Set by the owner on 06.12.2026.
 - Front: the lockup, with the clearspace of area 3 (2 P on every side, 0.28 × the lockup height). The value is taken from `03-logo-clearspace.md` and depends on it: if that area changes, this one changes with it.
 - Front: the lockup is 12 mm high and stands top left on the safety zone. The brand period, 2.6 mm, stands bottom right on the safety zone.
-- Lockup size: at least 8 mm high, the print minimum of area 3. That minimum is a proposal until a print proof exists, so this rule is a proposal too.
+- Lockup size: at least 10 mm high, the print minimum of area 3.
 - Back: a short bar in the accent, the name in 14 pt (weight 500), the role and three contact lines in 8 pt (weight 400), all left on the safety zone. Typeface Jost.
 - A mixed card is allowed: accent front with a light back.
 - Back: name, role and contact lines from the tokens of this package. The contact values are placeholders in the template; no real person is named.
 - Colours come from the tokens: ink on light, white on dark and on the accent (area 1).
-- Print colour values (CMYK, Pantone): `open`.
-- Order of realisation of areas 12 to 15: `open`. This is the owner's decision.
+- Print colour values: as in area 6 (accent Pantone 2736 C, CMYK 87/78/0/24).
+- Order of realisation of the applications (owner, 06.12.2026): business card, then slides, then merch, then billboard.
 - Nothing is printed or ordered by this area.
 
 ### Lead design
 
-The owner chose this design on 06.12.2026 as the lead piece of the applications. It replaces the look of the template page; the measures in Rules stay until the template is redrawn.
+The owner chose this design on 06.12.2026 as the lead piece of the applications. It replaces the look of the template page; the measures in Rules stay until the template is redrawn. Next step: the template page is redrawn in the lead design.
 
 - Front: the letters RJ, very large and cropped by the trim, as liquid metal on night (`#0a0d16`). The metal is mostly light silver, with large, calm waves and a light grain, like the intro and outro background of the website. The brand period is the only blue (`#3a4cf0` on dark).
 - Back: light ground, no guide lines. The name in Jost 500, below it three contact lines, one small blue dot bottom right.
@@ -43,7 +43,7 @@ Pictures (2400 px, from free mockup files): `../brand-mockups/business-card/`.
 | `card-on-silver.jpg` | Both sides on silver. |
 | `card-hard-light.jpg` | Both sides in hard light. |
 
-Open: how the metal is printed (digital silver, metallic ink or a printed image), paper, and a print proof.
+Not yet set, and not produced until the owner decides: how the metal is printed (digital silver, metallic ink or a printed image) and the paper.
 
 ## Assets
 
@@ -55,10 +55,10 @@ Open: how the metal is printed (digital silver, metallic ink or a printed image)
 | Axis | Rule |
 | --- | --- |
 | Ground and colour | Light, dark and accent. Ink lockup on light, white lockup on dark and accent. |
-| Topic | `open` |
-| Audience | `open` |
-| Format and size | 85 × 55 mm trim, 3 mm bleed (91 × 61 mm with bleed), safety zone 5 mm. Other sizes: `open`. |
-| Language and direction | `open`. The template is left to right. |
+| Topic | One card for every topic. |
+| Audience | One card for every audience. |
+| Format and size | 85 × 55 mm trim, 3 mm bleed (91 × 61 mm with bleed), safety zone 5 mm. Other sizes are not produced until the owner decides. |
+| Language and direction | The template is left to right. The lockup is never mirrored. |
 
 ## Do and don't
 
@@ -69,8 +69,8 @@ Do:
 
 Don't:
 
-- Do not use the lockup below 8 mm high.
-- Do not put a print colour value in the files before the owner decides (`open`).
+- Do not use the lockup below 10 mm high.
+- Do not use a print colour value other than the one of area 6.
 
 ## Fallback
 
@@ -78,9 +78,9 @@ A card without a decided variant uses the light ground. A size, a ground or a la
 
 ## Status
 
-`proposed`
+`approved`
 
-The lead design is chosen by the owner (06.12.2026). The template page is not yet redrawn in it, so the area stays `proposed`. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented and only the owner approves. Open: the order of realisation, CMYK and Pantone values, a print proof, the safety zone value.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Safety zone 5 mm; lockup at least 10 mm high (area 3); the lead design is chosen; order of realisation: business card, then slides, then merch, then billboard. Next step: the template page is redrawn in the lead design.
 
 ## Sources
 

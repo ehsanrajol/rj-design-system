@@ -76,6 +76,21 @@ test("the seed changes the picture; seed 0 draws no stressed period", () => {
   }
 });
 
+test("the stressed period is twice the grey period and sits exactly on a grid point (owner, 06.12.2026)", () => {
+  for (const density of ["low", "medium", "high"]) for (const seed of [1, 7, 42]) {
+    const svg = patternSvg("period", { density, seed });
+    const grey = /<pattern [^>]*><circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/.exec(svg).slice(1).map(Number);
+    const blue = /<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="#192bc2"/.exec(svg).slice(1).map(Number);
+    const [px, py] = /<pattern [^>]*x="(-?[\d.]+)" y="(-?[\d.]+)"/.exec(svg).slice(1).map(Number);
+    const cell = { low: 120, medium: 80, high: 48 }[density];
+    assert.ok(Math.abs(blue[2] - 2 * grey[2]) < 0.02, `${density}/${seed}: radius ${blue[2]} is twice ${grey[2]}`);
+    for (const [c, o, g] of [[blue[0], px, grey[0]], [blue[1], py, grey[1]]]) {
+      const k = (c - o - g) / cell;
+      assert.ok(Math.abs(k - Math.round(k)) < 0.001, `${density}/${seed}: the stressed period sits on a grid point`);
+    }
+  }
+});
+
 test("a custom crop is accepted and sets the view box", () => {
   assert.ok(patternSvg("period", { crop: { width: 850, height: 550 } }).includes('viewBox="0 0 850 550"'));
 });
@@ -155,12 +170,11 @@ test("docs/brand/08 holds the generated contrast table", () => {
   assert.ok(read("docs/brand/08-graphic-patterns.md").includes(contrastTable()), `the table in docs/brand/08 is outdated:\n${contrastTable()}`);
 });
 
-test("docs/brand/07 and 08 are proposed and name rule, variants, fallback and the example page", () => {
+test("docs/brand/07 and 08 are approved by the owner and name rule, variants, fallback and the example page", () => {
   for (const file of ["07-brand-imagery.md", "08-graphic-patterns.md"]) {
     const doc = read(`docs/brand/${file}`);
-    assert.match(doc, /\n## Status\n\n`proposed`\n/, file);
+    assert.match(doc, /\n## Status\n\n`approved`\n\nApproved by the owner on 06\.12\.2026/, file);
     assert.ok(doc.includes("examples/brand/imagery-and-patterns.html"), file);
-    assert.ok(!/`approved`/.test(doc.split("## Status")[1].split("\n")[2]), file);
   }
   const patterns = read("docs/brand/08-graphic-patterns.md");
   for (const name of PATTERN_NAMES) assert.ok(patterns.includes(`\`${name}\``), `08 does not name ${name}`);

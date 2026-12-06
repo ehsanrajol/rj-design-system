@@ -13,12 +13,13 @@ One typeface sets everything RJ. writes: website, apps, lockup, app icons and co
 - Three weights, with their use:
   - 400: text, labels and actions.
   - 500: headlines, with a tracking of −0.035em.
-  - 600: only the monogram and the app icons.
+  - 600: only the outlined "RJ." letters of the lockup file, which need no font. The app icons use 500 (06.12.2026).
 - Labels are uppercase with a tracking of +0.08em in the muted colour.
 - Arabic is set in IBM Plex Sans Arabic, Persian in Vazirmatn. Both without tracking and with a line height of 1.8. Text runs right to left; the lockup stays left to right.
 - Brand period: the period of the lockup is a circle, never a typed character, and takes the colour of the type next to it (see 01 Primary Logo). It is not part of the font.
 - Finding: the brand book says post images set text in Inter. content-studio `studio/brands/rj.js` sets `font: 'Jost'` and `display: 'Jost'`. Code wins: Jost applies, post images use Jost.
-- Finding: `fonts.css` of this package declares the weight range 400 to 500. Weight 600 is used by the monogram and the icons. Recorded as is.
+- Finding (resolved 06.12.2026): `fonts.css` of this package declares the weight range 400 to 500, while the icons used 600. The icons moved to 500, so `fonts.css` covers them; 600 remains only in the outlined "RJ." letters of the lockup file.
+- Jost only, also in print. One typeface for all audiences (decided by the owner on 06.12.2026).
 
 ## Assets
 
@@ -32,8 +33,8 @@ One typeface sets everything RJ. writes: website, apps, lockup, app icons and co
 | --- | --- |
 | Ground and colour | One typeface on every ground. |
 | Topic | One typeface for every topic. |
-| Audience | `open`: no rule per audience. |
-| Format and size | Screen: the self-hosted variable font. Images and video: Jost in 400, 500 and 600. Print: `open`. |
+| Audience | One typeface for every audience. |
+| Format and size | Screen: the self-hosted variable font. Images and video: Jost in 400, 500 and 600. Print: Jost. |
 | Language and direction | EN and DE in Jost, left to right. AR in IBM Plex Sans Arabic and FA in Vazirmatn, right to left. The lockup stays left to right in every language. |
 
 ## Do and don't
@@ -41,7 +42,7 @@ One typeface sets everything RJ. writes: website, apps, lockup, app icons and co
 Do:
 
 - Use the tokens for family and weight.
-- Keep 600 for the monogram and the app icons.
+- Keep 600 for the outlined monogram of the lockup file.
 
 Don't:
 
@@ -50,13 +51,13 @@ Don't:
 
 ## Fallback
 
-If Jost cannot load, the system fonts of the stack apply in the listed order: `-apple-system`, `BlinkMacSystemFont`, `"Helvetica Neue"`, `"Segoe UI"`, `Arial`, `sans-serif`. The rules for weight, size and tracking stay the same. Arabic and Persian fall back to the system font of the device: `open` until the owner names a stack.
+If Jost cannot load, the system fonts of the stack apply in the listed order: `-apple-system`, `BlinkMacSystemFont`, `"Helvetica Neue"`, `"Segoe UI"`, `Arial`, `sans-serif`. The rules for weight, size and tracking stay the same. Arabic and Persian fall back to the system font of the device until the owner names a stack.
 
 ## Status
 
-`proposed`
+`approved`
 
-The typeface is in use everywhere. The rules are written down here from the sources and wait for the owner's approval as part of this standard. Open: print, audience variants, the weight range finding.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Jost only, also in print, one typeface for every audience; the icons use 500, so `fonts.css` with 400 to 500 covers them.
 
 ## Sources
 

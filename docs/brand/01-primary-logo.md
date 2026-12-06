@@ -13,15 +13,15 @@ The primary logo is the RJ. lockup. It identifies Ehsan Rajol on the website, in
 - Brand period: a circle of 0.13 × font size, 0.035em after the last letter, on the baseline. It is never a typed character. It always has the colour of the type next to it (`currentColor`). It follows "RJ" and "Rajol".
 - The lockup is used as a file, unchanged. Two files: ink and white.
 - Measured in the file (view box 187.86 × 79.15): cap height of the monogram X = 58.73, brand period after "RJ" P = 11.2, divider 1.5 wide and 61.5 high. The divider is `#D5D6D4` in the ink file and `#EDF1FF` at 40 % in the white file.
-- Finding: the period after "Rajol" measures 2.5 in the file, about 0.09 × the name size. The rule says 0.13. Recorded as is; the file is not changed.
+- Finding (resolved 06.12.2026): the period after "Rajol" measured 2.5 in the file, about 0.09 × the name size, against the rule of 0.13. The owner decided that the rule applies: the period after "Rajol" is 0.13 × the name size, and the lockup files were changed to match.
 - Grounds: ink on light and paper. White on dark, night, accent and photo. Every other pair is not allowed. Contrast values: see Variants. Example: `examples/brand/identity.html`, section "Primary logo".
-- Photo: the white lockup stands on a calm area. The lightest point behind the lockup and its clearspace gives at least 3 : 1 against white. If the photo does not offer that, a scrim darkens the area or the lockup moves.
+- Photo: own photos only (decided by the owner on 05.12.2026). The white lockup stands on a calm area. The lightest point behind the lockup and its clearspace gives at least 3 : 1 against white. If the photo does not offer that, a scrim darkens the area or the lockup moves.
 - Clearspace and minimum size: see area 3. Below the minimum size the app icon takes the place of the lockup.
 - The size changes through one value only (`--brand-size`). Website header: 52 px, 46 px up to 760 px viewport width, 42 px up to 540 px, 38 px up to 360 px. Website footer: 40, 38, 36 and 34 px at the same steps. Apps: 34 px.
 - On the website the lockup renders from one SVG with the ratio 187.86 : 79.15 at a height of 0.95 × the size.
 - The lockup always has `dir="ltr"`, also on right-to-left pages. It is never mirrored.
 - App lockup of this package (AppShell): "RJ." with the period, a divider and the app name, linked to the home page of the app. Monogram 24 px in weight 500, app name 16 px in weight 400, period 0.16em with a gap of 0.06em.
-- Finding: the app lockup in `src/app-shell.css` differs from the brand book (weight 500 instead of 600, period 0.16em and gap 0.06em instead of 0.13 and 0.035em). Both are recorded as they are. Which one applies to the app lockup is `open`.
+- Finding (resolved 06.12.2026): the app lockup in `src/app-shell.css` differs from the brand book (weight 500 instead of 600, period 0.16em and gap 0.06em instead of 0.13 and 0.035em). The owner decided that the app lockup stays as it is in `src/app-shell.css`, in weight 500; the lockup files keep their letters.
 
 ## Assets
 
@@ -36,7 +36,7 @@ The primary logo is the RJ. lockup. It identifies Ehsan Rajol on the website, in
 | Ground and colour | Allowed: ink on light `#f7f7f5` (16.42 : 1), ink on paper `#ffffff` (17.61 : 1), white on dark `#0a0d16` (19.41 : 1), white on night `#06091d` (19.73 : 1), white on accent `#192bc2` (9.7 : 1), white on photo with at least 3 : 1. Not allowed: ink on accent (1.82 : 1), ink on dark (1.1 : 1), white on light (1.07 : 1). |
 | Topic | One lockup for every topic. |
 | Audience | One lockup for every audience. |
-| Format and size | Screen: from 32 px lockup height. Print: from 8 mm, a proposal until a print proof exists (area 3). Content images: one size (72), bottom left. LinkedIn cover: 80 at a banner height of 667. Largest size: no limit; the file is a vector. |
+| Format and size | Screen: from 32 px lockup height. Print: from 10 mm (area 3). Content images: one size (72), bottom left. LinkedIn cover: 80 at a banner height of 667. Largest size: no limit; the file is a vector. |
 | Language and direction | One lockup for EN, DE, AR and FA. Always left to right, never mirrored. |
 
 ## Do and don't
@@ -63,9 +63,9 @@ A size below the minimum uses the app icon (area 2). A ground that is not listed
 
 ## Status
 
-`proposed`
+`approved`
 
-The lockup and its colours are in use. The ground list with contrast values, the photo rule, the misuse list and the fallback are new proposals of 05.12.2026. All wait for the owner's approval. Open: a sample photo for the photo rule, the two findings.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). The period after "Rajol" is 0.13 × the name size and the lockup files match it; the app lockup keeps weight 500; the photo rule uses own photos only and no sample photo ships in this package.
 
 ## Sources
 

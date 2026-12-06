@@ -9,10 +9,10 @@ The hierarchy gives every text role one size and one weight, so that large type 
 ## Rules
 
 - Brand book scale, one scale for everything, with nine roles: `display-xl`, `display-l`, `heading-xl`, `heading-l`, `heading-m`, `lead`, `body` (17 px), `small` (14 px), `label` (12 px). One size per role, no sizes in between.
-- Role tokens (new, additive, in `tokens.json`, groups `foundation.type-size`, `type-leading`, `type-weight`, `type-tracking`; in `tokens.css` as `--type-size-<role>`, `--type-leading-<role>`, `--type-weight-<role>`, `--type-tracking-<role>`). The values of `body`, `small` and `label` come from the brand book. The values of `display-xl` to `lead` are `proposed`: no source holds them, the owner confirms them. Real figures stay `open`.
-- Large steps scale in code with `clamp()`; the brand book names the maximum. Decision by EOS: the five social headline steps (104, 88, 76, 64, 52 px) are the maximum of `display-xl` to `heading-m`; the minimum is `proposed`.
+- Role tokens (new, additive, in `tokens.json`, groups `foundation.type-size`, `type-leading`, `type-weight`, `type-tracking`; in `tokens.css` as `--type-size-<role>`, `--type-leading-<role>`, `--type-weight-<role>`, `--type-tracking-<role>`). The values of `body`, `small` and `label` come from the brand book. The values of `display-xl` to `lead` (104, 88, 76, 64 and 52 px, `lead` 20 px) were proposed here and confirmed by the owner on 06.12.2026.
+- Large steps scale in code with `clamp()`; the brand book names the maximum. Decision by EOS: the five social headline steps (104, 88, 76, 64, 52 px) are the maximum of `display-xl` to `heading-m`; the minimum is the one in the tables below, confirmed with them on 06.12.2026.
 - Package scale (`foundation.font-size`): `xs` 12 px, `sm` 13 px, `md` 16 px, `lg` 18 px, `xl` 24 px. Line heights: `tight` 1.2, `normal` 1.5.
-- Finding: the two scales differ (`body` 17 px and `md` 16 px, `small` 14 px and `sm` 13 px). Both are recorded as they are. No token is renamed or changed here. The mapping of roles to tokens is `open`.
+- Finding (resolved 06.12.2026): the two scales differ (`body` 17 px and `md` 16 px, `small` 14 px and `sm` 13 px). The owner decided that both apply: `body` 17 px and `small` 14 px are reading text (website), `md` 16 px and `sm` 13 px are interface text in apps. No token is renamed or changed.
 - Weights by role: 400 for text, labels and actions; 500 for headlines with −0.035em. Labels are uppercase with +0.08em in the muted colour.
 - Introductions are set in `lead`, at most 580 px wide.
 - Headlines are short sentences that end with a period.
@@ -37,7 +37,7 @@ Fallback: if `clamp()` is not understood, the browser keeps the size of the pare
 
 ### Apps
 
-Rule: the same role tokens as the website. Components keep the package scale (`xs` to `xl`) until the mapping of both scales is decided.
+Rule: the same role tokens as the website for reading text. Interface text in components uses the package scale (`xs` to `xl`): `md` 16 px for text, `sm` 13 px for small text (owner, 06.12.2026).
 Fallback: a size that is not set falls back to `body`.
 
 | Role | Size | Line height | Weight | Tracking |
@@ -65,26 +65,26 @@ Fallback: a headline that does not fit at 52 px is shortened, not set smaller.
 | `heading-l` | 64 px | 1.2 | 500 | −0.035em |
 | `heading-m` | 52 px | 1.2 | 500 | −0.035em |
 | `lead` | 44 px (sub text) | 1.5 | 400 | 0em |
-| `body` | `open` | 1.5 | 400 | 0em |
+| `body` | not set | 1.5 | 400 | 0em |
 | `small` | 26 px (note) | 1.5 | 400 | 0em |
 | `label` | 26 px (tag), uppercase | 1.2 | 500 | +0.08em |
 
 ### Print
 
-Rule: sizes in pt. Only `body`, `small` and `label` are derived (1 px = 0.75 pt); every other size is `open` until the owner sets print sizes. Line height, weight and tracking follow the tokens.
-Fallback: `open`. No print piece is produced before the sizes are set.
+Rule: sizes in pt, typeface Jost. Text (`body`) 10 pt and `small` 8 pt, decided by the owner on 06.12.2026. The other sizes of a print piece ("by area") are set by its own area (12 to 15). Line height, weight and tracking follow the tokens.
+Fallback: a role without a print size here is not used in print until the owner decides.
 
 | Role | Size | Line height | Weight | Tracking |
 | --- | --- | --- | --- | --- |
-| `display-xl` | `open` | 1.1 | 500 | −0.035em |
-| `display-l` | `open` | 1.1 | 500 | −0.035em |
-| `heading-xl` | `open` | 1.2 | 500 | −0.035em |
-| `heading-l` | `open` | 1.2 | 500 | −0.035em |
-| `heading-m` | `open` | 1.2 | 500 | −0.035em |
-| `lead` | `open` | 1.5 | 400 | 0em |
-| `body` | 12.75 pt | 1.5 | 400 | 0em |
-| `small` | 10.5 pt | 1.5 | 400 | 0em |
-| `label` | 9 pt, uppercase | 1.2 | 400 | +0.08em |
+| `display-xl` | by area | 1.1 | 500 | −0.035em |
+| `display-l` | by area | 1.1 | 500 | −0.035em |
+| `heading-xl` | by area | 1.2 | 500 | −0.035em |
+| `heading-l` | by area | 1.2 | 500 | −0.035em |
+| `heading-m` | by area | 1.2 | 500 | −0.035em |
+| `lead` | by area | 1.5 | 400 | 0em |
+| `body` | 10 pt | 1.5 | 400 | 0em |
+| `small` | 8 pt | 1.5 | 400 | 0em |
+| `label` | by area, uppercase | 1.2 | 400 | +0.08em |
 
 ## Assets
 
@@ -98,9 +98,9 @@ Fallback: `open`. No print piece is produced before the sizes are set.
 | Axis | Rule |
 | --- | --- |
 | Ground and colour | Muted type on the accent is 70 % of the type colour. `title-muted-dark` only for display titles from 72 px on the dark ground. |
-| Topic | `open`: no rule per topic. |
-| Audience | `open`: no rule per audience. |
-| Format and size | Website: brand book scale with `clamp()`. Apps and components: package scale. Content images: headline steps as listed. Print: `open`. |
+| Topic | One hierarchy for every topic. |
+| Audience | One hierarchy for every audience. |
+| Format and size | Website: brand book scale with `clamp()`. Apps: role tokens for reading text, package scale for interface text. Content images: headline steps as listed. Print: 10 pt text, 8 pt small. |
 | Language and direction | Arabic and Persian without tracking, line height 1.8. |
 
 ## Do and don't
@@ -121,9 +121,9 @@ Each medium names its fallback under Rules. A case not listed here is not produc
 
 ## Status
 
-`proposed`
+`approved`
 
-Both scales are in use. They are written down here from the sources and wait for the owner's approval as part of this standard. Open: the mapping between the two scales, the confirmation of the proposed values of `display-xl` to `lead`, print sizes.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). The values of `display-xl` to `lead` are confirmed (104, 88, 76, 64, 52 px, `lead` 20 px); both scales apply, `body` 17 px and `small` 14 px for reading, `md` 16 px and `sm` 13 px for interface text; print uses 10 pt text and 8 pt small.
 
 ## Sources
 

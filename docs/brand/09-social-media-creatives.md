@@ -9,6 +9,8 @@ Social media creatives are the images and videos of posts. All formats speak one
 ## Rules
 
 - Two sources and no other: the brand (`media` in content-studio `studio/brands/rj.js`) for colours, typeface, radius and lockup, and the grammar (`studio/public/content-system.js`) for grid, spacing, type sizes and blocks. No renderer names a colour or a measure itself. A test checks both.
+- Platform: LinkedIn only (owner, 06.12.2026).
+- One design for every topic, audience and language; only the text changes (owner, 06.12.2026).
 - Formats: card, photo, carousel and motion video in 4:5 (1080 × 1350); own video in 9:16 (1080 × 1920).
 - Source of the measures: `studio/public/content-system.js`. It holds the margins, the tag, the counter, the headline steps, the text sizes, the block gaps and the lockup position. This file points there and holds no second table of values; where the grammar changes, this file is not edited.
 - Margin: one margin on all four sides, for tag, content and lockup (grammar). Own video has its own margin and keeps the top and bottom zones free (grammar).
@@ -26,17 +28,17 @@ Social media creatives are the images and videos of posts. All formats speak one
 ## Assets
 
 - content-studio `studio/public/content-system.js` (grammar), `studio/brands/rj.js` (brand), `studio/public/brand/rj-lockup-ink.svg` and `rj-lockup-white.svg`.
-- Rendered variants: `examples/brand/social.html`. It shows the five formats and the card on four grounds, drawn to scale from the grammar. Dark as a ground for posts: `open`. This package ships no template for creatives.
+- Rendered variants: `examples/brand/social.html`. It shows the five formats and the card on four grounds, drawn to scale from the grammar. Dark as a ground for posts is not produced until the owner decides. This package ships no template for creatives.
 
 ## Variants
 
 | Axis | Rule |
 | --- | --- |
 | Ground and colour | Light ground with ink, accent ground with white type (closing statement), photo with white type over a scrim. Muted type on the accent: see the grammar. |
-| Topic | Topics are the content pillars in content-studio `pillars.md`. A visual rule per pillar: `open`. |
-| Audience | Audiences are in content-studio `audience.md`. A visual rule per audience: `open`. |
-| Format and size | 4:5 at 1080 × 1350. 9:16 at 1080 × 1920. Carousel: PDF with 5 to 8 pages at 1080 × 1350. Other sizes: `open`. |
-| Language and direction | `open`: no rule per language. |
+| Topic | Topics are the content pillars in content-studio `pillars.md`. One design for every topic; only the text changes. |
+| Audience | Audiences are in content-studio `audience.md`. One design for every audience; only the text changes. |
+| Format and size | 4:5 at 1080 × 1350. 9:16 at 1080 × 1920. Carousel: PDF with 5 to 8 pages at 1080 × 1350. LinkedIn only; other platforms and sizes are not produced until the owner decides. |
+| Language and direction | One design for every language; only the text changes. |
 
 ## Do and don't
 
@@ -53,13 +55,13 @@ Don't:
 
 ## Fallback
 
-Better no image than an interchangeable one: the post is text only. A topic or an audience without a visual rule uses the light ground and the standard card. A format or size not listed here is not produced.
+Better no image than an interchangeable one: the post is text only. When in doubt, the post uses the light ground and the standard card. A format or size not listed here is not produced.
 
 ## Status
 
-`proposed`
+`approved`
 
-The content design system is in use since 01.12.2026. It is written down here from the sources and waits for the owner's approval as part of this standard. Open: rules per topic, audience and language, sizes for other platforms.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). LinkedIn only; one design for every topic, audience and language, only the text changes.
 
 ## Sources
 

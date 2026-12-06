@@ -8,25 +8,25 @@ Every value in these files comes from a source that the file names. No value is 
 
 | # | Area | File | Status |
 | --- | --- | --- | --- |
-| 1 | Primary Logo | [01-primary-logo.md](01-primary-logo.md) | `proposed` |
-| 2 | Logomark | [02-logomark.md](02-logomark.md) | `proposed` |
-| 3 | Logo Clearspace | [03-logo-clearspace.md](03-logo-clearspace.md) | `proposed` |
-| 4 | Primary Typeface | [04-primary-typeface.md](04-primary-typeface.md) | `proposed` |
-| 5 | Typeface Hierarchy | [05-typeface-hierarchy.md](05-typeface-hierarchy.md) | `proposed` |
-| 6 | Color Palette | [06-color-palette.md](06-color-palette.md) | `proposed` |
-| 7 | Brand Imagery | [07-brand-imagery.md](07-brand-imagery.md) | `proposed` |
-| 8 | Graphic Patterns | [08-graphic-patterns.md](08-graphic-patterns.md) | `proposed` |
-| 9 | Social Media Creatives | [09-social-media-creatives.md](09-social-media-creatives.md) | `proposed` |
-| 10 | Social Media Page Banners | [10-social-media-page-banners.md](10-social-media-page-banners.md) | `proposed` |
-| 11 | Brand Mockups | [11-brand-mockups.md](11-brand-mockups.md) | `proposed` |
-| 12 | Business Card | [12-business-card.md](12-business-card.md) | `proposed` |
-| 13 | Brand Billboard | [13-brand-billboard.md](13-brand-billboard.md) | `proposed` |
-| 14 | Brand Merch | [14-brand-merch.md](14-brand-merch.md) | `proposed` |
-| 15 | Conference Display | [15-conference-display.md](15-conference-display.md) | `proposed` |
+| 1 | Primary Logo | [01-primary-logo.md](01-primary-logo.md) | `approved` |
+| 2 | Logomark | [02-logomark.md](02-logomark.md) | `approved` |
+| 3 | Logo Clearspace | [03-logo-clearspace.md](03-logo-clearspace.md) | `approved` |
+| 4 | Primary Typeface | [04-primary-typeface.md](04-primary-typeface.md) | `approved` |
+| 5 | Typeface Hierarchy | [05-typeface-hierarchy.md](05-typeface-hierarchy.md) | `approved` |
+| 6 | Color Palette | [06-color-palette.md](06-color-palette.md) | `approved` |
+| 7 | Brand Imagery | [07-brand-imagery.md](07-brand-imagery.md) | `approved` |
+| 8 | Graphic Patterns | [08-graphic-patterns.md](08-graphic-patterns.md) | `approved` |
+| 9 | Social Media Creatives | [09-social-media-creatives.md](09-social-media-creatives.md) | `approved` |
+| 10 | Social Media Page Banners | [10-social-media-page-banners.md](10-social-media-page-banners.md) | `approved` |
+| 11 | Brand Mockups | [11-brand-mockups.md](11-brand-mockups.md) | `approved` |
+| 12 | Business Card | [12-business-card.md](12-business-card.md) | `approved` |
+| 13 | Brand Billboard | [13-brand-billboard.md](13-brand-billboard.md) | `approved` |
+| 14 | Brand Merch | [14-brand-merch.md](14-brand-merch.md) | `approved` |
+| 15 | Conference Display | [15-conference-display.md](15-conference-display.md) | `approved` |
 
 ## Machine readable standard
 
-`brand/standard.json` (import `@ehsanrajol/rj-design-system/brand/standard.json`) holds colours, fonts, type roles, assets and one status per variant: `approved`, `proposed` or `open`. Only the LinkedIn cover is `approved`. The grounds are `proposed`. The pattern, all other banners and the clearspace measures are `open` until the owner decides. `test/brand-standard.test.mjs` checks the file.
+`brand/standard.json` (import `@ehsanrajol/rj-design-system/brand/standard.json`) holds colours, fonts, type roles, assets, clearspace, print values and one status per variant: `approved`, `proposed` or `open`. All grounds (light, dark, accent, photo, and night for the LinkedIn cover only), the pattern and the LinkedIn, X and GitHub banners are `approved`. Other banners are `open` until the owner decides. `test/brand-standard.test.mjs` checks the file.
 
 <!-- Entscheidung von EOS: the status overview of the 15 areas stays in the table below, because test/brand-docs.test.mjs allows only this README and the 15 area files in this folder; no status.md. -->
 
@@ -82,7 +82,7 @@ A finding names a difference between two sources. Where code and the brand book 
 - "brand book 01.12.2026": the RJ. Design System brand book, state of 1 December 2026.
 - File paths name the repository first: rj-design-system (this package), ehsanrajol.com, content-studio.
 
-Rendered examples of areas 1 to 3: `examples/brand/identity.html`. Areas 9 and 10: [examples/brand/social.html](../../examples/brand/social.html). Area 12: [examples/brand/business-card.html](../../examples/brand/business-card.html). Area 13: [examples/brand/billboard.html](../../examples/brand/billboard.html). Area 14: [examples/brand/merch.html](../../examples/brand/merch.html). Area 15: [examples/brand/conference.html](../../examples/brand/conference.html). Area 11, scenes of areas 9, 10 and 12 to 15: [examples/brand/mockups.html](../../examples/brand/mockups.html). The order of realisation of areas 12 to 15 is `open`: it is the owner's decision. The logo files are in `brand/`.
+Rendered examples of areas 1 to 3: `examples/brand/identity.html`. Areas 9 and 10: [examples/brand/social.html](../../examples/brand/social.html). Area 12: [examples/brand/business-card.html](../../examples/brand/business-card.html). Area 13: [examples/brand/billboard.html](../../examples/brand/billboard.html). Area 14: [examples/brand/merch.html](../../examples/brand/merch.html). Area 15: [examples/brand/conference.html](../../examples/brand/conference.html). Area 11, scenes of areas 9, 10 and 12 to 15: [examples/brand/mockups.html](../../examples/brand/mockups.html). The order of realisation of areas 12 to 15 was decided by the owner on 06.12.2026: business card, then slides, then merch, then billboard. The logo files are in `brand/`.
 
 Rendered examples of areas 7 and 8: `examples/brand/imagery-and-patterns.html`. The pattern generators are in `src/patterns.js`.
 
