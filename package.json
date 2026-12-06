@@ -15,6 +15,7 @@
     "fonts/",
     "src/",
     "docs/",
+    "ai/",
     "examples/",
     "brand/"
   ],
@@ -40,6 +41,7 @@
     "./layout.css": "./src/layout.css",
     "./react":"./src/react.js",
     "./brand/*": "./brand/*",
+    "./ai/*": "./ai/*",
     "./package.json": "./package.json"
   },
   "peerDependencies": {

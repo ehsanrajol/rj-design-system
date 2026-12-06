@@ -1,0 +1,48 @@
+[
+  {
+    "id": "color-dark",
+    "kind": "token",
+    "tokenPath": "color.dark",
+    "purpose": "Default dark theme colours: surfaces, text, borders, accent, status colours and chart colours.",
+    "api": { "props": [], "attributes": ["data-theme"], "slots": [], "events": [] },
+    "states": {
+      "default": { "applies": false, "notes": "" },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
+    "do": ["Use the CSS variables from tokens.css.", "Use accent-ink for accent text on dark surfaces."],
+    "dont": ["Do not copy hex values into components.", "Do not use accent as text colour on dark surfaces."],
+    "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "color-light",
+    "kind": "token",
+    "tokenPath": "color.light",
+    "purpose": "Light theme colours with the same names as the dark theme, following the website palette.",
+    "api": { "props": [], "attributes": ["data-theme"], "slots": [], "events": [] },
+    "states": {
+      "default": { "applies": false, "notes": "" },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
+    "do": ["Switch themes with the data-theme attribute on the root element.", "Use the same variable names in both themes."],
+    "dont": ["Do not hard-code a theme in components.", "Do not mix light and dark values on one surface."],
+    "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
+    "since": "2.1.0"
+  }
+]
