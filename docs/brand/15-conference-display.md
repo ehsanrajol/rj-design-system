@@ -10,18 +10,18 @@ The conference display carries the brand on slides, a roll-up and the stage scre
 
 - Four templates in `examples/brand/conference.html`: title slide, section slide, roll-up and stage screen.
 - Slides and stage screen: 16:9 formats. Title slide and section slide 1920 × 1080 px. Stage screen 16:9 as well. 1920 × 1080 was proposed by EOS and approved with the area on 06.12.2026.
-- Title slide: tag, title, speaker line bottom left, lockup bottom right. Section slide: number and section title on the accent. Stage screen: lockup and talk title only.
-- Roll-up: portrait, 85 × 200 cm (owner, 06.12.2026; ratio 1 : 2.35). The lockup stands at eye level in the upper part; the lower 18 % stay free.
-- Every template shows the lockup with the clearspace of area 3 (2 P on every side). The value is taken from `03-logo-clearspace.md` and depends on it.
+- Title slide: the metal RJ on night, cropped by the left and the top edge; talk title on the right, speaker and event below it. Section slide: number and section title on light, one blue dot bottom right. Stage screen: the metal RJ and the talk title only.
+- Roll-up: portrait, 85 × 200 cm (owner, 06.12.2026; ratio 1 : 2.35). The metal RJ stands at eye level in the upper part, the website below it, no name; the lower 18 % stay free.
+- The letters RJ are the outline of `brand/rj-icon.svg` (Jost 500); the brand period is 0.13 of the letter size and the only blue on night (`#3a4cf0`). A lockup used on a slide keeps the clearspace of area 3.
 - Type sizes scale with the height of the template. Slide text stays short; the title is the largest element.
-- Allowed colours: light, dark and accent grounds from the tokens. Ink lockup on light, white lockup on dark and accent.
+- Allowed colours: light and night (dark) grounds from the tokens. Ink on light, white or metal on night; blue only for the period, the bullets and one dot.
 - Print colour values for the roll-up: as in area 6 (accent Pantone 2736 C, CMYK 87/78/0/24).
 - Order of realisation of the applications (owner, 06.12.2026): business card, then slides, then merch, then billboard.
 - Nothing is printed or ordered by this area.
 
 ### Lead design
 
-The owner approved this slide set on 06.12.2026. It follows the business card (area 12): the liquid-metal RJ on night for opening, closing and the stage; light, calm slides with one blue dot for the content. Measures in the rules above stay until the template page is redrawn. Next step: the template page is redrawn in the slide style.
+The owner approved this slide set on 06.12.2026. It follows the business card (area 12): the liquid-metal RJ on night for opening, closing and the stage; light, calm slides with one blue dot for the content. The template page is drawn in this style.
 
 | Slide | Ground | Content |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Pictures: `../brand-mockups/conference/` (each slide flat, and the stage screen 
 - Template page: `examples/brand/conference.html`.
 - Slide template: `templates/slides/RJ-slides-template.pptx`.
 - Pictures: `docs/brand-mockups/conference/`.
-- The page uses `brand/rj-lockup-ink.svg` and `brand/rj-lockup-white.svg` unchanged.
+- The letters are the outline of `brand/rj-icon.svg` (Jost 500), unchanged.
 
 ## Variants
 
@@ -66,7 +66,7 @@ Pictures: `../brand-mockups/conference/` (each slide flat, and the stage screen 
 Do:
 
 - Keep one title per slide.
-- Keep the clearspace around the lockup.
+- Keep blue to the period, the bullets and one dot.
 
 Don't:
 
@@ -75,17 +75,17 @@ Don't:
 
 ## Fallback
 
-A slide without a decided ground uses the dark ground. A format not listed here is not produced until the owner decides.
+A slide without a decided layout uses the light content slide; the roll-up uses night with the metal letters. A format not listed here is not produced until the owner decides.
 
 ## Status
 
 `approved`
 
-Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Roll-up 85 × 200 cm; the slide set is the approved design direction; slides are second in the order of realisation. Next step: the template page is redrawn in the slide style.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Roll-up 85 × 200 cm; the slide set is the approved design direction; slides are second in the order of realisation. The template page is drawn in the slide style (06.12.2026).
 
 ## Sources
 
 - `03-logo-clearspace.md` (clearspace).
-- rj-design-system `brand/rj-lockup-ink.svg`, `brand/rj-lockup-white.svg`, `tokens.css`.
+- rj-design-system `brand/rj-icon.svg`, `tokens.css`.
 - Brief EHS-2400 (title and section slide 16:9, roll-up, stage screen).
 - Owner decisions of 06.12.2026, Linear EHS-2378 (slide set, roll-up without name, template for PowerPoint and Google Slides).

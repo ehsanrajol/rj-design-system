@@ -4,77 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RJ. Conference display: slides, stage screen and roll-up</title>
-  <!-- Brand standard area 15 (docs/brand). Static page, no script. Nothing is printed or ordered. -->
+  <!-- Brand standard area 15 (docs/brand). Static page, no script. Nothing is printed or ordered. Titles, names and events are placeholders. Slide style approved by the owner on 06.12.2026. -->
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="../../tokens.css">
   <link rel="stylesheet" href="applications.css">
   <style>
-    /* Slides and stage screen: every measure is a share of the height. */
-    .slide { aspect-ratio: 16 / 9; --e: 11cqh; }
-    .slide .bar { left: var(--e); top: calc(var(--e) + 0.9cqh); width: 4.4cqh; height: 0.6cqh; background: var(--g-accent); }
-    .slide[data-ground="accent"] .bar, .slide[data-ground="dark"] .bar, .slide[data-ground="cover"] .bar { background: currentColor; }
-    .slide .tag { left: calc(var(--e) + 6.4cqh); top: var(--e); font-size: 2.4cqh; line-height: 1; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-    .slide .title { left: var(--e); right: 22cqw; top: 24cqh; font-size: 11cqh; line-height: 1.04; font-weight: 500; letter-spacing: -0.035em; }
-    .slide .speaker { left: var(--e); bottom: var(--e); font-size: 3.2cqh; line-height: 1; color: var(--muted); }
-    .slide .lockup { right: var(--e); bottom: var(--e); height: 9cqh; }
-    .slide .number { left: var(--e); top: 22cqh; font-size: 30cqh; line-height: 0.9; font-weight: 500; letter-spacing: -0.04em; }
-    .slide .number + .title { top: auto; bottom: 22cqh; font-size: 9cqh; }
-    .slide.stage .lockup { left: var(--e); right: auto; top: 50%; bottom: auto; height: 26cqh; transform: translateY(-50%); }
-    .slide.stage .title { left: 52cqw; right: var(--e); top: 50%; transform: translateY(-50%); font-size: 8.4cqh; }
-    .slide.stage .rule { left: 46cqw; top: 30cqh; bottom: 30cqh; width: 1px; background: var(--rule); }
-    /* Roll-up: every measure is a share of the width. The lower part stays free, it is hidden near the floor. */
-    .rollup { aspect-ratio: 100 / 235; --e: 10cqw; }
-    .rollup .lockup { left: var(--e); top: 14cqw; height: 20cqw; }
-    .rollup .message { left: var(--e); right: var(--e); top: 62cqw; font-size: 12.6cqw; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
-    .rollup .sub { left: var(--e); right: var(--e); top: 126cqw; font-size: 3.4cqw; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    .rollup .domain { left: var(--e); top: 162cqw; font-size: 5.4cqw; line-height: 1; }
+    .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .piece .art { inset: 0; width: 100%; height: 100%; }
+    /* Slides and stage screen: every measure is a share of the height. Left edge 6.25 % of the width. */
+    .slide { aspect-ratio: 16 / 9; --x: 6.25cqw; }
+    .slide[data-ground="dark"] { background: var(--g-dark); }
+    .slide .head { left: var(--x); top: 15cqh; font-size: 6.4cqh; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+    .slide .foot { left: var(--x); bottom: 7cqh; font-size: 2.2cqh; line-height: 1; color: var(--muted); }
+    .slide .dot { right: var(--x); bottom: 10cqh; width: 4cqh; height: 4cqh; border-radius: 50%; background: var(--g-accent); }
+    .slide .side { left: 64.5cqw; right: var(--x); }
+    .slide .talk { top: 35cqh; font-size: 7.6cqh; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+    .slide .speaker { bottom: 9cqh; display: grid; gap: 1.2cqh; font-size: 2.8cqh; line-height: 1; font-weight: 500; }
+    .slide .speaker span { font-size: 2.2cqh; font-weight: 400; color: var(--muted); }
+    .slide .number { left: var(--x); top: 34cqh; font-size: 22cqh; line-height: 1; font-weight: 500; letter-spacing: -0.02em; }
+    .slide .number + .head { top: 61cqh; font-size: 5.4cqh; }
+    .slide .points { left: var(--x); top: 38cqh; display: grid; gap: 5cqh; font-size: 4cqh; line-height: 1.2; }
+    .slide .points li { display: flex; align-items: center; gap: 2.4cqh; }
+    .slide .points li::before { content: ""; width: 1.6cqh; height: 1.6cqh; border-radius: 50%; background: var(--g-accent); }
+    .slide .statement { left: var(--x); right: 40cqw; top: 50%; transform: translateY(-50%); font-size: 10cqh; line-height: 1.12; font-weight: 500; letter-spacing: -0.02em; }
+    .slide .statement b { font-weight: inherit; color: #3a4cf0; }
+    .slide .thanks { top: 42cqh; font-size: 10cqh; line-height: 1; font-weight: 500; letter-spacing: -0.02em; }
+    .slide .web { top: 57cqh; font-size: 3cqh; line-height: 1; font-weight: 500; }
+    .slide.stage .talk { left: auto; top: auto; right: var(--x); bottom: 9cqh; font-size: 3cqh; text-align: right; }
+    /* Roll-up, 85 × 200 cm: every measure is a share of the width. The lower 18 % stay free, they are hidden near the floor. */
+    .rollup { aspect-ratio: 85 / 200; background: var(--g-dark); color: var(--g-on-dark); --rule: rgba(255, 255, 255, 0.24); }
+    .rollup .web { left: 8cqw; top: 51cqh; font-size: 6.4cqw; line-height: 1; font-weight: 500; }
     .rollup .floor { left: 0; right: 0; bottom: 0; height: 18%; border-top: 1px dashed var(--rule); }
     .narrow { max-width: 248px; }
   </style>
 </head>
 <body>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- The letters RJ in Jost 500, outlined from brand/rj-icon.svg. -->
+      <path id="rj-letters" d="M192.4 155.1L130.4 155.1L130.4 356L164.3 356L164.3 279.9L185.2 279.9L235.7 356L276.8 356L219.9 276.2Q225.7 274.5 230.5 272.2L230.5 272.2Q246.6 264.4 255.7 250.4Q264.7 236.3 264.7 217.4Q264.7 198.4 255.7 184.5Q246.6 170.6 230.5 162.8Q214.5 155.1 192.4 155.1L192.4 155.1ZM190.9 251.8L164.3 251.8L164.3 184.4L190.9 184.4Q202.7 184.4 211.3 188.4Q219.9 192.4 224.8 199.9Q229.7 207.3 229.7 218.2L229.7 218.2Q229.7 228.9 224.8 236.5Q219.9 244.1 211.3 247.9Q202.7 251.8 190.9 251.8L190.9 251.8ZM259.0 381.3L259.0 381.3L240.9 406.2Q244.6 409.4 250.9 412.8Q257.2 416.3 265.7 418.7Q274.2 421.1 283.1 421.1L283.1 421.1Q294.3 421.1 304.0 418.4Q313.8 415.7 321.0 409.7Q328.1 403.6 332.0 394.5Q335.9 385.3 335.9 372.4L335.9 372.4L335.9 155.1L301.2 155.1L301.2 366.3Q301.2 379.8 294.8 385.4Q288.5 391.0 281.9 391.0L281.9 391.0Q274.7 391.0 268.7 388.3Q262.7 385.6 259.0 381.3Z "/>
+      <!-- Liquid metal: light silver with large, calm waves. -->
+      <linearGradient id="rj-metal" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#e4e6ea"/><stop offset="0.22" stop-color="#f7f8fa"/><stop offset="0.4" stop-color="#b5b9c1"/>
+        <stop offset="0.5" stop-color="#dde0e5"/><stop offset="0.68" stop-color="#f4f5f7"/><stop offset="0.84" stop-color="#c0c4cb"/>
+        <stop offset="1" stop-color="#eceef1"/>
+      </linearGradient>
+      <!-- A light grain over the metal. -->
+      <filter id="rj-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.18 0" result="grain"/>
+        <feComposite in="grain" in2="SourceGraphic" operator="in" result="g"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
   <main>
     <header>
       <span class="label">Brand standard · Area 15</span>
       <h1>Conference display</h1>
-      <p class="lead">Title slide, section slide and stage screen in 16:9, and the roll-up in portrait. The title is always the largest element.</p>
+      <p class="lead">The slide set follows the business card: the liquid-metal RJ on night opens, closes and fills the stage; light, calm slides with one blue dot carry the content. Slides and stage screen in 16:9, the roll-up in portrait.</p>
     </header>
 
     <section>
       <span class="label">Screen</span>
       <h2>Slides and stage screen</h2>
-      <p>1920 × 1080 px. One title per slide.</p>
+      <p>1920 × 1080 px. One title per slide. The full set with every layout is the slide template <code>templates/slides/RJ-slides-template.pptx</code>.</p>
       <ul class="grid two">
-        <li><div class="piece slide" data-template="title" data-format="16:9" id="slide-title" data-ground="dark"><i class="bar"></i><p class="tag">Talk</p><p class="title">Design systems that teams keep using.</p><p class="speaker">Ehsan Rajol · ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Title slide</strong>Tag, title, speaker line and lockup.</p></li>
-        <li><div class="piece slide" data-template="section" data-format="16:9" data-ground="accent" id="slide-section"><i class="bar"></i><p class="tag">Section</p><p class="number">02</p><p class="title">Tokens before components.</p></div><p class="cap"><strong>Section slide</strong>Number and section title on the accent.</p></li>
-        <li><div class="piece slide stage" data-template="stage" data-format="16:9" data-ground="cover" id="stage"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><i class="rule"></i><p class="title">Design systems that teams keep using.</p></div><p class="cap"><strong>Stage screen</strong>Lockup and talk title, read from the last row. No long text.</p></li>
+        <li><div class="piece slide" data-template="title" data-format="16:9" data-ground="dark" id="slide-title"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.3763 0 0 0.3763 -53.870 -65.565)" fill="url(#rj-metal)" filter="url(#rj-grain)"/><circle cx="91.57" cy="59.56" r="6.96" fill="#3a4cf0"/></svg><p class="side talk">Talk title, placeholder</p><p class="side speaker">Ehsan Rajol<span>Event name · 2027</span></p></div><p class="cap"><strong>Title slide</strong>Metal RJ on night, talk title on the right, speaker and event below.</p></li>
+        <li><div class="piece slide" data-template="section" data-format="16:9" data-ground="light" id="slide-section"><p class="number">02</p><p class="head">Section title</p><i class="dot"></i></div><p class="cap"><strong>Section slide</strong>Number and section title on light, one blue dot.</p></li>
+        <li><div class="piece slide" data-template="content" data-ground="light" id="slide-content"><p class="head">Slide title, placeholder</p><ul class="points"><li>First point in one short line</li><li>Second point in one short line</li><li>Third point in one short line</li></ul><p class="foot">Ehsan Rajol · Event name · 2027</p></div><p class="cap"><strong>Content slide</strong>Title and three short points, the bullets blue.</p></li>
+        <li><div class="piece slide" data-template="statement" data-ground="dark" id="slide-statement"><p class="statement">One clear sentence per slide<b>.</b></p><p class="foot">Ehsan Rajol · Event name · 2027</p></div><p class="cap"><strong>Statement</strong>One sentence on night, the period blue.</p></li>
+        <li><div class="piece slide" data-template="thanks" data-ground="dark" id="slide-thanks"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.3763 0 0 0.3763 -53.870 -61.965)" fill="url(#rj-metal)" filter="url(#rj-grain)"/><circle cx="91.57" cy="63.16" r="6.96" fill="#3a4cf0"/></svg><p class="side thanks">Thank you</p><p class="side web">ehsanrajol.com</p></div><p class="cap"><strong>Thank you</strong>Metal RJ on night, the website below.</p></li>
+        <li><div class="piece slide stage" data-template="stage" data-format="16:9" data-ground="dark" id="stage"><svg class="art" viewBox="0 0 160 90" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.3763 0 0 0.3763 -53.870 -65.565)" fill="url(#rj-metal)" filter="url(#rj-grain)"/><circle cx="91.57" cy="59.56" r="6.96" fill="#3a4cf0"/></svg><p class="talk">Talk title, placeholder</p></div><p class="cap"><strong>Stage screen</strong>Metal RJ and the talk title only, read from the last row.</p></li>
       </ul>
-      <div class="sub">
-        <h3>Grounds</h3>
-        <p>The title slide on the other grounds.</p>
-        <ul class="grid two">
-          <li><div class="piece slide" data-ground="light"><i class="bar"></i><p class="tag">Talk</p><p class="title">Design systems that teams keep using.</p><p class="speaker">Ehsan Rajol · ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Light</strong>Ink lockup.</p></li>
-          <li><div class="piece slide" data-ground="accent"><i class="bar"></i><p class="tag">Talk</p><p class="title">Design systems that teams keep using.</p><p class="speaker">Ehsan Rajol · ehsanrajol.com</p><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."></div><p class="cap"><strong>Accent</strong>White lockup.</p></li>
-        </ul>
-      </div>
-      <p>Fallback: a slide without a decided ground uses the dark ground. A format other than 16:9 is not produced.</p>
+      <p>Fallback: a slide without a decided layout uses the light content slide. A format other than 16:9 is not produced.</p>
     </section>
 
     <section>
       <span class="label">Print</span>
       <h2>Roll-up</h2>
-      <p>Portrait, ratio 1 : 2.35 as a stand-in. The lockup stands at eye level, the lower part below the dashed line stays free.</p>
+      <p>85 × 200 cm, portrait. The metal RJ stands at eye level in the upper part, the website below it, no name. The lower part below the dashed line stays free.</p>
       <ul class="grid">
-        <li><div class="narrow"><div class="piece rollup" data-template="roll-up" data-ground="dark" id="rollup-dark"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">Complex systems. Clear experiences.</p><p class="sub">Frontend engineering · Design systems · UX/UI</p><p class="domain">ehsanrajol.com</p><i class="floor"></i></div></div><p class="cap"><strong>Dark</strong>The standard and the fallback.</p></li>
-        <li><div class="narrow"><div class="piece rollup" data-template="roll-up" data-ground="light" id="rollup-light"><img class="lockup" src="../../brand/rj-lockup-ink.svg" alt="RJ. Ehsan Rajol."><p class="message">Complex systems. Clear experiences.</p><p class="sub">Frontend engineering · Design systems · UX/UI</p><p class="domain">ehsanrajol.com</p><i class="floor"></i></div></div><p class="cap"><strong>Light</strong>Ink lockup.</p></li>
-        <li><div class="narrow"><div class="piece rollup" data-template="roll-up" data-ground="accent" id="rollup-accent"><img class="lockup" src="../../brand/rj-lockup-white.svg" alt="RJ. Ehsan Rajol."><p class="message">Complex systems. Clear experiences.</p><p class="sub">Frontend engineering · Design systems · UX/UI</p><p class="domain">ehsanrajol.com</p><i class="floor"></i></div></div><p class="cap"><strong>Accent</strong>White lockup.</p></li>
+        <li><div class="narrow"><div class="piece rollup" data-template="roll-up" data-ground="dark" id="rollup-dark" role="img" aria-label="Roll-up: RJ. in liquid metal on night, ehsanrajol.com"><svg class="art" viewBox="0 0 85 200" aria-hidden="true"><use href="#rj-letters" transform="matrix(0.2688 0 0 0.2688 -37.600 -37.689)" fill="url(#rj-metal)" filter="url(#rj-grain)"/><circle cx="66.29" cy="51.68" r="4.97" fill="#3a4cf0"/></svg><p class="web">ehsanrajol.com</p><i class="floor"></i></div></div><p class="cap"><strong>Night</strong>The standard and the fallback.</p></li>
       </ul>
       <dl class="spec">
-        <dt>Format</dt><dd>Ratio 1 : 2.35 as a stand-in. Real size: open.</dd>
-        <dt>Lockup</dt><dd>With the clearspace of area 3.</dd>
+        <dt>Format</dt><dd>85 × 200 cm, ratio 1 : 2.35.</dd>
+        <dt>Letters</dt><dd>RJ in Jost 500 as liquid metal, cropped by the left and the top edge. The brand period in #3a4cf0.</dd>
         <dt>Print values</dt><dd>Pantone 2736 C, CMYK 87/78/0/24.</dd>
-        <dt>Fallback</dt><dd>The roll-up uses the dark ground with the white lockup.</dd>
-        <dt>Order</dt><dd>Order of realisation: open.</dd>
+        <dt>Fallback</dt><dd>The roll-up uses the night ground with the metal letters.</dd>
+        <dt>Order</dt><dd>Order of realisation: business card, then slides, then merch, then billboard.</dd>
       </dl>
     </section>
   </main>
