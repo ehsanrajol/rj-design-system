@@ -40,7 +40,7 @@ The owner approved this slide set on 06.12.2026. It follows the business card (a
 | Stage screen | Night, metal RJ | Talk title only |
 | Roll-up | Night, metal RJ | Website only, no name; lower part free |
 
-Template for PowerPoint and Google Slides: `templates/slides/RJ-slides-template.pptx`, 1920 × 1080 (16:9). Every slide above is a layout with placeholders; a chart example shows the brand colours. Google Slides opens the file directly. Typeface Jost: install `Jost-Regular.ttf` and `Jost-Medium.ttf` from the same folder (licence `OFL.txt`); in Google Slides, Jost is available in the font menu.
+Template for PowerPoint and Google Slides: `templates/slides/RJ-slides-template.pptx`, 1920 × 1080 (16:9). Every slide above is a layout with placeholders; a chart example shows the brand colours. Google Slides opens the file directly. Typeface Jost: embedded in the file for PowerPoint. Where the embedded fonts are not used (Keynote, older PowerPoint, previews), install `Jost-Regular.ttf` and `Jost-Medium.ttf` from the same folder (licence `OFL.txt`). Google Slides does not use embedded fonts; it has Jost in its font menu.
 
 Pictures: `../brand-mockups/conference/` (each slide flat, and the stage screen in a scene from a free mockup file). Titles, names and events in them are placeholders.
 
