@@ -13,6 +13,7 @@ Brand mockups show the identity in context, for presentations and case material.
 - The context (phone, profile page, desk, posts, rail, stage) is drawn in SVG as line drawings on one fixed dark ground.
 - Drawn scenes: only HTML and SVG, no raster image, no external image URL.
 - Photo scenes: free mockup files from the internet are allowed (owner decision of 05.12.2026). The finished pictures stand in `docs/brand-mockups/`. The source files are kept privately, because their licence does not allow passing them on.
+- The existing frames are enough: phone, browser, card, billboard, merch and conference. No new frames are added (owner, 06.12.2026).
 - Scene sizes: the frame of each scene is 4 : 3. The size of the piece inside is the one of its own area.
 - Entscheidung von EOS: areas 9 and 10 share `social.html`, because that page holds both templates.
 - Nothing is printed, published or ordered by this area.
@@ -28,9 +29,9 @@ Brand mockups show the identity in context, for presentations and case material.
 | --- | --- |
 | Ground and colour | The grounds of the framed template. The context uses the token colours. |
 | Topic | The scene stands for the area: social, banner, card, billboard, merch, conference. |
-| Audience | `open` |
-| Format and size | 4 : 3 scene frame. The piece keeps the format of its template. Other frames: `open`. |
-| Language and direction | `open`. The page is left to right. |
+| Audience | One set of scenes for every audience. |
+| Format and size | 4 : 3 scene frame. The piece keeps the format of its template. Frames: phone, browser, card, billboard, merch and conference; no new frames. |
+| Language and direction | The page is left to right. The lockup is never mirrored. |
 
 ## Do and don't
 
@@ -51,9 +52,9 @@ A scene without a decided context shows the framed template alone on the dark gr
 
 ## Status
 
-`proposed`
+`approved`
 
-The page is written down from the templates and waits for the owner's approval. Open: the audience rule, other frames, a Playwright harness run.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). The existing frames (phone, browser, card, billboard, merch, conference) are enough; no new frames.
 
 ## Sources
 

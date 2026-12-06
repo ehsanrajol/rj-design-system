@@ -9,19 +9,19 @@ The conference display carries the brand on slides, a roll-up and the stage scre
 ## Rules
 
 - Four templates in `examples/brand/conference.html`: title slide, section slide, roll-up and stage screen.
-- Slides and stage screen: 16:9 formats. Title slide and section slide 1920 × 1080 px. Stage screen 16:9 as well. Entscheidung von EOS: 1920 × 1080 is the smallest safe proposal.
+- Slides and stage screen: 16:9 formats. Title slide and section slide 1920 × 1080 px. Stage screen 16:9 as well. 1920 × 1080 was proposed by EOS and approved with the area on 06.12.2026.
 - Title slide: tag, title, speaker line bottom left, lockup bottom right. Section slide: number and section title on the accent. Stage screen: lockup and talk title only.
-- Roll-up: portrait, ratio 1 : 2.35 as a stand-in. Real size: `open`. The lockup stands at eye level in the upper part; the lower 18 % stay free.
+- Roll-up: portrait, 85 × 200 cm (owner, 06.12.2026; ratio 1 : 2.35). The lockup stands at eye level in the upper part; the lower 18 % stay free.
 - Every template shows the lockup with the clearspace of area 3 (2 P on every side). The value is taken from `03-logo-clearspace.md` and depends on it.
 - Type sizes scale with the height of the template. Slide text stays short; the title is the largest element.
 - Allowed colours: light, dark and accent grounds from the tokens. Ink lockup on light, white lockup on dark and accent.
-- Print colour values (CMYK, Pantone) for the roll-up: `open`.
-- Order of realisation of areas 12 to 15: `open`. This is the owner's decision.
+- Print colour values for the roll-up: as in area 6 (accent Pantone 2736 C, CMYK 87/78/0/24).
+- Order of realisation of the applications (owner, 06.12.2026): business card, then slides, then merch, then billboard.
 - Nothing is printed or ordered by this area.
 
 ### Lead design
 
-The owner approved this slide set on 06.12.2026. It follows the business card (area 12): the liquid-metal RJ on night for opening, closing and the stage; light, calm slides with one blue dot for the content. Measures in the rules above stay until the template page is redrawn.
+The owner approved this slide set on 06.12.2026. It follows the business card (area 12): the liquid-metal RJ on night for opening, closing and the stage; light, calm slides with one blue dot for the content. Measures in the rules above stay until the template page is redrawn. Next step: the template page is redrawn in the slide style.
 
 | Slide | Ground | Content |
 | --- | --- | --- |
@@ -56,10 +56,10 @@ Pictures: `../brand-mockups/conference/` (each slide flat, and the stage screen 
 | Axis | Rule |
 | --- | --- |
 | Ground and colour | Light, dark and accent. Ink or white lockup as in the rules. |
-| Topic | `open` |
-| Audience | `open` |
-| Format and size | 16:9 for the title slide, the section slide and the stage screen. Roll-up: ratio stand-in, real size `open`. |
-| Language and direction | `open`. The templates are left to right. |
+| Topic | One slide set for every topic. |
+| Audience | One slide set for every audience. |
+| Format and size | 16:9 for the title slide, the section slide and the stage screen. Roll-up: 85 × 200 cm. |
+| Language and direction | The templates are left to right. The lockup is never mirrored. |
 
 ## Do and don't
 
@@ -79,9 +79,9 @@ A slide without a decided ground uses the dark ground. A format not listed here 
 
 ## Status
 
-`proposed`
+`approved`
 
-The slide set is approved by the owner as the design direction (06.12.2026). The template page is not yet redrawn in it, so the area stays `proposed`. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented. Open: the order of realisation, the roll-up size, CMYK and Pantone values.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Roll-up 85 × 200 cm; the slide set is the approved design direction; slides are second in the order of realisation. Next step: the template page is redrawn in the slide style.
 
 ## Sources
 

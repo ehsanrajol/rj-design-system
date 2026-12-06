@@ -42,11 +42,11 @@ test("the banner size is one parameter and every ground renders", () => {
   assert.ok(read("docs/brand/10-social-media-page-banners.md").includes("1584 × 396"));
 });
 
-test("areas 9 and 10 are proposed with a fallback, and the page is linked", () => {
+test("areas 9 and 10 are approved by the owner with a fallback, and the page is linked", () => {
   for (const file of AREA_FILES) {
     const text = read(file);
     assert.deepEqual(applicationProblems(file, text), []);
-    assert.ok(/\n## Status\n\n`proposed`\n/.test(text), file);
+    assert.ok(/\n## Status\n\n`approved`\n\nApproved by the owner on 06\.12\.2026/.test(text), file);
   }
   assert.ok(read("docs/brand/README.md").includes("examples/brand/social.html"));
   assert.ok(read("docs/quality-bar.md").includes("examples/brand/social.html"));
@@ -56,7 +56,7 @@ test("a missing fallback and an approval without release are reported", () => {
   const [name] = AREA_FILES;
   const text = read(name);
   assert.deepEqual(applicationProblems(name, text.replace("\n## Fallback\n", "\n")), [`${name}: Fallback section is missing`]);
-  const approved = text.replace(/(\n## Status\n\n)`proposed`/, "$1`approved`");
+  const approved = text.replace(/(\n## Status\n\n)`approved`\n\nApproved by the owner on [^\n]*/, "$1`approved`");
   assert.deepEqual(applicationProblems(name, approved), [`${name}: status approved without a release`]);
   assert.deepEqual(applicationProblems(name, approved.replace("`approved`", "`approved`\n\nApproved by the owner on 01.01.2027.")), []);
 });
@@ -105,7 +105,7 @@ test("Billboard-Lesbarkeit: the doc names the word limit and the type height, th
   assert.ok(longMessages(long).length >= 1);
 });
 
-test("Merch und Konferenz: each template names placement, size, allowed colours or 16:9, and a fallback; no print colour value except open", () => {
+test("Merch und Konferenz: each template names placement, size, allowed colours or 16:9, and a fallback; print colours are the decided values", () => {
   const merch = read(PRINT_PAGES[2]);
   for (const good of ["tote-bag", "t-shirt", "sticker"]) {
     const block = merch.slice(merch.indexOf(`id="${good}"`)).split("</dl>")[0];
@@ -121,21 +121,21 @@ test("Merch und Konferenz: each template names placement, size, allowed colours 
     const text = read(file);
     assert.ok(/fallback/i.test(text), `${file}: fallback`);
     for (const line of text.split("\n")) {
-      if (/CMYK|Pantone/i.test(line)) assert.ok(/open/i.test(line), `${file}: print colour value without open: ${line.trim()}`);
+      if (/CMYK|Pantone/i.test(line)) assert.ok(/Pantone 2736 C, CMYK 87\/78\/0\/24/.test(line), `${file}: print colour differs from area 6: ${line.trim()}`);
     }
   }
 });
 
-test("Reihenfolge nicht angenommen: the order of realisation is open and the owner's decision", () => {
-  assert.ok(/order of realisation of areas 12 to 15 is `open`/i.test(read("docs/brand/README.md")));
-  for (const file of PRINT_FILES) assert.ok(/Order of realisation of areas 12 to 15: `open`/.test(read(file)), file);
+test("Reihenfolge: the owner's order of realisation (06.12.2026) stands in the README and in areas 12 to 15", () => {
+  assert.ok(/order of realisation of areas 12 to 15 was decided by the owner on 06\.12\.2026: business card, then slides, then merch, then billboard/i.test(read("docs/brand/README.md")));
+  for (const file of PRINT_FILES) assert.ok(/business card, then slides, then merch, then billboard/.test(read(file)), file);
 });
 
-test("areas 12 to 15 are proposed with a fallback, and the pages are linked", () => {
+test("areas 12 to 15 are approved by the owner with a fallback, and the pages are linked", () => {
   for (const file of PRINT_FILES) {
     const text = read(file);
     assert.deepEqual(applicationProblems(file, text), []);
-    assert.ok(/\n## Status\n\n`(proposed|defined, not produced)`\n/.test(text), file);
+    assert.ok(/\n## Status\n\n`approved`\n\nApproved by the owner on 06\.12\.2026/.test(text), file);
   }
   for (const page of PRINT_PAGES) {
     assert.ok(read("docs/brand/README.md").includes(page), page);
@@ -180,17 +180,17 @@ test("Doku 11 nennt keine bezahlten Quellen und keine KI-Renders als Regel (Don'
   assert.ok(/photorealistic AI renders/.test(dontList) && /paid mockup files/.test(dontList));
 });
 
-test("areas 11 is proposed with a fallback, and the page is linked and listed", () => {
+test("area 11 is approved by the owner with a fallback, and the page is linked and listed", () => {
   const text = read(MOCKUP_DOC);
   assert.deepEqual(applicationProblems(MOCKUP_DOC, text), []);
-  assert.ok(/\n## Status\n\n`proposed`\n/.test(text));
+  assert.ok(/\n## Status\n\n`approved`\n\nApproved by the owner on 06\.12\.2026/.test(text));
   assert.ok(read("docs/brand/README.md").includes("examples/brand/mockups.html"));
   assert.ok(read("docs/quality-bar.md").includes("examples/brand/mockups.html"));
 });
 
-test("README: areas 9 to 15 are listed and none but 7 and 8 stay open", () => {
+test("README: areas 9 to 15 are listed as approved", () => {
   const readme = read("docs/brand/README.md");
-  for (let area = 9; area <= 15; area++) assert.ok(new RegExp(`\\| ${area} \\| [^|]+ \\| \\[[^\\]]+\\]\\([^)]+\\) \\| \`proposed\` \\|`).test(readme), `area ${area}`);
+  for (let area = 9; area <= 15; area++) assert.ok(new RegExp(`\\| ${area} \\| [^|]+ \\| \\[[^\\]]+\\]\\([^)]+\\) \\| \`approved\` \\|`).test(readme), `area ${area}`);
 });
 
 test("the new files hold no German", () => {

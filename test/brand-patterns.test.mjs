@@ -170,12 +170,11 @@ test("docs/brand/08 holds the generated contrast table", () => {
   assert.ok(read("docs/brand/08-graphic-patterns.md").includes(contrastTable()), `the table in docs/brand/08 is outdated:\n${contrastTable()}`);
 });
 
-test("docs/brand/07 and 08 are proposed and name rule, variants, fallback and the example page", () => {
+test("docs/brand/07 and 08 are approved by the owner and name rule, variants, fallback and the example page", () => {
   for (const file of ["07-brand-imagery.md", "08-graphic-patterns.md"]) {
     const doc = read(`docs/brand/${file}`);
-    assert.match(doc, /\n## Status\n\n`proposed`\n/, file);
+    assert.match(doc, /\n## Status\n\n`approved`\n\nApproved by the owner on 06\.12\.2026/, file);
     assert.ok(doc.includes("examples/brand/imagery-and-patterns.html"), file);
-    assert.ok(!/`approved`/.test(doc.split("## Status")[1].split("\n")[2]), file);
   }
   const patterns = read("docs/brand/08-graphic-patterns.md");
   for (const name of PATTERN_NAMES) assert.ok(patterns.includes(`\`${name}\``), `08 does not name ${name}`);

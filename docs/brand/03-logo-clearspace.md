@@ -15,7 +15,7 @@ Clearspace and minimum size keep the lockup and the app icon readable and free o
 - Not chosen: ½ X on every side, where X is the cap height of the letters (0.37 × the lockup height). It needs 16.2 px at the 46 px step of the website header, where 14.2 px are free.
 - Minimum size on screen: lockup 32 px high, app icon 16 px. Decided by the owner on 05.12.2026. At 24 px the name of the lockup is no longer legible in a render at real size.
 - The lockup minimum equals the smallest use today: `--brand-size: 34px` renders 32.3 px high.
-- Minimum size in print: lockup 8 mm high, app icon 5 mm. These values stay a proposal until a print proof exists (owner's decision of 05.12.2026). At 8 mm the name is set at about 2.8 mm, the period after "Rajol" is 0.25 mm and the divider 0.15 mm wide. A print proof does not exist: `open`.
+- Minimum size in print: lockup 10 mm high, app icon 6 mm. Decided by the owner on 06.12.2026; no print proof is needed for the approval. At 10 mm the name is set at about 3.5 mm.
 - Below the lockup minimum the app icon takes its place.
 - Rendered examples of every rule: `examples/brand/identity.html`, sections "Clearspace" and "Minimum size".
 
@@ -31,7 +31,7 @@ Clearspace and minimum size keep the lockup and the app icon readable and free o
 | Ground and colour | The same clearspace on every ground. On a photo the 3 : 1 rule of area 1 covers the clearspace too. |
 | Topic | The same for every topic. |
 | Audience | The same for every audience. |
-| Format and size | Screen, decided: lockup from 32 px, icon from 16 px. Print, a proposal until a print proof exists: lockup from 8 mm, icon from 5 mm. The clearspace scales with the mark. |
+| Format and size | Screen, decided: lockup from 32 px, icon from 16 px. Print, decided: lockup from 10 mm, icon from 6 mm. The clearspace scales with the mark. |
 | Language and direction | The same in every language. The lockup stays left to right. |
 
 ## Do and don't
@@ -44,7 +44,7 @@ Do:
 Don't:
 
 - Do not place type, an image edge or another mark inside the clearspace.
-- Do not use the lockup below 32 px on screen. In print the proposed limit is 8 mm.
+- Do not use the lockup below 32 px on screen. Do not use it below 10 mm in print.
 
 ## Fallback
 
@@ -52,9 +52,9 @@ Below the lockup minimum: the app icon. Below the icon minimum: the mark is not 
 
 ## Status
 
-`proposed`
+`approved`
 
-Decided by the owner on 05.12.2026: the clearspace of 2 P on every side, and the minimum sizes on screen (lockup 32 px, app icon 16 px). Still a proposal: the minimum sizes in print (lockup 8 mm, app icon 5 mm), until a print proof exists. The area stays `proposed` until the owner approves it as a whole. Open: a print proof.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Clearspace 2 P on every side and the screen minimum (lockup 32 px, app icon 16 px), both decided on 05.12.2026; print minimum lockup 10 mm high and app icon 6 mm, without a print proof.
 
 ## Sources
 

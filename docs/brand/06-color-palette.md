@@ -17,19 +17,20 @@ The palette is calm. One blue is the accent. Type size, white space and hairline
 - Blue is an accent, not a ground for content. It marks active states, contact, focus and small numbers. Exceptions: app icons and the primary action in apps.
 - No gradients. Shadows only on dialogs. No radii (`--radius: 0`).
 - Brand book names on the website: ground `canvas`, surfaces `paper`, text `ink`, secondary text `muted`, lines `line`; the grounds `dark` and `night` with their own on-colours. Content values: `ink` `#17191C`, `muted` `#646970`, `canvas` `#F7F7F5`, `paper` `#FFFFFF`, `line` `#D5D6D4`, `dim` `#A3A6AA`.
-- Finding: `line` is `#D5D6D4` in content-studio and `border` is `#dedfdd` in the light theme of this package. The mapping of the brand book names to the package tokens is `open`.
-- No new hue is added. A new colour needs the decision of the owner: `open`. This area uses only tokens that exist in `tokens.json`.
+- Finding (resolved 06.12.2026): `line` is `#D5D6D4` in content-studio and `border` is `#dedfdd` in the light theme of this package. The owner decided that the package token `#DEDFDD` (`border`, light) applies; content-studio aligns its `line` in phase 6.
+- No second hue: the brand blue is the only hue (owner, 06.12.2026). This area uses only tokens that exist in `tokens.json`.
+- Print: the accent is Pantone 2736 C, CMYK start value 87/78/0/24 (owner, 06.12.2026). A print proof confirms the value; it does not block its use.
 
 ### Roles and text colours
 
-Rule: a text colour is allowed on a ground only if the pair is in the contrast table below. A pair that is not listed is `open` and not used.
+Rule: a text colour is allowed on a ground only if the pair is in the contrast table below. A pair that is not listed is not used.
 
 | Token | Role | Allowed text colours |
 | --- | --- | --- |
 | `bg` | Page ground | `text`, `text-secondary`, `text-tertiary`, `accent-ink`, `success`, `danger`, `warning` |
 | `surface` | Cards, panels | `text` |
-| `surface-2` | Raised area | `open` |
-| `surface-3` | Raised area, inputs | `open` (`text-tertiary` fails here in the light theme) |
+| `surface-2` | Raised area | none listed, not used for text |
+| `surface-3` | Raised area, inputs | none listed, not used for text (`text-tertiary` fails here in the light theme) |
 | `accent` | Fill of the primary action, active state | `accent-contrast` |
 
 ### Grounds
@@ -40,7 +41,7 @@ Rule: four grounds. Text on each ground follows the table above.
 | --- | --- | --- | --- |
 | `light` | `data-theme="light"`, ground `bg` | `text`, `text-secondary` | Without `data-theme` the dark theme applies. |
 | `dark` | default, ground `bg` | `text`, `text-secondary` | Is the fallback of all other grounds. |
-| `night` | `open`: the values are not in this package | `open` | Use `dark`. |
+| `night` | `#06091D` (`colors.cover.base` in `brand/standard.json`), LinkedIn cover only | white, highlight `#C5D1FF` | Everywhere else: `dark`. |
 | `accent` | `accent` | `accent-contrast` | Where blue is not allowed, use `surface` with `accent-ink` type. |
 
 ### Contrast table
@@ -70,11 +71,11 @@ Generated from `tokens.json` by `test/brand-type-colour.test.mjs`; the test fail
 
 | Axis | Rule |
 | --- | --- |
-| Ground and colour | Light, dark, accent (white type) and photo (white type over a scrim). The ground `night` is named in the brand book; its values are not in this package: `open`. Contrast evidence: see the contrast table; pairs not in it are `open`. |
-| Topic | No colour per topic. Data series use `chart-1` to `chart-6`. Topic colours: `open`. |
-| Audience | `open`: no rule per audience. |
-| Format and size | Screen: CSS variables and JSON. Print values (CMYK, spot colour): `open`. |
-| Language and direction | `open`: no rule per language. |
+| Ground and colour | Light, dark, accent (white type) and photo (white type over a scrim). The ground `night` `#06091D` is used only for the LinkedIn cover (cover base); everywhere else `dark`. Contrast evidence: see the contrast table; pairs not in it are not used. |
+| Topic | No colour per topic. Data series use `chart-1` to `chart-6`. No topic colours: only the brand blue. |
+| Audience | One palette for every audience. |
+| Format and size | Screen: CSS variables and JSON. Print: accent Pantone 2736 C, CMYK 87/78/0/24. |
+| Language and direction | One palette for every language and direction. |
 
 ## Do and don't
 
@@ -90,13 +91,13 @@ Don't:
 
 ## Fallback
 
-Without `data-theme` the dark theme applies. The ground `night` falls back to `dark` until its values are set. The table of the grounds under Rules names the fallback per ground.
+Without `data-theme` the dark theme applies. The ground `night` is for the LinkedIn cover only; everywhere else `dark` applies. The table of the grounds under Rules names the fallback per ground.
 
 ## Status
 
-`proposed`
+`approved`
 
-The palette is in use. It is written down here from the sources and waits for the owner's approval as part of this standard. Open: contrast evidence for pairs outside the table, a new hue, the ground `night`, print values, the name mapping.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). `night` `#06091D` only for the LinkedIn cover, `dark` everywhere else; the accent in print is Pantone 2736 C, CMYK 87/78/0/24; the line colour is the package token `#DEDFDD`; no second hue.
 
 ## Sources
 

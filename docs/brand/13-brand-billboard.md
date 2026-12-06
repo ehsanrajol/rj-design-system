@@ -8,15 +8,15 @@ The billboard shows one message at a glance, from a distance and in a few second
 
 ## Rules
 
-- Landscape format. Template: `examples/brand/billboard.html`. The ratio is the one parameter of the template.
+- Sizes (owner, 06.12.2026): 18/1 large billboard 356 × 252 cm (landscape) and City-Light poster 119 × 175 cm (portrait). Template: `examples/brand/billboard.html`. The ratio is the one parameter of the template.
 - One message per billboard.
-- Readability rule: at most 7 words in the message. Entscheidung von EOS: 7 is the smallest safe proposal, the owner has not set a value.
-- Readability rule: the message is set at least 12 % of the billboard height (type height relative to the height). Entscheidung von EOS: 12 % is a proposal, the owner has not set a value.
+- Readability rule: at most 7 words in the message. Set by the owner on 06.12.2026.
+- Readability rule: the message is set at least 12 % of the billboard height (type height relative to the height). Set by the owner on 06.12.2026.
 - Layout: the message top left, the address bottom left, the lockup bottom right. Every measure is a share of the height: margin 14 %, type size 22 % (capital letters 15 % high), lockup 16 %.
 - The lockup is always present, with the clearspace of area 3 (2 P on every side, 0.28 × the lockup height). The value is taken from `03-logo-clearspace.md` and depends on it.
 - A photo is optional. On a photo the 3 : 1 contrast rule of area 1 applies. Stock photos and AI-generated scenes or people are not allowed.
-- Print colour values (CMYK, Pantone): `open`.
-- Order of realisation of areas 12 to 15: `open`. This is the owner's decision.
+- Print colour values: as in area 6 (accent Pantone 2736 C, CMYK 87/78/0/24).
+- Order of realisation of the applications (owner, 06.12.2026): business card, then slides, then merch, then billboard.
 - Nothing is printed or ordered by this area.
 
 ## Assets
@@ -29,10 +29,10 @@ The billboard shows one message at a glance, from a distance and in a few second
 | Axis | Rule |
 | --- | --- |
 | Ground and colour | Light, dark, accent and photo. Ink lockup on light, white lockup on dark, accent and photo. |
-| Topic | `open` |
-| Audience | `open` |
-| Format and size | Landscape. The template uses 3 : 1 as a stand-in. Real billboard sizes: `open`. |
-| Language and direction | `open`. The template is left to right. |
+| Topic | One template for every topic; only the message changes. |
+| Audience | One template for every audience; only the message changes. |
+| Format and size | 18/1 large billboard 356 × 252 cm and City-Light poster 119 × 175 cm. The template page still uses 3 : 1 as a stand-in. Other sizes are not produced until the owner decides. |
+| Language and direction | The template is left to right. The lockup is never mirrored. |
 
 ## Do and don't
 
@@ -52,9 +52,9 @@ A billboard without a photo uses the dark ground. A message over the word limit 
 
 ## Status
 
-`proposed`
+`approved`
 
-The template and the readability rule are written down and wait for the owner's approval. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented. Open: the order of realisation, real sizes, CMYK and Pantone values, the two readability limits, a viewing-distance test.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Sizes 18/1 large billboard 356 × 252 cm and City-Light poster 119 × 175 cm; readability at most 7 words and type at least 12 % of the height. The billboard is fourth in the order of realisation.
 
 ## Sources
 

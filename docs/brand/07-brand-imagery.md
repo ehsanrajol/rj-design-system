@@ -29,8 +29,8 @@ Brand imagery covers the photos and pictures that appear with the brand. It show
 - The human gesture matters more than the exact screen.
 - Own video: the owner speaks to the camera. At least one scene shows something (screen, sketch, object, place) instead of talking only. Recording: portrait, at eye level, daylight from the front, a quiet room.
 - Screen recording: for a tool, a workflow or a demo, at most 60 seconds.
-- Subjects per topic: the topics are the content pillars in content-studio `pillars.md`. A subject rule per pillar: `open`.
-- Subjects per audience: every draft is checked against the reader profiles in content-studio `audience.md`; a reader without a technical background must be able to picture the image. A subject rule per profile: `open`.
+- Subjects per topic: the topics are the content pillars in content-studio `pillars.md`. Subject per pillar (owner, 06.12.2026): Design shows a sketch or a screen, Engineering shows code or hands at work, Systems shows a whiteboard or a diagram. The diagram here is a photographed real moment, not an infographic.
+- Subjects per audience: every draft is checked against the reader profiles in content-studio `audience.md`; a reader without a technical background must be able to picture the image. There is no separate subject rule per profile.
 
 ### Framing and crops
 
@@ -42,7 +42,7 @@ All measures in px of the format, from the content grammar. Rendered to scale on
 | Square 1:1 | 1080 × 1080 | 160 | Square variant of the same frame. |
 | Own video 9:16 | 1080 × 1920 | 100 at the sides | 230 at the top and 470 at the bottom stay free for the controls of the apps. The upper third (the face) stays in the frame when the picture is cropped or zoomed. |
 | Cover | 2000 × 667 | 72 | The photo stands on the ground `#06091D`. Lockup 80 high, headline 104. |
-| 16:9 | `open` | `open` | No source holds a 16:9 frame. |
+| 16:9 | the size of the piece | the 4:5 margin, scaled | The same frame as 4:5: margin, tag and lockup scale with the format (owner, 06.12.2026). |
 
 ### Treatment
 
@@ -65,11 +65,11 @@ All measures in px of the format, from the content grammar. Rendered to scale on
 
 | Axis | Rule |
 | --- | --- |
-| Ground and colour | Photo with white type over a scrim, in the styles `natur` and `blau`. Cover: photo on `#06091D`. A photo on the light ground without overlay: `open`. |
-| Topic | One look for every topic. A subject rule per content pillar: `open`. |
-| Audience | One look for every audience. Every draft is checked against the reader profiles. A subject rule per profile: `open`. |
-| Format and size | 4:5 at 1080 × 1350, 1:1 at 1080 × 1080, 9:16 at 1080 × 1920, cover at 2000 × 667. 16:9, print and other sizes: `open`. |
-| Language and direction | The overlay follows the language of the post. The lockup stays left to right and bottom left. A mirrored frame for AR and FA: `open`. |
+| Ground and colour | Photo with white type over a scrim, in the styles `natur` and `blau`. Cover: photo on `#06091D`. A photo on the light ground without overlay is not produced until the owner decides. |
+| Topic | One look for every topic. Subject per pillar: Design a sketch or screen, Engineering code or hands at work, Systems a whiteboard or diagram. |
+| Audience | One look for every audience. Every draft is checked against the reader profiles. No subject rule per profile. |
+| Format and size | 4:5 at 1080 × 1350, 1:1 at 1080 × 1080, 9:16 at 1080 × 1920, cover at 2000 × 667. 16:9 in the frame of 4:5, scaled. Print and other sizes: not produced until the owner decides. |
+| Language and direction | The overlay follows the language of the post. The lockup stays left to right and bottom left. AR and FA: the text is right-aligned; the lockup stays unchanged and is never mirrored. |
 
 ## Do and don't
 
@@ -90,13 +90,13 @@ Don't:
 
 ## Fallback
 
-If no suitable own photo exists, the surface takes the period pattern, the plain ground or a graphic card, or the post is text only. A format without a rule (16:9, print) is not produced until the owner decides.
+If no suitable own photo exists, the surface takes the period pattern, the plain ground or a graphic card, or the post is text only. A format without a rule (print) is not produced until the owner decides.
 
 ## Status
 
-`proposed`
+`approved`
 
-The rules for post images are in use. They are written down here from the sources, with frames and treatment, and wait for the owner's approval as part of this standard. Decided by the owner on 5 December 2026: own photos only, no stock photo, and no own photo in this package. Open: a subject rule per pillar and per reader profile, 16:9 and print, right-to-left frames.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Own photos only (decided by the owner on 5 December 2026); subject per pillar (Design a sketch or screen, Engineering code or hands at work, Systems a whiteboard or diagram); 16:9 uses the frame of 4:5, scaled; in AR and FA the text is right-aligned and the lockup is never mirrored.
 
 ## Sources
 
