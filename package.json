@@ -1,6 +1,6 @@
 {
   "name": "@ehsanrajol/rj-design-system",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "RJ. Design System: brand tokens (CSS and JSON) and the Jost typeface for EOS, ehsanrajol.com, Content Studio and Style.",
   "license": "MIT",
   "repository": {
@@ -39,7 +39,7 @@
     "./conformance.js": "./src/conformance.js",
     "./layout.js": "./src/layout.js",
     "./layout.css": "./src/layout.css",
-    "./react":"./src/react.js",
+    "./react": "./src/react.js",
     "./brand/*": "./brand/*",
     "./ai/*": "./ai/*",
     "./package.json": "./package.json"
