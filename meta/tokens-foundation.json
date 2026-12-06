@@ -1,0 +1,71 @@
+[
+  {
+    "id": "foundation-space",
+    "kind": "token",
+    "tokenPath": "foundation.space",
+    "purpose": "Spacing scale from 4px to 48px for padding, gaps and margins.",
+    "api": { "props": [], "attributes": [], "slots": [], "events": [] },
+    "states": {
+      "default": { "applies": false, "notes": "" },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
+    "do": ["Use the --space-N variables for every distance."],
+    "dont": ["Do not use free pixel values between the steps."],
+    "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "foundation-breakpoint",
+    "kind": "token",
+    "tokenPath": "foundation.breakpoint",
+    "purpose": "Viewport widths from 320px to 1440px for responsive layouts.",
+    "api": { "props": [], "attributes": [], "slots": [], "events": [] },
+    "states": {
+      "default": { "applies": false, "notes": "" },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
+    "do": ["Design for 390px and 1440px first."],
+    "dont": ["Do not add breakpoints outside this list."],
+    "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
+    "since": "2.1.0"
+  },
+  {
+    "id": "foundation-duration",
+    "kind": "token",
+    "tokenPath": "foundation.duration",
+    "purpose": "Motion durations from fast to stage.",
+    "api": { "props": [], "attributes": [], "slots": [], "events": [] },
+    "states": {
+      "default": { "applies": false, "notes": "" },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
+    "do": ["Respect prefers-reduced-motion when using durations."],
+    "dont": ["Do not use free millisecond values."],
+    "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
+    "since": "2.1.0"
+  }
+]
