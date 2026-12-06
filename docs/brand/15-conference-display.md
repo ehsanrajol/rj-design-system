@@ -19,9 +19,36 @@ The conference display carries the brand on slides, a roll-up and the stage scre
 - Order of realisation of areas 12 to 15: `open`. This is the owner's decision.
 - Nothing is printed or ordered by this area.
 
+### Lead design
+
+The owner approved this slide set on 06.12.2026. It follows the business card (area 12): the liquid-metal RJ on night for opening, closing and the stage; light, calm slides with one blue dot for the content. Measures in the rules above stay until the template page is redrawn.
+
+| Slide | Ground | Content |
+| --- | --- | --- |
+| Title | Night, metal RJ | Talk title, speaker, event |
+| Agenda | Light | Up to four numbered points |
+| Section | Light | Number, section title, blue dot |
+| Content | Light | Title, three short points |
+| Statement | Night | One sentence, the period blue |
+| Big number | Night | One number, one line, source |
+| Image | Full bleed | Image, one-line caption |
+| Image and text | Light | Headline, two or three lines, image on the right half |
+| Quote | Night | Quote, name and role, blue quotation mark |
+| Before and after | Light | Two columns |
+| Process | Light | Four steps, the last one blue |
+| Thank you | Night, metal RJ | Thank you, website |
+| Stage screen | Night, metal RJ | Talk title only |
+| Roll-up | Night, metal RJ | Website only, no name; lower part free |
+
+Template for PowerPoint and Google Slides: `templates/slides/RJ-slides-template.pptx`, 1920 × 1080 (16:9). Every slide above is a layout with placeholders; a chart example shows the brand colours. Google Slides opens the file directly. Typeface Jost: embedded in the file for PowerPoint. Where the embedded fonts are not used (Keynote, older PowerPoint, previews), install `Jost-Regular.ttf` and `Jost-Medium.ttf` from the same folder (licence `OFL.txt`). Google Slides does not use embedded fonts; it has Jost in its font menu.
+
+Pictures: `../brand-mockups/conference/` (each slide flat, and the stage screen in a scene from a free mockup file). Titles, names and events in them are placeholders.
+
 ## Assets
 
 - Template page: `examples/brand/conference.html`.
+- Slide template: `templates/slides/RJ-slides-template.pptx`.
+- Pictures: `docs/brand-mockups/conference/`.
 - The page uses `brand/rj-lockup-ink.svg` and `brand/rj-lockup-white.svg` unchanged.
 
 ## Variants
@@ -54,10 +81,11 @@ A slide without a decided ground uses the dark ground. A format not listed here 
 
 `proposed`
 
-The templates are written down and wait for the owner's approval. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented. Open: the order of realisation, the roll-up size, CMYK and Pantone values.
+The slide set is approved by the owner as the design direction (06.12.2026). The template page is not yet redrawn in it, so the area stays `proposed`. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented. Open: the order of realisation, the roll-up size, CMYK and Pantone values.
 
 ## Sources
 
 - `03-logo-clearspace.md` (clearspace).
 - rj-design-system `brand/rj-lockup-ink.svg`, `brand/rj-lockup-white.svg`, `tokens.css`.
 - Brief EHS-2400 (title and section slide 16:9, roll-up, stage screen).
+- Owner decisions of 06.12.2026, Linear EHS-2378 (slide set, roll-up without name, template for PowerPoint and Google Slides).
