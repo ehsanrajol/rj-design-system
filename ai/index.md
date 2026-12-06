@@ -10,3 +10,12 @@ One rule file per area. Read this index first, then only the file you need.
   - foundation-space: Spacing scale from 4px to 48px for padding, gaps and margins.
   - foundation-breakpoint: Viewport widths from 320px to 1440px for responsive layouts.
   - foundation-duration: Motion durations from fast to stage.
+- [composites.md](composites.md): 8 items
+  - required-mark: Marks a field or group as required: a visible asterisk plus a visually hidden word for screen readers.
+  - field-group: Groups related controls such as radios in a fieldset with a legend, optional help text and a required mark.
+  - error-summary: Lists all form errors at the top of a form; each entry is a link that moves focus to the field.
+  - form: Validates fields with rules on submit, shows the error summary, focuses the first invalid field and reports the values.
+  - dialog: Modal dialog with title, content, optional actions and a close button; traps focus and returns it on close.
+  - confirm-dialog: Asks for a decision before an action: an alertdialog with a message, a cancel button and a confirm button.
+  - inline-message: Shows a message in the page flow with an icon and text for success, warning, error or info.
+  - toast: Short, dismissible message that appears over the page; success and info close by themselves, warning and error stay.
