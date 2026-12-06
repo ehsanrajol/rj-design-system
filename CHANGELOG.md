@@ -1,13 +1,19 @@
 # Changelog
 
-## 2.1.0 (unreleased)
+## 2.2.0
+
+- The brand standard ships in the package: `brand/standard.json` (version 1.1.0, all 15 areas approved by the owner on 06.12.2026), the lockups `brand/rj-lockup-ink.svg` and `brand/rj-lockup-white.svg` (brand period 0.13) and the app icons RJ., ST., OS., LR. and SY. in Jost 500. Import as `@ehsanrajol/rj-design-system/brand/<file>`.
+- `patterns.js`: the stressed period is twice the size of the grey periods and sits on a grid point.
+- Example pages for the business card and the conference display are drawn in the approved lead design.
+- Additive: no existing export, token or class name changes. 2.1.0 on npm did not contain `brand/`.
+
+## 2.1.0
 
 - Motion standard (`docs/motion.md`, approved 05.12.2026): new foundation tokens `duration-slow`, `duration-stage`, `easing-out`, `easing-in-out`, `distance-small`, `distance-medium`, `distance-large`, `stagger`, `blur`, `wait-threshold`, `loop-spinner` and `loop-skeleton`. Additive: no existing token changes.
 - Dialog and Toast follow pattern P2: they enter in `duration-normal` with a fade and a rise of `distance-small`, and leave in `duration-fast` with a fade. With `prefers-reduced-motion: reduce` they appear and disappear in one step. `close()` still hides the element at once for tests and reduced motion; the element is removed after the leave animation otherwise.
 - Spinner and skeleton use the loop tokens. Every transition of the package uses a duration token and `easing-out`.
 - Checker: `checkTokens` now reports `RJ-TOK-001` for a duration, a curve, a distance (in `@keyframes`) or a delay of motion that is written by hand.
 - Example page `examples/motion/index.html` shows P1 to P6 and S1 to S4. The browser tests run it with reduced motion and, in the extra project `chromium-motion`, with motion.
-- Entscheidung von EOS: the version in `package.json` is raised to the next minor version, `2.1.0`; the release follows the existing path in the README and the 2FA approval stays with the owner (offen).
 
 ## 2.0.0 (unreleased)
 

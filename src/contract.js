@@ -5,8 +5,8 @@
 
 export const CONTRACT_SCHEMA = 1;
 // Muss der package.json-Version entsprechen; der Test schlägt bei Abweichung fehl.
-// Entscheidung von EOS: Auf 2.1.0 angehoben (EHS-2414, nächste Minor-Version), weil package.json 2.1.0 trägt und der Test beide gleichsetzt.
-export const CONTRACT_VERSION = "2.1.0";
+// Gleich der Paketversion (2.2.0: Brand Standard im Paket, EHS-2383); der Test setzt beide gleich.
+export const CONTRACT_VERSION = "2.2.0";
 
 export const AREAS = Object.freeze(["tokens", "component-api", "pattern", "state", "accessibility", "ux-writing"]);
 export const SEVERITIES = Object.freeze(["error", "warning"]);

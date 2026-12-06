@@ -1,4 +1,4 @@
-# RJ. Design System 2.1.0: composites
+# RJ. Design System 2.2.0: composites
 
 <!-- Generated from meta/*.json by scripts/build.mjs, do not edit by hand. -->
 
