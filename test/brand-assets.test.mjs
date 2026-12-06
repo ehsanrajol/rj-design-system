@@ -19,8 +19,9 @@ const SOURCE = {
 };
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-test("brand/ holds exactly the six logo files", () => {
-  assert.deepEqual(readdirSync(new URL("brand/", root)).sort(), Object.keys(SOURCE).sort());
+test("brand/ holds exactly the six logo files and standard.json", () => {
+  // Entscheidung von EOS: standard.json (EHS-2456) must sit in brand/ for the export brand/standard.json; the list allows it, nothing else.
+  assert.deepEqual(readdirSync(new URL("brand/", root)).sort(), [...Object.keys(SOURCE), "standard.json"].sort());
 });
 
 test("every logo file is byte-identical to its source", () => {

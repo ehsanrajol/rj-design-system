@@ -24,6 +24,14 @@ Every value in these files comes from a source that the file names. No value is 
 | 14 | Brand Merch | [14-brand-merch.md](14-brand-merch.md) | `proposed` |
 | 15 | Conference Display | [15-conference-display.md](15-conference-display.md) | `proposed` |
 
+## Machine readable standard
+
+`brand/standard.json` (import `@ehsanrajol/rj-design-system/brand/standard.json`) holds colours, fonts, type roles, assets and one status per variant: `approved`, `proposed` or `open`. Only the LinkedIn cover is `approved`. The grounds are `proposed`. The pattern, all other banners and the clearspace measures are `open` until the owner decides. `test/brand-standard.test.mjs` checks the file.
+
+<!-- Entscheidung von EOS: the status overview of the 15 areas stays in the table below, because test/brand-docs.test.mjs allows only this README and the 15 area files in this folder; no status.md. -->
+
+Inter against Jost: settled, Jost applies. The brand book says Inter for post images, the code of content-studio sets Jost, and the code wins (see [04-primary-typeface.md](04-primary-typeface.md)).
+
 ## Status
 
 | Status | Meaning |

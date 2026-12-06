@@ -1,0 +1,58 @@
+{
+  "$description": "RJ. Brand Standard, machine readable. Every variant carries one status: approved, proposed or open. Values come from tokens.json and docs/brand/. A value that no source holds reads open.",
+  "version": "1.0.0",
+  "colors": {
+    "accent": "#192BC2",
+    "ink": "#17191C",
+    "muted": "#646970",
+    "canvas": "#F7F7F5",
+    "paper": "#FFFFFF",
+    "line": "#D5D6D4",
+    "dim": "#A3A6AA",
+    "onAccent": "#FFFFFF",
+    "onPhoto": "#FFFFFF",
+    "cover": { "base": "#06091D", "highlight": "#C5D1FF" }
+  },
+  "fonts": {
+    "family": "Jost",
+    "weights": [400, 500, 600],
+    "display": "Jost"
+  },
+  "radius": 0,
+  "headlineWeight": 500,
+  "headlineTracking": -0.035,
+  "typeRoles": {
+    "display-xl": { "size": "clamp(44px, 8vw, 104px)", "social": "104px" },
+    "display-l": { "size": "clamp(40px, 6.5vw, 88px)", "social": "88px" },
+    "heading-xl": { "size": "clamp(36px, 5.5vw, 76px)", "social": "76px" },
+    "heading-l": { "size": "clamp(32px, 4.5vw, 64px)", "social": "64px" },
+    "heading-m": { "size": "clamp(28px, 3.5vw, 52px)", "social": "52px" },
+    "lead": { "size": "20px", "social": "44px" },
+    "body": { "size": "17px", "social": "open" },
+    "small": { "size": "14px", "social": "26px" },
+    "label": { "size": "12px", "social": "26px" }
+  },
+  "assets": {
+    "lockup": { "ink": "brand/rj-lockup-ink.svg", "white": "brand/rj-lockup-white.svg" },
+    "appIcons": {
+      "RJ.": "brand/rj-icon.svg",
+      "ST.": "brand/st-icon.svg",
+      "OS.": "brand/os-icon.svg",
+      "LR.": "brand/lr-icon.svg"
+    }
+  },
+  "clearspace": "open",
+  "variants": {
+    "grounds": {
+      "light": { "status": "proposed" },
+      "dark": { "status": "proposed" },
+      "accent": { "status": "proposed" },
+      "photo": { "status": "proposed" }
+    },
+    "pattern": { "status": "open" },
+    "banners": {
+      "linkedin-cover": { "status": "approved" },
+      "other": { "status": "open" }
+    }
+  }
+}
