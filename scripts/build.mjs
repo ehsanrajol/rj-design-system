@@ -86,7 +86,9 @@ export function validateItem(item, t = tokens) {
 
 export function loadMeta(dir = new URL("meta/", root), t = tokens) {
   const items = readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
-    .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+    .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")))
+    // Entscheidung von EOS: token items stay first (stable sort), so the order and the first item are the same as before composites existed.
+    .sort((a, b) => (b?.kind === "token") - (a?.kind === "token"));
   const errors = items.flatMap((item) => validateItem(item, t));
   const seen = new Set();
   for (const { id } of items) {
@@ -98,14 +100,17 @@ export function loadMeta(dir = new URL("meta/", root), t = tokens) {
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Entscheidung von EOS: a composite id maps to its export by name (confirm-dialog -> createConfirmDialog in src/composites.js).
+const exportName = (id) => `create${id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("")}`;
 const source = (item, t) =>
-  item.tokenPath ? `tokens.json, path ${item.tokenPath} (${Object.keys(tokenAt(item.tokenPath, t)).length} tokens)` : "";
+  item.tokenPath ? `tokens.json, path ${item.tokenPath} (${Object.keys(tokenAt(item.tokenPath, t)).length} tokens)`
+    : item.kind === "composite" ? `src/composites.js, export ${exportName(item.id)}` : "";
 
 const section = (item, t) => [
   `## ${item.id}`,
   "",
   `- Kind: ${item.kind}`,
-  `- Source: ${source(item, t)}`,
+  ...(source(item, t) ? [`- Source: ${source(item, t)}`] : []),
   `- Since: ${item.since}`,
   `- Purpose: ${item.purpose}`,
   `- Accessibility: role ${item.accessibility.role}; name ${item.accessibility.name}; keyboard ${item.accessibility.keyboard}`,
@@ -117,15 +122,20 @@ const section = (item, t) => [
   `- UX writing: ${item.uxWriting}`,
 ].join("\n") + "\n";
 
-// Entscheidung von EOS: only kind "token" exists so far, so there is one rule file (ai/tokens.md); other kinds get their own file later.
+// Entscheidung von EOS: one rule file per kind (ai/tokens.md, ai/composites.md); the reference page still lists tokens only.
 export function outputs(items, version, t = tokens) {
   const list = items.filter((i) => i.kind === "token");
+  const composites = items.filter((i) => i.kind === "composite");
   const body = list.map((i) => section(i, t)).join("\n");
+  const compositeBody = composites.map((i) => section(i, t)).join("\n");
   const title = `RJ. Design System ${version}`;
+  const entry = (file, group) => `- [${file}](${file}): ${group.length} items\n${group.map((i) => `  - ${i.id}: ${i.purpose}`).join("\n")}\n`;
   return {
     "docs/reference/tokens.md": `# ${title}: token reference\n\n${GENERATED}\n\n${body}`,
-    "ai/index.md": `# ${title}: AI context\n\n${GENERATED}\n\nOne rule file per area. Read this index first, then only the file you need.\n\n- [tokens.md](tokens.md): ${list.length} items\n${list.map((i) => `  - ${i.id}: ${i.purpose}`).join("\n")}\n`,
+    "docs/reference/composites.md": `# ${title}: composite reference\n\n${GENERATED}\n\n${compositeBody}`,
+    "ai/index.md": `# ${title}: AI context\n\n${GENERATED}\n\nOne rule file per area. Read this index first, then only the file you need.\n\n${entry("tokens.md", list)}${entry("composites.md", composites)}`,
     "ai/tokens.md": `# ${title}: tokens\n\n${GENERATED}\n\n${body}`,
+    "ai/composites.md": `# ${title}: composites\n\n${GENERATED}\n\n${compositeBody}`,
     "examples/reference/index.html": `<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
