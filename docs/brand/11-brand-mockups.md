@@ -11,7 +11,8 @@ Brand mockups show the identity in context, for presentations and case material.
 - One page holds all scenes: `examples/brand/mockups.html`. One scene per area 9, 10, 12, 13, 14 and 15, marked `data-area`.
 - A scene frames one piece of the template page of its area. The address after `#` names the piece, and the template page shows that piece alone. The template stays the single source; the mockup does not copy its values.
 - The context (phone, profile page, desk, posts, rail, stage) is drawn in SVG as line drawings on one fixed dark ground.
-- Only HTML and SVG. No raster image, no external image URL.
+- Drawn scenes: only HTML and SVG, no raster image, no external image URL.
+- Photo scenes: free mockup files from the internet are allowed (owner decision of 05.12.2026). The finished pictures stand in `docs/brand-mockups/`. The source files are kept privately, because their licence does not allow passing them on.
 - Scene sizes: the frame of each scene is 4 : 3. The size of the piece inside is the one of its own area.
 - Entscheidung von EOS: areas 9 and 10 share `social.html`, because that page holds both templates.
 - Nothing is printed, published or ordered by this area.
@@ -41,7 +42,7 @@ Do:
 Don't:
 
 - Do not use photorealistic AI renders.
-- Do not use paid mockup files.
+- Do not use paid mockup files without the owner's consent.
 - Do not load an image from outside the package.
 
 ## Fallback
@@ -56,6 +57,7 @@ The page is written down from the templates and waits for the owner's approval. 
 
 ## Sources
 
+- Business card photo scenes: `docs/brand-mockups/business-card/`.
 - `examples/brand/social.html`, `business-card.html`, `billboard.html`, `merch.html`, `conference.html`.
 - rj-design-system `tokens.css`.
 - Brief EHS-2401 (scenes in HTML and SVG only).

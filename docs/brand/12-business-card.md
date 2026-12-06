@@ -22,6 +22,29 @@ The business card carries the identity and the contact details in print.
 - Order of realisation of areas 12 to 15: `open`. This is the owner's decision.
 - Nothing is printed or ordered by this area.
 
+### Lead design
+
+The owner chose this design on 06.12.2026 as the lead piece of the applications. It replaces the look of the template page; the measures in Rules stay until the template is redrawn.
+
+- Front: the letters RJ, very large and cropped by the trim, as liquid metal on night (`#0a0d16`). The metal is mostly light silver, with large, calm waves and a light grain, like the intro and outro background of the website. The brand period is the only blue (`#3a4cf0` on dark).
+- Back: light ground, no guide lines. The name in Jost 500, below it three contact lines, one small blue dot bottom right.
+- Cut edge: blue (accent `#192bc2`).
+- No foil. The metal is printed.
+- Role and phone number are placeholders.
+
+Pictures (2400 px, from free mockup files): `../brand-mockups/business-card/`.
+
+| File | Shows |
+| --- | --- |
+| `flat-front.jpg`, `flat-back.jpg` | Both sides, flat, 85 : 55. |
+| `card-front-dark.jpg` | Front, large, dark scene. |
+| `card-back-large.jpg` | Back, large, dark scene. |
+| `card-stack-blue-edge.jpg` | Both stacks with the blue edge, light scene. |
+| `card-on-silver.jpg` | Both sides on silver. |
+| `card-hard-light.jpg` | Both sides in hard light. |
+
+Open: how the metal is printed (digital silver, metallic ink or a printed image), paper, and a print proof.
+
 ## Assets
 
 - Template page with front and back in three variants: `examples/brand/business-card.html`.
@@ -57,10 +80,11 @@ A card without a decided variant uses the light ground. A size, a ground or a la
 
 `proposed`
 
-The template is written down from the sources and waits for the owner's approval. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented and only the owner approves. Open: the order of realisation, CMYK and Pantone values, a print proof, the safety zone value.
+The lead design is chosen by the owner (06.12.2026). The template page is not yet redrawn in it, so the area stays `proposed`. Entscheidung von EOS: `proposed`, not `defined, not produced`, because no real need is documented and only the owner approves. Open: the order of realisation, CMYK and Pantone values, a print proof, the safety zone value.
 
 ## Sources
 
 - `03-logo-clearspace.md` (clearspace, print minimum).
 - rj-design-system `brand/rj-lockup-ink.svg`, `brand/rj-lockup-white.svg`, `tokens.css`.
 - Brief EHS-2400 (size 85 × 55 mm, bleed 3 mm, variants).
+- Owner decision of 06.12.2026, Linear EHS-2378 (lead design).
