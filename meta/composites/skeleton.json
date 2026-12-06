@@ -1,0 +1,27 @@
+{
+  "id": "skeleton",
+  "kind": "composite",
+  "purpose": "Loading placeholder with calm pulsing lines and a hidden text for screen readers.",
+  "api": {
+    "props": ["lines (whole number from 1 to 12, default 3)", "label (text, default \"Loading …\")"],
+    "attributes": ["class rj-skeleton", "role status", "aria-busy true", "aria-hidden true on the decorative lines"],
+    "slots": [],
+    "events": []
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Placeholder lines; the pulse stands still with reduced motion." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": false, "notes": "" },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": true, "notes": "This is the loading state: it stands in for content that is not there yet." },
+    "error": { "applies": false, "notes": "Replace it with an error state when loading fails." },
+    "empty": { "applies": false, "notes": "Replace it with an empty state when loading ends without data." },
+    "success": { "applies": false, "notes": "Replace it with the content when loading ends." }
+  },
+  "accessibility": { "role": "status", "name": "the hidden label text, default \"Loading …\"; the lines are aria-hidden", "keyboard": "not focusable, no keyboard interaction" },
+  "do": ["Use about as many lines as the content will have.", "Remove it as soon as the content, an empty state or an error state is ready."],
+  "dont": ["Do not leave it on screen without an end.", "Do not rely on the animation alone; the hidden text carries the meaning."],
+  "uxWriting": "A custom label says what is loading (\"Loading projects …\").",
+  "since": "2.1.0"
+}

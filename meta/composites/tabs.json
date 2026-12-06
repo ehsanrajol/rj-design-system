@@ -1,0 +1,27 @@
+{
+  "id": "tabs",
+  "kind": "composite",
+  "purpose": "Switches between panels of related content with a tab list; the selected tab activates automatically.",
+  "api": {
+    "props": ["id (text, required)", "label (text, required)", "tabs (non-empty list of { key, label, panel }, keys unique, required)", "active (key, default the first tab)", "onChange(key) (function, required)"],
+    "attributes": ["role tablist, tab and tabpanel", "aria-selected on tabs", "aria-controls and aria-labelledby link tabs and panels", "tabindex 0 on the active tab and -1 on the others", "hidden on inactive panels"],
+    "slots": ["panel: text or element for each tab"],
+    "events": ["click on a tab selects it", "select(key, moveFocus) selects a tab", "getActive() returns the active key", "onChange(key) after the selection changed"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "The active tab is selected and its panel visible; other panels are hidden." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": true, "notes": "Only the active tab is in the Tab order; the arrow keys move focus and selection; the visible panel has tabindex 0." },
+    "active": { "applies": true, "notes": "The selected tab has aria-selected true." },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "tablist with tab and tabpanel", "name": "the label text on the tablist; each tab is named by its label", "keyboard": "ArrowRight and ArrowLeft move to the next or previous tab and wrap around; Home and End jump to the first or last tab; Tab moves from the active tab into its panel" },
+  "do": ["Use it for panels that are peers of each other.", "Keep the tab labels short and unique."],
+  "dont": ["Do not use tabs for steps that must happen in order.", "Do not hide content that every user needs behind a tab."],
+  "uxWriting": "Tab labels are one or two words, nouns; the list label says what the tabs are about.",
+  "since": "2.1.0"
+}

@@ -85,8 +85,15 @@ export function validateItem(item, t = tokens) {
 }
 
 export function loadMeta(dir = new URL("meta/", root), t = tokens) {
-  const items = readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
-    .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")))
+  // Entscheidung von EOS: meta/composites/ holds one item object per file (EHS-2363); meta/*.json keep their lists. Both load together.
+  const files = readdirSync(dir, { withFileTypes: true });
+  const sub = files.find((f) => f.isDirectory() && f.name === "composites");
+  const names = [
+    ...files.filter((f) => f.isFile() && f.name.endsWith(".json")).map((f) => f.name),
+    ...(sub ? readdirSync(new URL("composites/", dir)).filter((f) => f.endsWith(".json")).map((f) => `composites/${f}`) : []),
+  ].sort();
+  const items = names
+    .flatMap((f) => [JSON.parse(readFileSync(new URL(f, dir), "utf8"))].flat())
     // Entscheidung von EOS: token items stay first (stable sort), so the order and the first item are the same as before composites existed.
     .sort((a, b) => (b?.kind === "token") - (a?.kind === "token"));
   const errors = items.flatMap((item) => validateItem(item, t));

@@ -68,7 +68,8 @@ const composites = items.filter((i) => i.kind === "composite");
 const byId = (id) => composites.find((i) => i.id === id);
 
 test("composites A metadata complete", () => {
-  assert.equal(composites.length, 8);
+  // Entscheidung von EOS: the count moved from 8 to 16 with EHS-2363 (parts A and B together).
+  assert.equal(composites.length, 16);
   for (const item of composites) {
     assert.deepEqual(validateItem(item), [], item.id);
     for (const name of ["role", "name", "keyboard"]) assert.ok(item.accessibility[name].trim() !== "", `${item.id} ${name}`);
@@ -102,6 +103,29 @@ test("composites export coverage", () => {
     assert.ok(ids.includes(id), `export for ${id}`);
     assert.ok(byId(id), `item for ${id}`);
   }
+});
+
+// EHS-2363: metadata of toaster, table, card, tabs, menu and the states, one file per item in meta/composites/.
+const partB = ["toaster", "table", "card", "tabs", "menu", "skeleton", "empty-state", "error-state"];
+
+test("composites B metadata complete", () => {
+  for (const id of partB) {
+    assert.ok(byId(id), `item for ${id}`);
+    assert.deepEqual(validateItem(byId(id)), [], id);
+    assert.ok(readFileSync(new URL(`meta/composites/${id}.json`, root), "utf8").includes(`"id": "${id}"`), `file for ${id}`);
+  }
+  const source = readFileSync(new URL("src/composites.js", root), "utf8");
+  const exported = [...source.matchAll(/^export function create(\w+)\(/gm)].map((m) => m[1].replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase());
+  for (const id of partB) assert.ok(exported.includes(id), `export for ${id}`);
+  const outs = outputs(items, pkg.version);
+  for (const id of partB) for (const file of ["docs/reference/composites.md", "ai/composites.md"]) assert.ok(outs[file].includes(`## ${id}\n`), `${file} ${id}`);
+});
+
+test("tabs and menu keyboard documented", () => {
+  assert.match(byId("tabs").accessibility.keyboard, /Arrow(Right|Left)/);
+  assert.match(byId("tabs").accessibility.keyboard, /Home/);
+  assert.match(byId("menu").accessibility.keyboard, /Arrow(Down|Up)/);
+  assert.match(byId("menu").accessibility.keyboard, /Escape/);
 });
 
 test("composites stale check", () => {
