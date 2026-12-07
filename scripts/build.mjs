@@ -87,10 +87,11 @@ export function validateItem(item, t = tokens) {
 export function loadMeta(dir = new URL("meta/", root), t = tokens) {
   // Entscheidung von EOS: meta/composites/ holds one item object per file (EHS-2363); meta/*.json keep their lists. Both load together.
   const files = readdirSync(dir, { withFileTypes: true });
-  const sub = files.find((f) => f.isDirectory() && f.name === "composites");
+  // Entscheidung von EOS: meta/components/ (EHS-2361) loads like meta/composites/, one item object per file.
+  const subs = files.filter((f) => f.isDirectory() && ["components", "composites"].includes(f.name)).map((f) => f.name);
   const names = [
     ...files.filter((f) => f.isFile() && f.name.endsWith(".json")).map((f) => f.name),
-    ...(sub ? readdirSync(new URL("composites/", dir)).filter((f) => f.endsWith(".json")).map((f) => `composites/${f}`) : []),
+    ...subs.flatMap((s) => readdirSync(new URL(`${s}/`, dir)).filter((f) => f.endsWith(".json")).map((f) => `${s}/${f}`)),
   ].sort();
   const items = names
     .flatMap((f) => [JSON.parse(readFileSync(new URL(f, dir), "utf8"))].flat())
@@ -111,7 +112,8 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const exportName = (id) => `create${id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("")}`;
 const source = (item, t) =>
   item.tokenPath ? `tokens.json, path ${item.tokenPath} (${Object.keys(tokenAt(item.tokenPath, t)).length} tokens)`
-    : item.kind === "composite" ? `src/composites.js, export ${exportName(item.id)}` : "";
+    : item.kind === "composite" ? `src/composites.js, export ${exportName(item.id)}`
+      : item.kind === "component" ? `src/components.js, export ${exportName(item.id)}` : "";
 
 const section = (item, t) => [
   `## ${item.id}`,
@@ -133,15 +135,19 @@ const section = (item, t) => [
 export function outputs(items, version, t = tokens) {
   const list = items.filter((i) => i.kind === "token");
   const composites = items.filter((i) => i.kind === "composite");
+  const components = items.filter((i) => i.kind === "component");
   const body = list.map((i) => section(i, t)).join("\n");
+  const componentBody = components.map((i) => section(i, t)).join("\n");
   const compositeBody = composites.map((i) => section(i, t)).join("\n");
   const title = `RJ. Design System ${version}`;
   const entry = (file, group) => `- [${file}](${file}): ${group.length} items\n${group.map((i) => `  - ${i.id}: ${i.purpose}`).join("\n")}\n`;
   return {
     "docs/reference/tokens.md": `# ${title}: token reference\n\n${GENERATED}\n\n${body}`,
+    "docs/reference/components.md": `# ${title}: component reference\n\n${GENERATED}\n\n${componentBody}`,
     "docs/reference/composites.md": `# ${title}: composite reference\n\n${GENERATED}\n\n${compositeBody}`,
-    "ai/index.md": `# ${title}: AI context\n\n${GENERATED}\n\nOne rule file per area. Read this index first, then only the file you need.\n\n${entry("tokens.md", list)}${entry("composites.md", composites)}`,
+    "ai/index.md": `# ${title}: AI context\n\n${GENERATED}\n\nOne rule file per area. Read this index first, then only the file you need.\n\n${entry("tokens.md", list)}${entry("components.md", components)}${entry("composites.md", composites)}`,
     "ai/tokens.md": `# ${title}: tokens\n\n${GENERATED}\n\n${body}`,
+    "ai/components.md": `# ${title}: components\n\n${GENERATED}\n\n${componentBody}`,
     "ai/composites.md": `# ${title}: composites\n\n${GENERATED}\n\n${compositeBody}`,
     "examples/reference/index.html": `<!doctype html>
 <html lang="en" data-theme="dark">

@@ -1,0 +1,27 @@
+{
+  "id": "avatar",
+  "kind": "component",
+  "purpose": "Shows a person as an image, or as up to two initials when there is no image.",
+  "api": {
+    "props": ["name (text, required; the screen reader name, also with an image)", "src (text, optional; image address)"],
+    "attributes": ["class rj-avatar", "img with src and alt set from the name when src is set", "span with role img and aria-label set from the name otherwise"],
+    "slots": ["initials: first letters of the first two words of the name, upper case, aria-hidden"],
+    "events": ["destroy() removes the listeners"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "An image with src, otherwise the initials." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": false, "notes": "" },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": true, "notes": "Without src the avatar shows the initials of the name." },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "img", "name": "the name as alt text or aria-label", "keyboard": "not focusable, no keyboard interaction" },
+  "do": ["Always pass the full name, also when an image is shown.", "Pass src only for a real image address."],
+  "dont": ["Do not pass an empty src; the config is rejected with a TypeError.", "Do not use it as a button."],
+  "uxWriting": "The name is the person's full name as written elsewhere in the product.",
+  "since": "1.3.0"
+}

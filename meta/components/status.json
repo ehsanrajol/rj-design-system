@@ -1,0 +1,27 @@
+{
+  "id": "status",
+  "kind": "component",
+  "purpose": "Shows a state as a marker plus text, never by colour alone.",
+  "api": {
+    "props": ["label (text, required)", "tone (one of success, warning, error, info; default info)"],
+    "attributes": ["classes rj-status and rj-status--<tone>", "marker span with class rj-status__marker and aria-hidden true"],
+    "slots": ["marker: decorative span", "label: span with the label text"],
+    "events": ["destroy() removes the listeners"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Tone info unless configured; info uses the accent ink colour because there is no info token." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": false, "notes": "" },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": true, "notes": "tone error marks a failed state." },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": true, "notes": "tone success marks a completed state." }
+  },
+  "accessibility": { "role": "none (inline span)", "name": "the label text; the marker is aria-hidden", "keyboard": "not focusable, no keyboard interaction" },
+  "do": ["Write the state in the label, so the marker is only a visual help.", "Use it for the state of a thing, for example in a table row."],
+  "dont": ["Do not use the neutral tone; it does not exist here, use createBadge.", "Do not use it for a message that needs attention; use an inline message."],
+  "uxWriting": "The label states the state in one or two words, for example \"Saved\" or \"Failed\".",
+  "since": "1.3.0"
+}

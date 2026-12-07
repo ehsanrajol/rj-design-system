@@ -1,0 +1,27 @@
+{
+  "id": "link",
+  "kind": "component",
+  "purpose": "Text link; an external link opens in a new window and tells screen readers so.",
+  "api": {
+    "props": ["label (text, required)", "href (text, required)", "external (boolean, default false)"],
+    "attributes": ["class rj-link", "target _blank and rel noopener noreferrer when external"],
+    "slots": ["hint: visually hidden text \" (opens in a new window)\" when external"],
+    "events": ["destroy() removes the listeners"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "A native anchor with the label as its text." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": true, "notes": "A native anchor with href, so it is in the Tab order." },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "link (native anchor element)", "name": "the label text, plus the hidden new-window hint when external", "keyboard": "Tab focuses the link; Enter follows it" },
+  "do": ["Use a link to go somewhere and a button to do something.", "Set external: true for every link to another site."],
+  "dont": ["Do not use a link for an action; use createButton.", "Do not write \"click here\" as the label."],
+  "uxWriting": "The label says where the link goes and makes sense out of context.",
+  "since": "1.3.0"
+}

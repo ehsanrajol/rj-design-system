@@ -127,6 +127,61 @@ test("missing metadata fails", () => {
   assert.deepEqual(missingMeta(["createUnknownThing"], items), ["createUnknownThing"]);
 });
 
+// EHS-2361: metadata of the 12 components in components.js, one file per item in meta/components/.
+const componentIds = ["spinner", "button", "icon-button", "link", "field", "choice", "switch", "badge", "status", "avatar", "divider", "tooltip"];
+const components = items.filter((i) => i.kind === "component");
+const componentById = (id) => components.find((i) => i.id === id);
+// Reads the allowed values of a prop written as "name (one of a, b, c; default x)".
+const oneOf = (id, prop) => {
+  const entry = componentById(id).api.props.find((p) => p.startsWith(`${prop} (one of `));
+  assert.ok(entry, `${id} ${prop}`);
+  return entry.match(/\(one of ([^;)]+)/)[1].split(", ");
+};
+
+test("components metadata complete", () => {
+  assert.deepEqual(components.map((i) => i.id).sort(), [...componentIds].sort());
+  const outs = outputs(items, pkg.version);
+  for (const id of componentIds) {
+    assert.deepEqual(validateItem(componentById(id)), [], id);
+    assert.equal(componentById(id).since, "1.3.0", id);
+    assert.ok(readFileSync(new URL(`meta/components/${id}.json`, root), "utf8").includes(`"id": "${id}"`), `file for ${id}`);
+    for (const file of ["docs/reference/components.md", "ai/components.md"]) assert.ok(outs[file].includes(`## ${id}\n`), `${file} ${id}`);
+  }
+  const names = createExports("components.js");
+  assert.deepEqual(names.map(exportToItemId).sort(), [...componentIds].sort());
+  const { purpose, ...incomplete } = componentById("button");
+  assert.deepEqual(validateItem(incomplete), ['meta item button: missing or empty "purpose"']);
+});
+
+test("component props match source", async () => {
+  const { BUTTON_VARIANTS, SIZES, TONES, INPUT_TYPES } = await import("../src/components.js");
+  for (const id of ["button", "icon-button"]) {
+    assert.deepEqual(oneOf(id, "variant"), [...BUTTON_VARIANTS], `${id} variant`);
+    assert.deepEqual(oneOf(id, "size"), [...SIZES], `${id} size`);
+  }
+  assert.deepEqual(oneOf("badge", "tone"), [...TONES]);
+  // Status has no neutral tone (STATUS_TONES in components.js is not exported).
+  assert.deepEqual(oneOf("status", "tone"), TONES.filter((t) => t !== "neutral"));
+  assert.deepEqual(oneOf("field", "type"), [...INPUT_TYPES]);
+  assert.deepEqual(oneOf("button", "type"), ["button", "submit", "reset"]);
+  assert.deepEqual(oneOf("field", "kind"), ["input", "textarea", "select"]);
+  assert.deepEqual(oneOf("choice", "kind"), ["checkbox", "radio"]);
+  assert.deepEqual(oneOf("divider", "orientation"), ["horizontal", "vertical"]);
+});
+
+test("components stale check", () => {
+  const outs = outputs(items, pkg.version);
+  const files = ["docs/reference/components.md", "ai/components.md"];
+  assert.ok(files.every((f) => f in outs));
+  assert.deepEqual(staleFiles(outs).filter((f) => files.includes(f)), []);
+  const dir = pathToFileURL(`${mkdtempSync(join(tmpdir(), "rj-cmp-"))}/`);
+  writeOutputs(outs, dir);
+  assert.deepEqual(staleFiles(outs, dir), []);
+  appendFileSync(new URL("ai/components.md", dir), "stale\n");
+  assert.deepEqual(staleFiles(outs, dir), ["ai/components.md"]);
+  assert.ok(readFileSync(new URL("ai/index.md", root), "utf8").includes("components.md"));
+});
+
 // EHS-2363: metadata of toaster, table, card, tabs, menu and the states, one file per item in meta/composites/.
 const partB = ["toaster", "table", "card", "tabs", "menu", "skeleton", "empty-state", "error-state"];
 
