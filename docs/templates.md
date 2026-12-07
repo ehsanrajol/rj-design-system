@@ -59,6 +59,50 @@ Submitting with empty required fields shows the error summary and moves focus to
 - Keyboard: Tab moves through the controls; Space toggles a switch or the theme button; arrow keys change the language
 - UX writing: Labels name the setting, not the action; switches read as a state, for example Email notifications.
 
+## Pages 5 to 7 (EHS-2367)
+
+Entscheidung von EOS: The three further pages use the same files and `templates.css`; their metadata is `STATES_META` in `templates.js` (the list `TEMPLATE_META` of the first four stays as it is).
+
+| Page | File | Query parameters |
+| --- | --- | --- |
+| States | `examples/templates/states.html` | `theme`, `state` (empty, loading, error) |
+| Sign-in | `examples/templates/sign-in.html` | `theme` |
+| Landing | `examples/templates/landing.html` | `theme`, `rows` (number of project cards) |
+
+## states
+
+- Purpose: Page with an empty, a loading and an error state, each with the next step.
+- Built from: `createPage`, `createSkeleton`, `createEmptyState`, `createErrorState`, `createButton`, `createFooter`.
+- When to use: Say what happened and what to do next in every state. Use the loading state only while data is on its way.
+- When not to use: Do not show an error state without a next step. Do not use a spinner or skeleton for content that is already there.
+- States: default (empty), focus, loading, error, empty.
+- Keyboard: Tab moves through the action, the links to the other states and the footer links in document order
+- UX writing: Name the cause and the next step; the retry button says Try again, the empty state offers a verb button such as Create project.
+
+Each state is reachable alone with `?state=empty`, `?state=loading` or `?state=error`. The pulse of the skeleton stops under `prefers-reduced-motion` (rule in `composites.css`).
+
+## sign-in
+
+- Purpose: Narrow sign-in page with email and password, an error summary and a success message; no provider is connected.
+- Built from: `createFormPage`, `createForm`, `createField`, `createErrorSummary` (inside the form), `createInlineMessage`, `rules` from `validation.js`, `createFooter`.
+- When to use: Name the missing field and what to enter. Let the app check the credentials; the page only reports the values.
+- When not to use: Do not say which of email or password was wrong after the app rejected them. Do not store or log the password in the page.
+- States: default, focus, error (field errors and the linked summary), success (message above the form).
+- Keyboard: Tab moves through email, password and the button; Enter submits; the links in the error summary move focus to the field
+- UX writing: Errors name the field and the next step, for example Enter your email address.; the button says Sign in.
+
+Submitting with an empty email or password shows "Enter your email address." or "Enter your password." and moves focus to the first field with an error. The page has no real provider and no credentials; `onSignIn(values)` is the app's job.
+
+## landing
+
+- Purpose: Public landing section for a portfolio with a short introduction, selected work as cards and a contact section.
+- Built from: `createPage`, `createSection`, `createCard`, `createEmptyState`, `createButton`, `createFooter`.
+- When to use: Lead with one sentence about what you do and for whom. Keep one primary action, Get in touch.
+- When not to use: Do not add a second primary action in the header. Do not publish the synthetic texts; real portfolio content is offen.
+- States: default, focus, empty (no projects).
+- Keyboard: Tab moves through the contact action and the footer links in document order
+- UX writing: Headings are short noun phrases; the one action starts with a verb, for example Get in touch.
+
 ## What you can change
 
 - Texts, titles, labels, column names, sections, table columns and the sample data (`sampleEntries`).
@@ -82,5 +126,6 @@ Entscheidung von EOS: These items need a real browser run or a person; no value 
 - Screenshot baselines of the four pages (4 widths, light and dark): the first browser run creates them (`npm run test:browser -- --update-snapshots`) and the owner commits them. Until then `browser/visual.spec.mjs` has no baseline for these pages.
 - The harness finds the pages by itself (`browser/pages.mjs`); the result of axe, tab order, focus, widths 320 to 1440 and reduced motion for these pages is offen until the first browser run.
 - The overflow check at 320 px for `?rows=0`, `?rows=1` and `?rows=200` and for `?state=...` is offen in the browser; the harness opens only the default view. The logic for these cases is covered by `test/templates.test.mjs`.
+- Pages 5 to 7: snapshots, axe, tab order, focus, widths 320 to 1440, light and dark and reduced motion run in the same harness; the first browser run creates the snapshots and the owner commits them (offen). The real portfolio content of the landing page is offen.
 - Screen reader pass (for example NVDA with Firefox, VoiceOver with Safari): offen, needs a test person.
 - The metadata of the templates in `meta/`, generated docs and AI context: offen (see above).

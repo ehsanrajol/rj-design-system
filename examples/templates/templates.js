@@ -218,6 +218,83 @@ export function buildSettings(config = {}, options = {}) {
   return { element: page.element, destroy() { page.destroy(); d.destroy(); } };
 }
 
+// ---- Pages 5 to 7 (EHS-2367): states, sign-in, landing -------------------------------------------------------------------------
+
+const STATE_VIEWS = ["empty", "loading", "error"];
+
+// One page for the three states; each state is reachable alone (?state=empty|loading|error) and offers the next step.
+// Entscheidung von EOS: The default view is empty; the other two are reached with the links below the state, so every state stays reachable without a script setting.
+export function buildStates(config = {}, options = {}) {
+  const d = dom("StatesTemplate", options);
+  const doc = { document: d.doc };
+  const host = d.el("div", { class: "tpl-stack" });
+  const links = d.el("nav", { class: "tpl-switch", "aria-label": "Show another state" },
+    STATE_VIEWS.map((view) => d.text("a", { class: "rj-link", href: `?state=${view}` }, `Show ${view} state`)));
+  const show = (state) => {
+    const view = STATE_VIEWS.includes(state) ? state : "empty";
+    if (view === "loading") host.replaceChildren(createSkeleton({ lines: 4, label: "Loading your projects …" }, doc).element);
+    else if (view === "error") host.replaceChildren(createErrorState({ title: "Projects could not be loaded", text: "The connection was interrupted. Check your network and try again.", onRetry: () => show("loading") }, doc).element);
+    else host.replaceChildren(createEmptyState({ title: "No projects yet", text: "Create your first project and it will show up here.", action: createButton({ label: "Create project" }, doc).element }, doc).element);
+    host.setAttribute("data-state", view);
+    return view;
+  };
+  show(config.state);
+  const page = createPage({ title: "Projects", description: "Empty, loading and error state of a page.", width: "md", content: d.el("div", { class: "tpl-stack" }, [host, links]), footer: footerOf(doc) }, doc);
+  return { element: page.element, host, show, destroy() { page.destroy(); d.destroy(); } };
+}
+
+// Sign-in form. Entscheidung von EOS: no real provider and no credentials; onSignIn(values) is the app's job. The messages are English and written here
+// (not the German required message of validation.js) so that each one names the field and the next step.
+export function createSignInForm(config = {}, options = {}) {
+  const d = dom("SignInForm", options);
+  const doc = { document: d.doc };
+  const email = createField({ id: "tpl-signin-email", label: "Email", type: "email", onInput() {} }, doc);
+  const password = createField({ id: "tpl-signin-password", label: "Password", type: "password", onInput() {} }, doc);
+  const filled = (message) => (value) => (typeof value === "string" && value.trim() !== "" ? null : message);
+  const status = d.el("div", { class: "tpl-status" });
+  const form = createForm({
+    id: "tpl-signin", submitLabel: "Sign in", summaryTitle: "Please fix these fields to sign in:",
+    fields: [
+      { name: "email", field: email, rules: [filled("Enter your email address."), rules.email()] },
+      { name: "password", field: password, rules: [filled("Enter your password.")] },
+    ],
+    onSubmit(values) {
+      status.replaceChildren(createInlineMessage({ tone: "success", title: "Signed in", message: "You are signed in." }, doc).element);
+      if (config.onSignIn) config.onSignIn(values);
+    },
+  }, doc);
+  return { element: d.el("div", { class: "tpl-stack" }, [status, form.element]), form, status, destroy() { form.destroy(); d.destroy(); } };
+}
+
+export function buildSignIn(config = {}, options = {}) {
+  const d = dom("SignInTemplate", options);
+  const doc = { document: d.doc };
+  const signIn = createSignInForm(config, doc);
+  const page = createFormPage({ title: "Sign in", description: "Use the email and password of your account.", width: "xs", form: signIn.element, footer: footerOf(doc) }, doc);
+  return { element: page.element, signIn, destroy() { signIn.destroy(); page.destroy(); d.destroy(); } };
+}
+
+// Public landing section for a portfolio. rows = number of project cards. Real portfolio content is offen; all texts are synthetic.
+export function buildLanding(config = {}, options = {}) {
+  const d = dom("LandingTemplate", options);
+  const doc = { document: d.doc };
+  const projects = sampleEntries(config.rows === undefined ? 3 : config.rows).map((entry) =>
+    createCard({ title: entry.name, level: 3, content: d.text("p", {}, entry.summary) }, doc).element);
+  const work = projects.length
+    ? d.el("div", { class: "tpl-grid" }, projects)
+    : createEmptyState({ title: "Projects follow soon", text: "Get in touch to hear about current work.", action: createButton({ label: "Get in touch" }, doc).element }, doc).element;
+  const page = createPage({
+    title: "Sample Studio", description: "A short sentence about what you do and who it is for. Replace it with your own text.", width: "lg",
+    actions: [createButton({ label: "Get in touch" }, doc).element],
+    content: d.el("div", { class: "tpl-stack" }, [
+      createSection({ id: "tpl-work", title: "Selected work", content: work }, doc).element,
+      createSection({ id: "tpl-contact", title: "Contact", content: "Write a short note about how people can reach you. Synthetic text, real content is offen." }, doc).element,
+    ]),
+    footer: footerOf(doc),
+  }, doc);
+  return { element: page.element, destroy() { page.destroy(); d.destroy(); } };
+}
+
 // ---- Mounting -------------------------------------------------------------------------------------------------------------------
 
 // Reads ?theme=light|dark|system, ?state=loading|empty|error and ?rows=0..500 (the harness uses them for the content-length cases).
@@ -299,5 +376,49 @@ export const TEMPLATE_META = Object.freeze([
     do: ["Group related settings under one heading.", "Let each control take effect or save it clearly."],
     dont: ["Do not mix a long form into settings, use the form template.", "Do not store the language or theme in the page, the app owns them."],
     uxWriting: "Labels name the setting, not the action; switches read as a state, for example Email notifications.",
+  },
+]);
+
+// Entscheidung von EOS: Templates 5 to 7 get their own list, because the frozen test of EHS-2366 asserts that TEMPLATE_META holds exactly the first four ids.
+export const STATES_META = Object.freeze([
+  {
+    id: "states", kind: "template", since: "2.3.0",
+    purpose: "Page with an empty, a loading and an error state, each with the next step.",
+    api: metaApi(["state (empty, loading, error)"], ["content: the state shown on the page"]),
+    states: states({
+      default: state(true, "Empty state with a Create project button."), focus: state(true, "Visible ring on buttons and links."),
+      loading: state(true, "Skeleton with a screen reader label; the pulse stops with reduced motion."), error: state(true, "Error state with the cause and a Try again button."),
+      empty: state(true, "Title, one sentence and the next step."),
+    }),
+    accessibility: { role: "main landmark; the loading state is a status and the error state an alert", name: "page title in the h1", keyboard: "Tab moves through the action, the links to the other states and the footer links in document order" },
+    do: ["Say what happened and what to do next in every state.", "Use the loading state only while data is on its way."],
+    dont: ["Do not show an error state without a next step.", "Do not use a spinner or skeleton for content that is already there."],
+    uxWriting: "Name the cause and the next step; the retry button says Try again, the empty state offers a verb button such as Create project.",
+  },
+  {
+    id: "sign-in", kind: "template", since: "2.3.0",
+    purpose: "Narrow sign-in page with email and password, an error summary and a success message; no provider is connected.",
+    api: metaApi(["onSignIn(values) callback"], ["form: the sign-in form"]),
+    states: states({
+      default: state(true, "Empty form."), focus: state(true, "Visible ring; after a failed submit focus moves to the first field with an error."),
+      error: state(true, "Field errors and the linked summary on top."), success: state(true, "Success message above the form."),
+    }),
+    accessibility: { role: "form inside main; the error summary is an alert", name: "page title in the h1; each field has a label", keyboard: "Tab moves through email, password and the button; Enter submits; the links in the error summary move focus to the field" },
+    do: ["Name the missing field and what to enter.", "Let the app check the credentials; the page only reports the values."],
+    dont: ["Do not say which of email or password was wrong after the app rejected them.", "Do not store or log the password in the page."],
+    uxWriting: "Errors name the field and the next step, for example Enter your email address.; the button says Sign in.",
+  },
+  {
+    id: "landing", kind: "template", since: "2.3.0",
+    purpose: "Public landing section for a portfolio with a short introduction, selected work as cards and a contact section.",
+    api: metaApi(["rows (number of project cards)"], ["actions: page header buttons", "content: sections below the header"]),
+    states: states({
+      default: state(true, "Introduction, project cards and contact."), focus: state(true, "Visible ring on buttons and links."),
+      empty: state(true, "No projects: an empty state with a Get in touch button."),
+    }),
+    accessibility: { role: "main landmark with banner and contentinfo; one region per section", name: "page title in the h1; section headings", keyboard: "Tab moves through the contact action and the footer links in document order" },
+    do: ["Lead with one sentence about what you do and for whom.", "Keep one primary action, Get in touch."],
+    dont: ["Do not add a second primary action in the header.", "Do not publish the synthetic texts; real portfolio content is offen."],
+    uxWriting: "Headings are short noun phrases; the one action starts with a verb, for example Get in touch.",
   },
 ]);

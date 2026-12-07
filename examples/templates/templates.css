@@ -17,4 +17,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 .tpl-list { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .tpl-list .rj-btn { width: 100%; justify-content: flex-start; }
 .tpl-list .rj-btn[aria-current="true"] { background: var(--surface-3); border-color: var(--border-strong); }
+/* States page (EHS-2367): links to the other states */
+.tpl-switch { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.tpl-switch .rj-link { display: inline-flex; align-items: center; min-height: 44px; }
 .tpl-hint { margin: 0; color: var(--text-secondary); }

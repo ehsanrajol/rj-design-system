@@ -190,6 +190,103 @@ test("list-detail search", () => {
   assert.match(text(ld.detail), /Owner: Owner 1/);
 });
 
+// ---- EHS-2367: states, sign-in, landing ----
+import { STATES_META, buildLanding, buildSignIn, buildStates, createSignInForm } from "../examples/templates/templates.js";
+
+const PAGES_567 = ["states", "sign-in", "landing"];
+
+test("templates-states exist", () => {
+  const found = examplePages();
+  for (const name of PAGES_567) {
+    assert.ok(existsSync(new URL(`../examples/templates/${name}.html`, import.meta.url)), name);
+    assert.ok(found.includes(`/examples/templates/${name}.html`), `${name} is found by the harness`);
+    const html = read(`examples/templates/${name}.html`);
+    assert.match(html, /<html lang="en"/);
+    assert.match(html, /<div id="app"><\/div>/);
+    assert.match(html, /templates\.css/);
+    assert.ok(!/<main/.test(html));
+  }
+});
+
+test("templates-states metadata", () => {
+  assert.deepEqual(STATES_META.map((m) => m.id), PAGES_567);
+  const doc = read("docs/templates.md");
+  for (const item of STATES_META) {
+    assert.deepEqual(validateItem(item), [], item.id);
+    assert.ok(doc.includes(`## ${item.id}\n`), item.id);
+    for (const key of ["purpose", "uxWriting"]) assert.ok(doc.includes(item[key]), `${item.id} ${key} in the docs`);
+    assert.ok(doc.includes(item.accessibility.keyboard), `${item.id} keyboard in the docs`);
+  }
+  const { purpose, ...noPurpose } = STATES_META[0];
+  assert.deepEqual(validateItem(noPurpose), ['meta item states: missing or empty "purpose"']);
+});
+
+test("templates-states content lengths", () => {
+  for (const rows of [0, 1, 200]) {
+    const page = buildLanding({ rows }, fresh());
+    assert.equal(page.element.all().filter((n) => n.tag === "h3").length, rows);
+    if (rows === 0) assert.match(text(page.element), /Projects follow soon/);
+  }
+  const long = text(buildLanding({ rows: 3 }, fresh()).element);
+  assert.match(long, /Donaudampf/);
+  assert.match(long, /A very long synthetic entry title/);
+  for (const build of [buildStates, buildSignIn, buildLanding]) {
+    const doc = new FakeDocument();
+    doc.documentElement = new FakeNode("html");
+    const app = new FakeNode("div");
+    doc.getElementById = (id) => (id === "app" ? app : null);
+    const page = mount(build, { document: doc, search: "?theme=light&rows=2" });
+    assert.deepEqual(app.children, [page.element]);
+    page.destroy();
+  }
+});
+
+test("sign-in errors", () => {
+  FakeNode.active = null;
+  let values = null;
+  const signIn = createSignInForm({ onSignIn: (v) => (values = v) }, fresh());
+  const control = (id) => byId(signIn.element, id);
+  signIn.form.element.emit("submit");
+  assert.equal(values, null);
+  assert.equal(FakeNode.active, control("tpl-signin-email"), "focus on the first field with an error");
+  assert.match(text(byId(signIn.element, "tpl-signin-email-error")), /Enter your email address\./);
+  assert.match(text(byId(signIn.element, "tpl-signin-password-error")), /Enter your password\./);
+  assert.equal(signIn.form.summary.element.hasAttribute("hidden"), false);
+
+  // Only the password is missing: focus goes to it.
+  control("tpl-signin-email").value = "person@example.test";
+  signIn.form.element.emit("submit");
+  assert.equal(FakeNode.active, control("tpl-signin-password"));
+  assert.equal(control("tpl-signin-email").getAttribute("aria-invalid"), null);
+
+  // Success path with synthetic values.
+  control("tpl-signin-password").value = "synthetic-password";
+  signIn.form.element.emit("submit");
+  assert.deepEqual(values, { email: "person@example.test", password: "synthetic-password" });
+  assert.equal(signIn.form.summary.element.hasAttribute("hidden"), true);
+  assert.match(text(signIn.status), /Signed in/);
+});
+
+test("states page", () => {
+  const view = (state) => buildStates({ state }, fresh());
+  const empty = view("empty");
+  assert.match(text(empty.element), /No projects yet/);
+  assert.ok(byTag(empty.element, "button").some((b) => /Create project/.test(text(b))), "next step in the empty state");
+  assert.match(text(view(undefined).element), /No projects yet/);
+  assert.match(text(view("nonsense").element), /No projects yet/);
+  const loading = view("loading");
+  assert.match(text(loading.element), /Loading your projects/);
+  assert.equal(loading.host.getAttribute("data-state"), "loading");
+  const failed = view("error");
+  assert.match(text(failed.element), /could not be loaded/);
+  byTag(failed.element, "button").find((b) => /Try again/.test(text(b))).emit("click");
+  assert.equal(failed.host.getAttribute("data-state"), "loading", "the retry leads to the loading state");
+  // Every state links to the others.
+  const hrefs = byTag(empty.element, "a").map((a) => a.getAttribute("href"));
+  for (const s of ["empty", "loading", "error"]) assert.ok(hrefs.includes(`?state=${s}`), s);
+  assert.match(read("src/composites.css"), /prefers-reduced-motion: reduce\) \{\s*\.rj-skeleton__line/);
+});
+
 test("templates are documented and use only existing building blocks", () => {
   const doc = read("docs/templates.md");
   for (const heading of ["What you can change", "What stays fixed", "Open"]) assert.ok(doc.includes(`## ${heading}`), heading);
