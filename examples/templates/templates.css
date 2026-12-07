@@ -1,0 +1,20 @@
+/* RJ. Page templates (EHS-2366): shared style of the four template pages. Only tokens from tokens.css, no fixed colour values.
+   Load after components.css, composites.css and layout.css. */
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height-normal); }
+
+/* Long words and titles wrap instead of scrolling sideways (320 px and up). */
+.rj-page, .rj-page * { overflow-wrap: anywhere; }
+.rj-page .rj-btn { height: auto; padding-top: var(--space-2); padding-bottom: var(--space-2); text-align: left; }
+
+.tpl-stack { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.tpl-status:empty { display: none; }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-3); }
+.tpl-stat { margin: 0; font-size: var(--font-size-xl); font-weight: var(--font-weight-headline); line-height: var(--line-height-tight); }
+
+/* List with search */
+.tpl-entries { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.tpl-count { margin: 0; font-size: var(--font-size-sm); color: var(--text-secondary); }
+.tpl-list { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.tpl-list .rj-btn { width: 100%; justify-content: flex-start; }
+.tpl-list .rj-btn[aria-current="true"] { background: var(--surface-3); border-color: var(--border-strong); }
+.tpl-hint { margin: 0; color: var(--text-secondary); }
