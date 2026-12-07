@@ -1,0 +1,38 @@
+{
+  "id": "choice",
+  "kind": "component",
+  "purpose": "Checkbox or radio button with label, optional help text and error message.",
+  "api": {
+    "props": [
+      "id (text, required)",
+      "label (text, required)",
+      "kind (one of checkbox, radio; default checkbox)",
+      "name (text; required for radio, optional for checkbox)",
+      "value (text, optional)",
+      "checked (boolean, default false)",
+      "disabled (boolean, default false)",
+      "help (text, optional)",
+      "error (text, optional)",
+      "onChange(event) (function, optional)"
+    ],
+    "attributes": ["classes rj-choice, rj-choice--<kind>, rj-choice__input and rj-choice__label", "label for the control id", "aria-describedby lists the help and error ids", "aria-invalid true and data-invalid true while an error is shown"],
+    "slots": ["control: native input of type checkbox or radio", "help: paragraph with id <id>-help", "error: paragraph with id <id>-error, hidden without an error"],
+    "events": ["change calls onChange", "setError(text) shows the error, an empty or missing value clears it", "destroy() removes the listeners"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Unchecked unless checked is true." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": true, "notes": "The native input is in the Tab order." },
+    "active": { "applies": true, "notes": "checked: true sets the checked attribute." },
+    "disabled": { "applies": true, "notes": "disabled: true sets the disabled attribute." },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": true, "notes": "setError(text) shows the message with role alert and sets aria-invalid on the input." },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "checkbox or radio by kind (native input)", "name": "the label text through the label element", "keyboard": "Space toggles a checkbox; arrow keys move within a radio group of the same name" },
+  "do": ["Use checkbox for independent options and radio for exactly one answer.", "Put radios in a fieldset with a legend, for example with createFieldGroup."],
+  "dont": ["Do not create a radio without a name; the config is rejected with a TypeError.", "Do not use a checkbox for an action that applies at once; use createSwitch."],
+  "uxWriting": "The label states the option in positive words, for example \"Send me the summary\".",
+  "since": "1.3.0"
+}

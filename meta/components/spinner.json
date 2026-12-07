@@ -1,0 +1,27 @@
+{
+  "id": "spinner",
+  "kind": "component",
+  "purpose": "Shows that something is loading; decorative without a label, a status announcement with one.",
+  "api": {
+    "props": ["label (text, optional; without it the spinner is decorative)"],
+    "attributes": ["class rj-spinner", "role status and aria-label set from the label", "aria-hidden true without a label"],
+    "slots": [],
+    "events": ["destroy() removes the listeners the component registered"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "A single span that the stylesheet animates." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": false, "notes": "" },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": true, "notes": "The spinner itself is the loading indicator; createButton reuses it while loading." },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "status when a label is set; none and aria-hidden without a label", "name": "the label text as aria-label", "keyboard": "not focusable, no keyboard interaction" },
+  "do": ["Pass a label when the spinner is the only sign that content is loading.", "Leave the label out when a visible text already says what is loading."],
+  "dont": ["Do not pass an empty label; the config is rejected with a TypeError.", "Do not use it for progress with a known end."],
+  "uxWriting": "The label names what is loading in a short phrase, for example \"Loading entries\".",
+  "since": "1.3.0"
+}
