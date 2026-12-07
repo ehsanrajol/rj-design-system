@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AREAS, CONTRACT_VERSION, SEVERITIES, TARGETS, contract, getRule, getRules, rules } from "../src/contract.js";
+import { AREAS, CONTRACT_VERSION, SEVERITIES, TARGETS, UNDOCUMENTED_EXPORTS, contract, exportToItemId, getRule, getRules, itemIds, rules } from "../src/contract.js";
+import { loadMeta } from "../scripts/build.mjs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const tokens = JSON.parse(read("tokens.json"));
@@ -38,6 +39,27 @@ test("Jeder Bezug zeigt auf ein vorhandenes Token oder einen Export", async () =
       assert.ok(r.ref.name in mod, `${r.id}: ${r.ref.name}`);
     }
   }
+});
+
+// EHS-2364: component refs resolve against the metadata items instead of an own list.
+test("contract refs resolve against metadata", () => {
+  const ids = itemIds(loadMeta());
+  for (const r of rules) {
+    const name = r.ref.name;
+    if (!/^create/.test(name ?? "")) continue;
+    if (UNDOCUMENTED_EXPORTS.includes(name)) continue;
+    assert.ok(ids.includes(exportToItemId(name)), `${r.id}: no metadata item for ${name}`);
+  }
+  assert.equal(exportToItemId("createConfirmDialog"), "confirm-dialog");
+  assert.ok(!ids.includes(exportToItemId("createNope")));
+});
+
+test("stale CONTRACT_VERSION fails against package.json and ai/index.md", () => {
+  assert.ok(read("ai/index.md").includes(CONTRACT_VERSION));
+  assert.notEqual(CONTRACT_VERSION, "0.0.0");
+  const stale = (version) => version !== pkg.version || !read("ai/index.md").includes(version);
+  assert.equal(stale(CONTRACT_VERSION), false);
+  assert.equal(stale("0.0.0"), true);
 });
 
 test("Der Vertrag ist als Paketexport erreichbar und unveränderlich", () => {
