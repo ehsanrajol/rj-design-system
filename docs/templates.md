@@ -2,7 +2,7 @@
 
 Four finished pages built only from the existing components, composites, layout patterns and validation rules: dashboard, list with detail, form and settings. Each page works in light and dark.
 
-Entscheidung von EOS: The templates live in `examples/templates/` (plain HTML plus `templates.js` and `templates.css`) and are part of the package through `examples/` in `files`; no export is added.
+Entscheidung von EOS: The templates live in `examples/templates/` (plain HTML plus `templates.js` and `templates.css`) and are part of the package through `examples/` in `files`. Since EHS-2368 the seven pages are also exported as `./templates/<id>.html` (see `docs/patterns.md`).
 
 Entscheidung von EOS: The metadata entries below follow the item schema of `scripts/build.mjs` and are checked with `validateItem` in `test/templates.test.mjs` (they are the `TEMPLATE_META` list in `examples/templates/templates.js`). They are not part of `meta/`, so the generated docs and the AI context stay unchanged; moving them there needs a generator for the kind template (offen).
 

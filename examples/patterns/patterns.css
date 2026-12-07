@@ -1,0 +1,5 @@
+/* RJ. Use-case patterns (EHS-2368): small additions to templates.css. Only tokens from tokens.css, no fixed colour values. Load after templates.css. */
+.tpl-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.tpl-hintbox { padding: var(--space-4); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.tpl-hintbox[hidden] { display: none; }
+.tpl-hintbox p { margin: 0; }
