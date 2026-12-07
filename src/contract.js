@@ -82,6 +82,18 @@ export const rules = Object.freeze([
     { export: "i18n.js", name: "t" }),
 ]);
 
+// EHS-2364: item ids derived from the metadata (meta/*.json, loaded by scripts/build.mjs); pure, no file or network access.
+// Entscheidung von EOS: the contract rules stay a static list (stable IDs); only their refs are checked against the metadata.
+export const exportToItemId = (name) => name.replace(/^create/, "").replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+export const itemIds = (items) => items.map((i) => i.id);
+
+// Entscheidung von EOS: the base components in components.js have no metadata yet (offen: owner decides scope and schema kind).
+// Until then they are listed here; the tests fail for any other create* export without an item, and for a listed name that gains one.
+export const UNDOCUMENTED_EXPORTS = Object.freeze([
+  "createSpinner", "createButton", "createIconButton", "createLink", "createField", "createChoice",
+  "createSwitch", "createBadge", "createStatus", "createAvatar", "createDivider", "createTooltip",
+]);
+
 export const contract = Object.freeze({ schema: CONTRACT_SCHEMA, version: CONTRACT_VERSION, rules });
 
 export const getRule = (id) => rules.find((r) => r.id === id);

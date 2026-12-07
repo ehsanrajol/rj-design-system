@@ -5,6 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { UNDOCUMENTED_EXPORTS, exportToItemId } from "../src/contract.js";
 import { loadMeta, outputs, staleFiles, validateItem, writeOutputs } from "../scripts/build.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -103,6 +104,27 @@ test("composites export coverage", () => {
     assert.ok(ids.includes(id), `export for ${id}`);
     assert.ok(byId(id), `item for ${id}`);
   }
+});
+
+// EHS-2364: completeness of exports against metadata (fail closed).
+const createExports = (file) =>
+  [...readFileSync(new URL(`src/${file}`, root), "utf8").matchAll(/^export (?:async )?(?:function|const) (create\w+)/gm)].map((m) => m[1]);
+const missingMeta = (names, list) => names.filter((n) => !UNDOCUMENTED_EXPORTS.includes(n) && !list.some((i) => i.id === exportToItemId(n)));
+
+test("every exported component has metadata", () => {
+  const names = [...createExports("components.js"), ...createExports("composites.js")];
+  assert.ok(names.length > 0);
+  assert.deepEqual(missingMeta(names, items), [], "create* export without metadata item");
+  // A listed gap that gained an item must leave the list, so the list cannot go stale.
+  const stale = UNDOCUMENTED_EXPORTS.filter((n) => !names.includes(n) || items.some((i) => i.id === exportToItemId(n)));
+  assert.deepEqual(stale, []);
+});
+
+test("missing metadata fails", () => {
+  const names = createExports("composites.js");
+  const without = items.filter((i) => i.id !== "dialog");
+  assert.deepEqual(missingMeta(names, without), ["createDialog"]);
+  assert.deepEqual(missingMeta(["createUnknownThing"], items), ["createUnknownThing"]);
 });
 
 // EHS-2363: metadata of toaster, table, card, tabs, menu and the states, one file per item in meta/composites/.
