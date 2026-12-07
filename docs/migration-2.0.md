@@ -111,6 +111,9 @@ Package `@ehsanrajol/rj-design-system`, subpath after the package name.
 - `SEVERITIES` → unchanged
 - `TARGETS` → unchanged
 - `rules` → unchanged
+- `exportToItemId` → unchanged
+- `itemIds` → unchanged
+- `UNDOCUMENTED_EXPORTS` → unchanged
 - `contract` → unchanged
 - `getRule` → unchanged
 - `getRules` → unchanged
