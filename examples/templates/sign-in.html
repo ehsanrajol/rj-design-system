@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Template: sign-in</title>
+  <!-- Paths as in the repository. Theme: ?theme=light|dark|system. Submit empty to see the error summary. No provider is connected. Guide: docs/templates.md -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../src/components.css">
+  <link rel="stylesheet" href="../../src/composites.css">
+  <link rel="stylesheet" href="../../src/layout.css">
+  <link rel="stylesheet" href="templates.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { buildSignIn, mount } from "./templates.js";
+    mount(buildSignIn);
+  </script>
+</body>
+</html>

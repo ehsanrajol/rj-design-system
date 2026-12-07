@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RJ. Template: states</title>
+  <!-- Paths as in the repository. Theme: ?theme=light|dark|system. State: ?state=empty|loading|error. Guide: docs/templates.md -->
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../src/components.css">
+  <link rel="stylesheet" href="../../src/composites.css">
+  <link rel="stylesheet" href="../../src/layout.css">
+  <link rel="stylesheet" href="templates.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { buildStates, mount } from "./templates.js";
+    mount(buildStates);
+  </script>
+</body>
+</html>
