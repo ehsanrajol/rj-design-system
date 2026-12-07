@@ -1,0 +1,27 @@
+{
+  "id": "tooltip",
+  "kind": "component",
+  "purpose": "Short description of a control that shows on focus and hover, stays open while hovered and closes with Escape.",
+  "api": {
+    "props": ["id (text, required; the tooltip id)", "text (text, required)", "target (element, required; the control that is described)"],
+    "attributes": ["classes rj-tooltip and rj-tooltip__tip", "role tooltip and hidden on the tip", "aria-describedby on the target, set to the id"],
+    "slots": ["target: the described control, moved into the wrapper span", "tip: span with the text"],
+    "events": ["focus on the target shows the tip, blur hides it", "mouseenter on the wrapper shows the tip, mouseleave hides it", "keydown Escape hides the tip", "show() and hide() open and close the tip", "destroy() removes the listeners"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "The tip is hidden." },
+    "hover": { "applies": true, "notes": "The tip shows on mouseenter and stays open while the pointer is over the wrapper." },
+    "focus": { "applies": true, "notes": "The tip shows when the target gets focus and hides on blur." },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "tooltip on the tip; the target keeps its own role", "name": "none; the tooltip describes the target through aria-describedby and does not name it", "keyboard": "Tab to the target shows the tip; Escape hides it" },
+  "do": ["Use it for a short extra hint on a control that already has a name.", "Pass a target that can take focus."],
+  "dont": ["Do not put the only name of a control in a tooltip.", "Do not put interactive content or long text in the tip."],
+  "uxWriting": "The text is one short sentence or phrase that adds information the label does not have.",
+  "since": "1.3.0"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "divider",
+  "kind": "component",
+  "purpose": "Thin line that separates content, horizontal or vertical.",
+  "api": {
+    "props": ["orientation (one of horizontal, vertical; default horizontal)"],
+    "attributes": ["class rj-divider", "horizontal: native hr", "vertical: div with class rj-divider--vertical, role separator and aria-orientation vertical"],
+    "slots": [],
+    "events": ["destroy() removes the listeners"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Horizontal unless configured." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": false, "notes": "" },
+    "active": { "applies": false, "notes": "" },
+    "disabled": { "applies": false, "notes": "" },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "separator (hr, or role separator when vertical)", "name": "none; a separator has no name", "keyboard": "not focusable, no keyboard interaction" },
+  "do": ["Use it between groups that are related but separate.", "Give a vertical divider a parent with a height."],
+  "dont": ["Do not use it for spacing; use the space tokens.", "Do not stack dividers."],
+  "uxWriting": "A divider has no text.",
+  "since": "1.3.0"
+}

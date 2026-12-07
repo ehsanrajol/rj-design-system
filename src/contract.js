@@ -87,12 +87,9 @@ export const rules = Object.freeze([
 export const exportToItemId = (name) => name.replace(/^create/, "").replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
 export const itemIds = (items) => items.map((i) => i.id);
 
-// Entscheidung von EOS: the base components in components.js have no metadata yet (offen: owner decides scope and schema kind).
-// Until then they are listed here; the tests fail for any other create* export without an item, and for a listed name that gains one.
-export const UNDOCUMENTED_EXPORTS = Object.freeze([
-  "createSpinner", "createButton", "createIconButton", "createLink", "createField", "createChoice",
-  "createSwitch", "createBadge", "createStatus", "createAvatar", "createDivider", "createTooltip",
-]);
+// Entscheidung von EOS: the base components of components.js have metadata since EHS-2361 (meta/components/), so the list is empty.
+// The tests fail for any create* export without an item, and for a listed name that gains one.
+export const UNDOCUMENTED_EXPORTS = Object.freeze([]);
 
 export const contract = Object.freeze({ schema: CONTRACT_SCHEMA, version: CONTRACT_VERSION, rules });
 

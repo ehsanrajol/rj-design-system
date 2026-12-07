@@ -1,0 +1,27 @@
+{
+  "id": "switch",
+  "kind": "component",
+  "purpose": "On and off switch for a setting that applies at once.",
+  "api": {
+    "props": ["label (text, required)", "checked (boolean, default false)", "disabled (boolean, default false)", "onChange(on, event) (function, optional)"],
+    "attributes": ["classes rj-switch, rj-switch__track and rj-switch__label", "type button and role switch", "aria-checked true or false", "disabled attribute while disabled"],
+    "slots": ["track: decorative span, aria-hidden", "label: span with the label text"],
+    "events": ["click toggles the state and calls onChange with the new boolean", "setChecked(on) sets the state without calling onChange", "destroy() removes the listeners"]
+  },
+  "states": {
+    "default": { "applies": true, "notes": "Off (aria-checked false) unless checked is true." },
+    "hover": { "applies": false, "notes": "" },
+    "focus": { "applies": true, "notes": "A native button, so it is in the Tab order." },
+    "active": { "applies": true, "notes": "On is aria-checked true." },
+    "disabled": { "applies": true, "notes": "disabled: true sets the disabled attribute." },
+    "loading": { "applies": false, "notes": "" },
+    "error": { "applies": false, "notes": "" },
+    "empty": { "applies": false, "notes": "" },
+    "success": { "applies": false, "notes": "" }
+  },
+  "accessibility": { "role": "switch", "name": "the label text", "keyboard": "Tab focuses the switch; Enter and Space toggle it" },
+  "do": ["Use it for a setting whose change takes effect immediately.", "Keep the label the same for both states."],
+  "dont": ["Do not use a switch in a form that needs a submit; use createChoice.", "Do not change the label when the state changes."],
+  "uxWriting": "The label names the setting, not the action, for example \"Email notifications\".",
+  "since": "1.3.0"
+}
