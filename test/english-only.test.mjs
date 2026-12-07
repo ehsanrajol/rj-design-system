@@ -44,7 +44,8 @@ test("docs point to the migration guide", () => {
 test("package version is 2.2.0; exports unchanged, plus the additive patterns.js", () => {
   const pkg = JSON.parse(read("package.json"));
   assert.equal(pkg.version, "2.2.0");
-  assert.deepEqual(Object.keys(pkg.exports), [
+  // Entscheidung von EOS: EHS-2368 adds the 14 example page exports (./templates/* and ./use-cases/*) after ./react; every earlier key stays in place.
+  assert.deepEqual(Object.keys(pkg.exports).filter((k) => !/^\.\/(templates|use-cases)\//.test(k)), [
     "./tokens.css", "./tokens.json", "./fonts.css", "./fonts/*", "./app-shell.js", "./app-shell.css", "./components.js", "./components.css",
     "./composites.js", "./composites.css", "./validation.js", "./icons.js", "./patterns.js", "./i18n.js", "./format.js", "./contract.js", "./conformance.js",
     "./layout.js", "./layout.css", "./react", "./brand/*", "./ai/*", "./package.json",
