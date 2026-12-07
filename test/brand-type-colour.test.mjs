@@ -46,7 +46,7 @@ const MIN = { text: 4.5, large: 3, control: 3 };
 const LABEL = { text: "Text 4.5:1", large: "Large text 3:1", control: "Control 3:1" };
 // The pairs of the palette page (docs/brand/06): [foreground, ground, kind].
 const PAIRS = [
-  ["text", "bg", "text"], ["text", "surface", "text"], ["text-secondary", "bg", "text"], ["text-tertiary", "bg", "text"],
+  ["text", "bg", "text"], ["text", "surface", "text"], ["text-tertiary", "surface", "text"], ["text-secondary", "bg", "text"], ["text-tertiary", "bg", "text"],
   ["accent-ink", "bg", "text"], ["accent-contrast", "accent", "text"],
   ["success", "bg", "text"], ["danger", "bg", "text"], ["warning", "bg", "text"],
   ["text-tertiary", "bg", "large"], ["accent-ink", "bg", "control"],

@@ -18,6 +18,7 @@ The palette is calm. One blue is the accent. Type size, white space and hairline
 - No gradients. Shadows only on dialogs. No radii (`--radius: 0`).
 - Brand book names on the website: ground `canvas`, surfaces `paper`, text `ink`, secondary text `muted`, lines `line`; the grounds `dark` and `night` with their own on-colours. Content values: `ink` `#17191C`, `muted` `#646970`, `canvas` `#F7F7F5`, `paper` `#FFFFFF`, `line` `#D5D6D4`, `dim` `#A3A6AA`.
 - Finding (resolved 06.12.2026): `line` is `#D5D6D4` in content-studio and `border` is `#dedfdd` in the light theme of this package. The owner decided that the package token `#DEDFDD` (`border`, light) applies; content-studio aligns its `line` in phase 6.
+- `text-tertiary` on `surface` is allowed (owner, 07.12.2026): labels and image credits on white panels of the website (`muted` on `paper`). It passes the text threshold in both themes (contrast table).
 - No second hue: the brand blue is the only hue (owner, 06.12.2026). This area uses only tokens that exist in `tokens.json`.
 - Print: the accent is Pantone 2736 C, CMYK start value 87/78/0/24 (owner, 06.12.2026). A print proof confirms the value; it does not block its use.
 
@@ -28,7 +29,7 @@ Rule: a text colour is allowed on a ground only if the pair is in the contrast t
 | Token | Role | Allowed text colours |
 | --- | --- | --- |
 | `bg` | Page ground | `text`, `text-secondary`, `text-tertiary`, `accent-ink`, `success`, `danger`, `warning` |
-| `surface` | Cards, panels | `text` |
+| `surface` | Cards, panels | `text`, `text-tertiary` |
 | `surface-2` | Raised area | none listed, not used for text |
 | `surface-3` | Raised area, inputs | none listed, not used for text (`text-tertiary` fails here in the light theme) |
 | `accent` | Fill of the primary action, active state | `accent-contrast` |
@@ -52,6 +53,7 @@ Generated from `tokens.json` by `test/brand-type-colour.test.mjs`; the test fail
 | --- | --- | --- | --- |
 | `text` on `bg` | Text 4.5:1 | 18.14 | 16.42 |
 | `text` on `surface` | Text 4.5:1 | 17.01 | 17.61 |
+| `text-tertiary` on `surface` | Text 4.5:1 | 6.01 | 5.53 |
 | `text-secondary` on `bg` | Text 4.5:1 | 10.02 | 8.30 |
 | `text-tertiary` on `bg` | Text 4.5:1 | 6.09 | 5.16 |
 | `accent-ink` on `bg` | Text 4.5:1 | 7.50 | 9.04 |
@@ -97,7 +99,7 @@ Without `data-theme` the dark theme applies. The ground `night` is for the Linke
 
 `approved`
 
-Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). `night` `#06091D` only for the LinkedIn cover, `dark` everywhere else; the accent in print is Pantone 2736 C, CMYK 87/78/0/24; the line colour is the package token `#DEDFDD`; no second hue.
+Approved by the owner on 06.12.2026 in the decision sheet (artifact "RJ. Brand Entscheidungen"). Addition of 07.12.2026 (website review, EHS-2511): the pair `text-tertiary` on `surface`. `night` `#06091D` only for the LinkedIn cover, `dark` everywhere else; the accent in print is Pantone 2736 C, CMYK 87/78/0/24; the line colour is the package token `#DEDFDD`; no second hue.
 
 ## Sources
 

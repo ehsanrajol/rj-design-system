@@ -1,6 +1,6 @@
 {
-  "$description": "RJ. Brand Standard, machine readable. Every variant carries one status: approved, proposed or open. Values come from tokens.json and docs/brand/. All 15 areas approved by the owner on 06.12.2026.",
-  "version": "1.1.0",
+  "$description": "RJ. Brand Standard, machine readable. Every variant carries one status: approved, proposed or open. Values come from tokens.json and docs/brand/. All 15 areas approved by the owner on 06.12.2026; additions of 07.12.2026 in areas 5 and 6.",
+  "version": "1.2.0",
   "colors": {
     "accent": "#192BC2",
     "ink": "#17191C",
@@ -31,38 +31,47 @@
   "typeRoles": {
     "display-xl": {
       "size": "clamp(44px, 8vw, 104px)",
+      "website": "clamp(44px, 9vw, 130px)",
       "social": "104px"
     },
     "display-l": {
       "size": "clamp(40px, 6.5vw, 88px)",
+      "website": "clamp(40px, 7.6vw, 110px)",
       "social": "88px"
     },
     "heading-xl": {
       "size": "clamp(36px, 5.5vw, 76px)",
+      "website": "clamp(36px, 6.6vw, 95px)",
       "social": "76px"
     },
     "heading-l": {
       "size": "clamp(32px, 4.5vw, 64px)",
+      "website": "clamp(32px, 4.5vw, 64px)",
       "social": "64px"
     },
     "heading-m": {
       "size": "clamp(28px, 3.5vw, 52px)",
+      "website": "clamp(28px, 3.5vw, 52px)",
       "social": "52px"
     },
     "lead": {
       "size": "20px",
+      "website": "clamp(20px, 1.75vw, 25px)",
       "social": "44px"
     },
     "body": {
       "size": "17px",
+      "website": "17px",
       "social": "open"
     },
     "small": {
       "size": "14px",
+      "website": "14px",
       "social": "26px"
     },
     "label": {
       "size": "12px",
+      "website": "12px",
       "social": "26px"
     }
   },

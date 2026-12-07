@@ -381,9 +381,9 @@ test("exports", () => {
   }
   for (const id of [...TEMPLATE_IDS, ...IDS]) assert.ok(docs.includes(`| ${id} |`), `${id} is in the table of 14 entries`);
   assert.equal(pkg.exports["./patterns.js"], "./src/patterns.js", "the brand pattern export stays");
-  // Entscheidung von EOS: the version stays 2.2.0 (frozen tests pin it; 1.7.0 would be lower); the contract version equals it.
+  // Entscheidung von EOS: the version is 2.3.0 (frozen tests pin it); the contract version equals it.
   assert.equal(pkg.version, CONTRACT_VERSION);
-  assert.equal(pkg.version, "2.2.0");
+  assert.equal(pkg.version, "2.3.0");
   // Generated docs and AI context do not list the 14 entries yet: this is recorded as open, not claimed.
   assert.match(docs, /Generated docs and AI context for the 14 entries .*: offen/);
   assert.ok(!read("README.md").includes("examples/patterns"), "README.md stays unchanged");

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0
+
+- Brand standard, additions of the owner on 07.12.2026 (website review EHS-2511, follow-up EHS-2521). `brand/standard.json` is version 1.2.0.
+- Area 5: the website table holds the website values. `display-xl`, `display-l` and `heading-xl` reach 130, 110 and 95 px, `lead` 25 px, about 25 % above the role tokens; small screens keep the token minimum. New key `website` per role in `typeRoles`.
+- Area 6: the pair `text-tertiary` on `surface` is allowed (6.01 dark, 5.53 light).
+- Additive: no token, export or class name changes.
+
 ## 2.2.0
 
 - The brand standard ships in the package: `brand/standard.json` (version 1.1.0, all 15 areas approved by the owner on 06.12.2026), the lockups `brand/rj-lockup-ink.svg` and `brand/rj-lockup-white.svg` (brand period 0.13) and the app icons RJ., ST., OS., LR. and SY. in Jost 500. Import as `@ehsanrajol/rj-design-system/brand/<file>`.

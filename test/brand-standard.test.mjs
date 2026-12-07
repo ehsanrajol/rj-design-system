@@ -77,3 +77,15 @@ test("docs/brand records Jost over Inter and lists the 15 areas with status", ()
   assert.equal([...readme.matchAll(/^\| \d+ \| .+ \| \[\d\d-[^\]]+\]\([^)]+\) \| `[^`]+` \|$/gm)].length, 15);
   assert.ok(readme.includes("brand/standard.json"));
 });
+
+test("owner decision of 07.12.2026: website type values in standard.json match the website table of area 5", () => {
+  const doc = read("docs/brand/05-typeface-hierarchy.md");
+  const table = doc.slice(doc.indexOf("### Website"), doc.indexOf("### Apps"));
+  const rows = Object.fromEntries([...table.matchAll(/^\| `([a-z-]+)` \| ([^|]+) \|/gm)].map(([, role, size]) => [role, size.trim()]));
+  const plain = (value) => value.replace(/`/g, "").replace(/ px/, "px").replace(/, uppercase$/, "");
+  for (const [role, values] of Object.entries(standard.typeRoles)) assert.equal(values.website, plain(rows[role]), role);
+  assert.equal(standard.typeRoles["display-xl"].website, "clamp(44px, 9vw, 130px)");
+  assert.equal(standard.typeRoles["heading-l"].website, standard.typeRoles["heading-l"].size);
+  const tokens = JSON.parse(read("tokens.json")).foundation["type-size"];
+  assert.equal(standard.typeRoles["display-xl"].size, tokens["display-xl"], "the token itself is unchanged");
+});

@@ -1,4 +1,4 @@
-# RJ. Design System 2.2.0: tokens
+# RJ. Design System 2.3.0: tokens
 
 <!-- Generated from meta/*.json by scripts/build.mjs, do not edit by hand. -->
 
