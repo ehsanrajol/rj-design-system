@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.0
+
+- AppShell: collapsible sidebar. With `collapsible: true` the sidebar gets a toggle (a `button` with `aria-expanded`, `aria-controls="rj-shell-sidebar"` and the name "Collapse navigation" or "Expand navigation"). Collapsed, the sidebar is a rail of 64 px (`--rj-shell-rail-width`) with icons, logo tiles and the monogram; the labels stay in the accessibility tree, items without an icon show their first letter. `.rj-shell-content` follows the width.
+- The state survives `update()`; with `storageKey` it is kept in `localStorage` across pages (a stored choice wins over `collapsed`). Blocked storage keeps it in memory. New handle members `collapsed` and `setCollapsed(bool)`, callback `onCollapsedChange`.
+- The width moves in `duration-normal` with `easing-out`, without motion under `prefers-reduced-motion: reduce`. Only tokens, so light and dark follow `data-theme`. Below 1024 px nothing changes.
+- Additive: without `collapsible` the shell renders as before, apart from a wrapper `.rj-shell__head` around the brand.
+
 ## 2.3.0
 
 - Brand standard, additions of the owner on 07.12.2026 (website review EHS-2511, follow-up EHS-2521). `brand/standard.json` is version 1.2.0.

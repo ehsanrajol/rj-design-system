@@ -45,13 +45,17 @@ export function validateConfig(config) {
     if (form.fields !== undefined && (!form.fields || typeof form.fields !== "object" || Object.values(form.fields).some((v) => typeof v !== "string")))
       fail("config.signOutForm.fields muss ein Objekt aus Strings sein");
   } else if (typeof config.onSignOut !== "function") fail("config.onSignOut (Funktion) fehlt");
-  for (const f of ["navigate", "onAccount", "onSignOut"])
+  for (const f of ["navigate", "onAccount", "onSignOut", "onCollapsedChange"])
     if (config[f] !== undefined && typeof config[f] !== "function")
       fail(`config.${f} muss eine Funktion sein`);
   for (const f of ["accountHref", "homeHref"])
     if (config[f] !== undefined && !isText(config[f])) fail(`config.${f} muss ein nicht leerer String sein`);
   if (config.settingsHref !== undefined && config.settingsHref !== false && !isText(config.settingsHref))
     fail("config.settingsHref muss ein nicht leerer String oder false sein");
+  // Since 2.4.0: collapsible sidebar (rail). collapsed is the start state, storageKey keeps the choice across pages.
+  for (const f of ["collapsible", "collapsed"])
+    if (config[f] !== undefined && typeof config[f] !== "boolean") fail(`config.${f} muss true oder false sein`);
+  if (config.storageKey !== undefined && !isText(config.storageKey)) fail("config.storageKey muss ein nicht leerer String sein");
   if (config.app !== undefined && !APP_TARGETS.some((a) => a.key === config.app))
     fail(`config.app muss einer von ${APP_TARGETS.map((a) => a.key).join(", ")} sein`);
 }
@@ -81,6 +85,7 @@ export function buildModel(config) {
     groups,
     active,
     focusMode,
+    collapsible: config.collapsible === true,
     apps: APP_TARGETS, // App targets are fixed, config.apps is ignored.
     settingsHref: config.settingsHref === false ? null : config.settingsHref || "/settings",
     accountHref: config.accountHref || null,
@@ -127,6 +132,34 @@ export function createAppShell(config, options = {}) {
   let cleanup = [];
   const root = el("div", { class: "rj-shell" });
 
+  // Collapsed state (2.4.0): lives outside render(), so update() keeps it. A stored choice wins over config.collapsed.
+  // Storage errors (private mode, blocked storage) leave the state in memory only.
+  const storage = options.storage !== undefined ? options.storage : (() => { try { return globalThis.localStorage || null; } catch { return null; } })();
+  const readStored = () => {
+    if (!current.storageKey || !storage) return null;
+    try { const v = storage.getItem(current.storageKey); return v === "true" ? true : v === "false" ? false : null; } catch { return null; }
+  };
+  let collapsed = model.collapsible && (readStored() ?? current.collapsed === true);
+  let toggleButton = null;
+  const applyCollapsed = () => {
+    const on = model.collapsible && collapsed;
+    if (on) root.setAttribute("data-collapsed", "true");
+    else root.removeAttribute("data-collapsed");
+    if (toggleButton) {
+      toggleButton.setAttribute("aria-expanded", String(!on));
+      toggleButton.setAttribute("aria-label", on ? "Expand navigation" : "Collapse navigation");
+      toggleButton.setAttribute("title", on ? "Expand navigation" : "Collapse navigation");
+    }
+  };
+  const setCollapsed = (next) => {
+    const value = model.collapsible && next === true;
+    if (value === collapsed) return;
+    collapsed = value;
+    applyCollapsed();
+    if (current.storageKey && storage) { try { storage.setItem(current.storageKey, String(collapsed)); } catch { /* memory only */ } }
+    if (typeof current.onCollapsedChange === "function") current.onCollapsedChange(collapsed);
+  };
+
   function render() {
     for (const off of cleanup) off();
     cleanup = [];
@@ -146,7 +179,7 @@ export function createAppShell(config, options = {}) {
           "data-active": isActive ? "true" : undefined,
           "aria-disabled": disabled ? "true" : undefined,
         },
-        [icon(item.icon), text("span", { class: "rj-shell__label" }, item.label)],
+        [icon(item.icon) || text("span", { class: "rj-shell__initial", "aria-hidden": "true" }, item.label.trim().charAt(0).toUpperCase()), text("span", { class: "rj-shell__label" }, item.label)],
       );
       if (nav && !disabled)
         a.addEventListener("click", (e) => {
@@ -225,8 +258,17 @@ export function createAppShell(config, options = {}) {
       }));
     };
 
-    const sidebar = el("nav", { class: "rj-shell__sidebar", "aria-label": "Main navigation" }, [
-      brand(),
+    // Toggle (2.4.0, only with collapsible): a real button with aria-expanded; the focus stays on it after a click.
+    toggleButton = model.collapsible
+      ? el("button", { type: "button", class: "rj-shell__link rj-shell__toggle", "data-part": "collapse", "aria-controls": "rj-shell-sidebar" }, [
+          el("span", { class: "rj-shell__toggle-icon", "aria-hidden": "true" }, [icon("chevron-left")]),
+          text("span", { class: "rj-shell__label" }, "Collapse"),
+        ])
+      : null;
+    if (toggleButton) toggleButton.addEventListener("click", () => setCollapsed(!collapsed));
+
+    const sidebar = el("nav", { id: model.collapsible ? "rj-shell-sidebar" : undefined, class: "rj-shell__sidebar", "aria-label": "Main navigation" }, [
+      el("div", { class: "rj-shell__head" }, [brand(), toggleButton]),
       mainItems(model.items, "item", "side"),
       apps(),
       el("div", { class: "rj-shell__footer" }, [account(), settings(), signOut()]),
@@ -272,6 +314,7 @@ export function createAppShell(config, options = {}) {
     else root.removeAttribute("data-app");
     if (typeof root.replaceChildren === "function") root.replaceChildren(...parts);
     else root.append(...parts);
+    applyCollapsed();
   }
 
   render();
@@ -279,6 +322,9 @@ export function createAppShell(config, options = {}) {
   const handle = {
     element: root,
     model,
+    // 2.4.0: state of the collapsible sidebar; setCollapsed ignores calls without config.collapsible.
+    get collapsed() { return model.collapsible && collapsed; },
+    setCollapsed(next) { setCollapsed(next); return handle; },
     // Changes single fields (e.g. active) without remounting; an invalid config changes nothing and throws.
     update(next = {}) {
       const merged = { ...current, ...next };
@@ -286,6 +332,7 @@ export function createAppShell(config, options = {}) {
       current = merged;
       model = nextModel;
       handle.model = model;
+      if (!model.collapsible) collapsed = false;
       render();
       return handle;
     },
