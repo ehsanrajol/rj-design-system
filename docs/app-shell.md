@@ -32,4 +32,5 @@ import "@ehsanrajol/rj-design-system/app-shell.css";
 - Wechsler: `list` „Apps“ mit vier Links (EOS, Studio, Style, Learning); die eigene App trägt `aria-current="page"`.
 - Unter 1024 px: Leiste oben mit der Marke, `navigation` „Tabs“ mit den `tab: true`-Punkten (höchstens 5, „More“ eingeschlossen) und Button „More“ (`aria-expanded`); der Rest erscheint erst nach dem Klick.
 - Beide Leisten stehen immer im DOM, das CSS blendet eine aus.
+- Ab 2.4.0 mit `collapsible: true`: Button „Collapse navigation“ bzw. „Expand navigation“ (`aria-expanded`, `aria-controls="rj-shell-sidebar"`) neben der Marke. Zugeklappt trägt das Wurzelelement `data-collapsed="true"`, die Seitenleiste ist 64 px breit, die Beschriftungen bleiben für Screenreader lesbar. Mit `storageKey` gilt die Wahl auf jeder Seite der App (`localStorage`). Der Fokus bleibt nach dem Klick auf dem Button. Unter 1024 px ändert sich nichts.
 - React-Adapter: baut erst im Browser auf und bei jedem neuen `config`-Objekt neu; `config` mit `useMemo` stabil halten.

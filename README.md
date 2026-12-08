@@ -76,6 +76,7 @@ Configuration fields since 1.2.0 (every 1.1 config stays valid):
 | `settingsHref` | Default `/settings`; `false` leaves out "Settings". |
 | `onSignOut`, `signOutForm` | Sign out as a function or as a `POST` form (`{ action, fields }`). One of the two is required. |
 | `focusMode` | Brand only, no navigation (Learning in focus mode). |
+| `collapsible`, `collapsed`, `storageKey`, `onCollapsedChange` | Since 2.4.0: the sidebar (from 1024 px) gets a toggle and folds to a rail of 64 px. `collapsed` is the start state, `storageKey` keeps the choice in `localStorage` across pages and wins over `collapsed`, `onCollapsedChange(collapsed)` reports each change. The handle has `collapsed` and `setCollapsed(bool)`. The tab bar below 1024 px does not change. |
 
 Return value: `{ element, model, update(config), destroy() }`. Below 1024 px the remaining entries, the switcher, account,
 settings and sign out sit under "More" (closes with Escape and a click outside).

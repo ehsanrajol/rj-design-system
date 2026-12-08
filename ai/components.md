@@ -1,4 +1,4 @@
-# RJ. Design System 2.3.0: components
+# RJ. Design System 2.4.0: components
 
 <!-- Generated from meta/*.json by scripts/build.mjs, do not edit by hand. -->
 

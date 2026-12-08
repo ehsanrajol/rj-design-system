@@ -5,8 +5,8 @@
 
 export const CONTRACT_SCHEMA = 1;
 // Muss der package.json-Version entsprechen; der Test schlägt bei Abweichung fehl.
-// Gleich der Paketversion (2.3.0: Ergänzungen des Brand Standards, EHS-2521); der Test setzt beide gleich.
-export const CONTRACT_VERSION = "2.3.0";
+// Gleich der Paketversion (2.4.0: einklappbare Seitenleiste der AppShell); der Test setzt beide gleich.
+export const CONTRACT_VERSION = "2.4.0";
 
 export const AREAS = Object.freeze(["tokens", "component-api", "pattern", "state", "accessibility", "ux-writing"]);
 export const SEVERITIES = Object.freeze(["error", "warning"]);
