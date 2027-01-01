@@ -1,4 +1,4 @@
-# RJ. Design System 2.4.0: AI context
+# RJ. Design System 2.5.0: AI context
 
 <!-- Generated from meta/*.json by scripts/build.mjs, do not edit by hand. -->
 
