@@ -21,6 +21,27 @@ Run with `npm run test:browser` (Playwright, Chromium). `npm test` stays browser
 
 Negative cases: `browser/fixtures/seeded-violation.html` must trigger `button-name`; `browser/fixtures/small-target.html` must be flagged by the target size check. Neither lives in `examples/`.
 
+## The twelve design rules
+
+Decided by the owner on 01.01.2027. Every app answers the same twelve questions. `conformance.js` checks what code can check; the rest is looked at on the page.
+
+| # | Question | Value | Check |
+| --- | --- | --- | --- |
+| 1 | Tokens | no fixed values in app code | `checkTokens` |
+| 2 | Spacing | 4, 8, 12, 16, 24, 32, 48 px | `checkScale` |
+| 3 | Type | Jost 400 and 500, sizes from a type role | `checkTokens`, `checkScale` |
+| 4 | Contrast | text 4.5:1 in both themes | axe in the browser |
+| 5 | Consistency | components of this package, square corners, targets of at least 44 px | `checkApiUsage`, `checkTokens` |
+| 6 | Depth | four surface levels, by colour | look at the page |
+| 7 | Shadow | only things that float: menus and dialogs | look at the page |
+| 8 | Motion | 120, 200, 320 ms; feedback and orientation only | `checkTokens` |
+| 9 | Responsive | from 320 px on, no sideways scrolling | browser at 320 px |
+| 10 | Viewport steps | 768, 1024, 1440 px | `checkScale` |
+| 11 | Grid and alignment | 4, 8, 12 columns, gap 16 px and 24 px on desktops; text left-aligned | look at 320, 768 and 1440 px |
+| 12 | Hierarchy | one main title and at most one primary button per view | `checkHierarchy`, then look |
+
+Exceptions to rule 11: stages and posters.
+
 ## Visual baselines
 
 Status: **open**. No baselines exist yet. They are created by the first real browser run (`npx playwright test visual --update-snapshots`) and must be reviewed and committed. Until then the visual tests fail on missing baselines and are never counted as passed.

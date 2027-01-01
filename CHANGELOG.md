@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Design rules of the owner (01.01.2027): new foundation tokens `grid-columns-sm/md/lg` (4, 8, 12) and `grid-gap-sm/md/lg` (16, 16, 24 px). New contract rules `RJ-PAT-004` (viewport steps 768, 1024, 1440; works from 320 on), `RJ-PAT-005` (column grid, text left-aligned) and `RJ-PAT-006` (one main title, at most one primary button per view).
+- Checker: new `checkScale(css)` reports hard-coded spacing and type sizes (`RJ-TOK-001`) and other viewport steps (`RJ-PAT-004`); new `checkHierarchy(html)` reports `RJ-PAT-006`. `checkTokens` is unchanged, so an app turns the new checks on itself.
+- `docs/quality-bar.md` lists the twelve design rules and how each one is checked.
+- Additive: no token, export or class name changes.
+
 ## 2.4.0
 
 - AppShell: collapsible sidebar. With `collapsible: true` the sidebar gets a toggle (a `button` with `aria-expanded`, `aria-controls="rj-shell-sidebar"` and the name "Collapse navigation" or "Expand navigation"). Collapsed, the sidebar is a rail of 64 px (`--rj-shell-rail-width`) with icons, logo tiles and the monogram; the labels stay in the accessibility tree, items without an icon show their first letter. `.rj-shell-content` follows the width.

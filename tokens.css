@@ -61,6 +61,12 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1440px;
+  --grid-columns-sm: 4;
+  --grid-columns-md: 8;
+  --grid-columns-lg: 12;
+  --grid-gap-sm: 16px;
+  --grid-gap-md: 16px;
+  --grid-gap-lg: 24px;
   --focus-ring: 2px solid var(--accent-ink);
   --focus-offset: 2px;
   --duration-fast: 120ms;

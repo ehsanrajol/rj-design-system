@@ -91,6 +91,51 @@ export function checkTokens(css, { file } = {}) {
   return [...out, ...checkMotion(css, file)];
 }
 
+// Spacing and type size (RJ-TOK-001) and viewport steps (RJ-PAT-004). Separate from checkTokens, so an app that updates
+// keeps a green gate and turns this check on once its gaps are closed.
+const SPACING = /(?<![\w$-])((?:margin|padding)(?:-[a-z-]+)?|(?:row-|column-|grid-)?gap)\s*:\s*([^;{}]+)/gi;
+const TYPE_SIZE = /(?<![\w$-])(font-size|font)\s*:\s*([^;{}]+)/gi;
+const LENGTH = /(?<![\w.-])-?(\d*\.?\d+)(px|rem|em)\b/gi;
+const WIDTH_QUERY = /\b(?:min-|max-)?width\s*(?::|[<>]=?)\s*(\d*\.?\d+)(px|r?em)\b/gi;
+const STEPS = [768, 1024, 1440];
+
+export function checkScale(css, { file } = {}) {
+  const out = [];
+  stripComments(String(css)).split("\n").forEach((text, i) => {
+    const line = i + 1;
+    const lengths = (value) => [...value.replace(/var\([^()]*\)/g, "").matchAll(LENGTH)].filter((m) => Number(m[1]) !== 0).map((m) => m[0]);
+    for (const [, prop, value] of text.matchAll(SPACING))
+      for (const literal of lengths(value))
+        // A 1px pull-back hides an element from view but not from screen readers; that is no spacing.
+        if (literal !== "-1px")
+          out.push(finding("RJ-TOK-001", { file, line, message: `Hard-coded spacing ${literal} in "${prop}"; use a --space-* token.` }));
+    for (const [, prop, value] of text.matchAll(TYPE_SIZE))
+      if (lengths(value).length)
+        out.push(finding("RJ-TOK-001", { file, line, message: `Hard-coded type size ${lengths(value)[0]} in "${prop}"; use a --type-size-* or --font-size-* token.` }));
+    if (/@media/i.test(text))
+      for (const [query, number, unit] of text.matchAll(WIDTH_QUERY)) {
+        const px = Number(number) * (unit.toLowerCase() === "px" ? 1 : 16);
+        // 767, 767.98 and 768 are the sides of one step.
+        if (!STEPS.some((step) => px >= step - 1 && px <= step))
+          out.push(finding("RJ-PAT-004", { file, line, message: `"${query}" is no viewport step; switch at ${STEPS.join(", ")}.` }));
+      }
+  });
+  return out;
+}
+
+// RJ-PAT-006: the rendered markup of one view. Markup with hidden alternatives is a case for a look, so this is a warning.
+export function checkHierarchy(html, { file, route } = {}) {
+  const text = String(html).replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, " "));
+  const out = [];
+  const titles = [...text.matchAll(/<h1[\s>]/gi)];
+  if (titles.length !== 1)
+    out.push(finding("RJ-PAT-006", { file, route, line: lineOf(text, titles[1]?.index ?? 0), message: `${titles.length} main titles (h1); a view has one.` }));
+  const primary = [...text.matchAll(/<(?:button|a)\b[^>]*\brj-btn--primary\b[^>]*>/gi)];
+  if (primary.length > 1)
+    out.push(finding("RJ-PAT-006", { file, route, line: lineOf(text, primary[1].index), message: `${primary.length} primary buttons; a view has one at most.` }));
+  return out;
+}
+
 // RJ-API-001..004 und RJ-A11Y-003: Komponentenaufrufe im Quelltext.
 export function checkApiUsage(source, { file, deprecated = DEPRECATED_COMPONENTS } = {}) {
   const out = [];

@@ -13,6 +13,11 @@ test("Breakpoints: 320, 390, 768, 1024, 1440 px", () => {
   assert.deepEqual(Object.values(f.breakpoint).map(px), [320, 390, 768, 1024, 1440]);
 });
 
+test("Column grid: 4, 8, 12 columns; the gaps are steps of the spacing scale", () => {
+  assert.deepEqual(f["grid-columns"], { sm: "4", md: "8", lg: "12" });
+  assert.deepEqual(f["grid-gap"], { sm: f.space["4"], md: f.space["4"], lg: f.space["5"] });
+});
+
 test("Abstände wachsen streng, Klickziel 44 px, Radius bleibt 0", () => {
   const space = Object.values(f.space).map(px);
   assert.ok(space.every((v, i) => i === 0 || v > space[i - 1]));
