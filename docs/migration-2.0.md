@@ -95,6 +95,8 @@ Package `@ehsanrajol/rj-design-system`, subpath after the package name.
 - `DEPRECATED_COMPONENTS` → unchanged
 - `TERMINOLOGY` → unchanged
 - `checkTokens` → unchanged
+- `checkScale` → unchanged
+- `checkHierarchy` → unchanged
 - `checkApiUsage` → unchanged
 - `checkMarkup` → unchanged
 - `checkWriting` → unchanged

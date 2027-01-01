@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  DISCLAIMER, checkApiUsage, checkInteractions, checkMarkup, checkSnapshot, checkTokens, checkWriting,
+  DISCLAIMER, checkApiUsage, checkHierarchy, checkInteractions, checkMarkup, checkScale, checkSnapshot, checkTokens, checkWriting,
   createReport, formatReport, installedVersion,
 } from "../src/conformance.js";
 
@@ -107,4 +107,20 @@ test("Eigene Paketquellen bestehen die statischen Prüfungen", () => {
 
 test("Paketexport vorhanden", () => {
   assert.equal(pkg.exports["./conformance.js"], "./src/conformance.js");
+});
+
+test("checkScale: spacing, type size and viewport steps", () => {
+  const good = ".a { margin: 0 auto -1px; padding: var(--space-2) 0; gap: var(--space-4, 1rem); font-size: var(--type-size-body); width: 10px; }\n/* padding: 5px */\n@media (max-width: 767.98px) {}\n@media (min-width: 64rem) {}\n@media (768px <= width < 1440px) {}";
+  assert.deepEqual(checkScale(good, { file: "a.css" }), []);
+  const bad = ".a { padding: 8px 10px;\n  margin-top: -1rem; font-size: clamp(36px, 4vw, 66px); }\n@media (max-width: 760px) {}";
+  assert.deepEqual(checkScale(bad, { file: "b.css" }).map((f) => `${f.ruleId}:${f.line}`), ["RJ-TOK-001:1", "RJ-TOK-001:1", "RJ-TOK-001:2", "RJ-TOK-001:2", "RJ-PAT-004:3"]);
+  assert.ok(checkScale(bad, { file: "b.css" }).every((f) => f.file === "b.css"));
+});
+
+test("checkHierarchy: one main title, at most one primary button", () => {
+  const primary = '<button class="rj-btn rj-btn--primary rj-btn--md">Save</button>';
+  assert.match(readFileSync(new URL("../src/components.js", import.meta.url), "utf8"), /rj-btn rj-btn--\$\{variant\}/, "the class this check reads");
+  assert.deepEqual(checkHierarchy(`<h1>A</h1>${primary}<button class="rj-btn rj-btn--secondary">B</button>`), []);
+  assert.deepEqual(ids(checkHierarchy("<p>no title</p>")), ["RJ-PAT-006"]);
+  assert.deepEqual(checkHierarchy(`<h1>A</h1>\n<!-- <h1>x</h1> -->\n<h1>B</h1>\n${primary}\n${primary}`, { route: "/a" }).map((f) => [f.ruleId, f.line, f.route]), [["RJ-PAT-006", 3, "/a"], ["RJ-PAT-006", 5, "/a"]]);
 });

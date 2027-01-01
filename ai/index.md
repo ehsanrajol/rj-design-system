@@ -4,11 +4,13 @@
 
 One rule file per area. Read this index first, then only the file you need.
 
-- [tokens.md](tokens.md): 5 items
+- [tokens.md](tokens.md): 7 items
   - color-dark: Default dark theme colours: surfaces, text, borders, accent, status colours and chart colours.
   - color-light: Light theme colours with the same names as the dark theme, following the website palette.
   - foundation-space: Spacing scale from 4px to 48px for padding, gaps and margins.
   - foundation-breakpoint: Viewport widths from 320px to 1440px for responsive layouts.
+  - foundation-grid-columns: Column grid: 4 columns on phones, 8 from 768px, 12 from 1024px.
+  - foundation-grid-gap: Gap between grid columns: 16px, from 1024px on 24px.
   - foundation-duration: Motion durations from fast to stage.
 - [components.md](components.md): 12 items
   - avatar: Shows a person as an image, or as up to two initials when there is no image.

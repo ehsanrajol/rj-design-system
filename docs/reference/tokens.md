@@ -58,8 +58,38 @@
 - States: none
 - Do:
   - Design for 390px and 1440px first.
+  - Switch a layout at 768px, 1024px and 1440px only.
 - Don't:
   - Do not add breakpoints outside this list.
+- UX writing: Token names are English and lowercase; they carry no user-facing text.
+
+## foundation-grid-columns
+
+- Kind: token
+- Source: tokens.json, path foundation.grid-columns (3 tokens)
+- Since: 2.5.0
+- Purpose: Column grid: 4 columns on phones, 8 from 768px, 12 from 1024px.
+- Accessibility: role none; name not applicable; keyboard not applicable
+- States: none
+- Do:
+  - Use the matching --grid-gap-* between the columns.
+  - Align text to the left edge of a column.
+- Don't:
+  - Do not invent a column count per page.
+- UX writing: Token names are English and lowercase; they carry no user-facing text.
+
+## foundation-grid-gap
+
+- Kind: token
+- Source: tokens.json, path foundation.grid-gap (3 tokens)
+- Since: 2.5.0
+- Purpose: Gap between grid columns: 16px, from 1024px on 24px.
+- Accessibility: role none; name not applicable; keyboard not applicable
+- States: none
+- Do:
+  - Use it with the --grid-columns-* tokens.
+- Don't:
+  - Do not use it as padding; use --space-N.
 - UX writing: Token names are English and lowercase; they carry no user-facing text.
 
 ## foundation-duration

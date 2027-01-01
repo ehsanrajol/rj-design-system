@@ -40,10 +40,56 @@
       "success": { "applies": false, "notes": "" }
     },
     "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
-    "do": ["Design for 390px and 1440px first."],
+    "do": ["Design for 390px and 1440px first.", "Switch a layout at 768px, 1024px and 1440px only."],
     "dont": ["Do not add breakpoints outside this list."],
     "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
     "since": "2.1.0"
+  },
+  {
+    "id": "foundation-grid-columns",
+    "kind": "token",
+    "tokenPath": "foundation.grid-columns",
+    "purpose": "Column grid: 4 columns on phones, 8 from 768px, 12 from 1024px.",
+    "api": { "props": [], "attributes": [], "slots": [], "events": [] },
+    "states": {
+      "default": { "applies": false, "notes": "" },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
+    "do": ["Use the matching --grid-gap-* between the columns.", "Align text to the left edge of a column."],
+    "dont": ["Do not invent a column count per page."],
+    "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
+    "since": "2.5.0"
+  },
+  {
+    "id": "foundation-grid-gap",
+    "kind": "token",
+    "tokenPath": "foundation.grid-gap",
+    "purpose": "Gap between grid columns: 16px, from 1024px on 24px.",
+    "api": { "props": [], "attributes": [], "slots": [], "events": [] },
+    "states": {
+      "default": { "applies": false, "notes": "" },
+      "hover": { "applies": false, "notes": "" },
+      "focus": { "applies": false, "notes": "" },
+      "active": { "applies": false, "notes": "" },
+      "disabled": { "applies": false, "notes": "" },
+      "loading": { "applies": false, "notes": "" },
+      "error": { "applies": false, "notes": "" },
+      "empty": { "applies": false, "notes": "" },
+      "success": { "applies": false, "notes": "" }
+    },
+    "accessibility": { "role": "none", "name": "not applicable", "keyboard": "not applicable" },
+    "do": ["Use it with the --grid-columns-* tokens."],
+    "dont": ["Do not use it as padding; use --space-N."],
+    "uxWriting": "Token names are English and lowercase; they carry no user-facing text.",
+    "since": "2.5.0"
   },
   {
     "id": "foundation-duration",
